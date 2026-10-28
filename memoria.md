@@ -89,6 +89,8 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 
 ## EncodeNet8 — estado 2026-10-28
 
+- Regla de trabajo: cada issue que se complete debe actualizar `K:\AO_Aospain\utilidades\EncodeNet8\MANUAL_ENCODE_NET8.md` con su porcentaje y cobertura real, añadir la entrada correspondiente en `CHANGELOG.md`, verificar compilación/pruebas y después cerrar el issue mediante `gh issue close` si la integración MCP devuelve 403.
+
 - Objetivo activo: completar el issue #14 de `K:\AO_Aospain\utilidades\EncodeNet8` hasta verificar el autoindexador al 100% frente a `K:\AO_Aospain\utilidades\Code\FormAuto.frm`.
 - Reglas aplicadas: leer `AGENTS.md`, usar el diseñador para los controles, no reintroducir `AutoIndexerForm`, editar con `apply_patch`, compilar y probar antes de publicar.
 - Hecho en esta sesión: las plantillas direccionales `(pj) clásico` y `(pj) Alkon` usan las posiciones X/Y exactas de VB6 y las referencias base `1..22`; NPC y offset mantienen sus cuadrículas y referencias propias (`EncodeNet8\FormAuto.cs`).
