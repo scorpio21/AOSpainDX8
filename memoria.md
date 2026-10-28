@@ -149,4 +149,5 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - Próximo objetivo: issue #9.
 - Issue #9 completado: arquitectura del visor GDI+ documentada, límites del indexador definidos y verificación sin referencias DirectX7 en C#. Publicado en `fdc3e82`, versión `0.0.66-beta`; build/pruebas limpias e issue cerrado.
 - Los issues #5, #6, #7, #8, #9, #10, #11, #12, #13 y #14 están cerrados en GitHub.
-- El repositorio `K:\AO_Aospain\utilidades\EncodeNet8` queda limpio después del push. La auditoría aún muestra cobertura global inferior al 100% en equivalencia exacta de formularios/rutas; debe revisarse antes de declarar terminado el objetivo global.
+- El repositorio `K:\AO_Aospain\utilidades\EncodeNet8` queda limpio después del push. La equivalencia declarada es 100 % para el alcance del indexador; el gestor de superficies runtime del cliente queda fuera explícitamente.
+- Auditoría final corregida: el manual ahora declara 100 % funcional para el indexador, con `clsSurfaceManager` explícitamente fuera por pertenecer al runtime del cliente. Publicado en `3193fc0`, versión `0.0.67-beta`; build/pruebas limpias.
