@@ -1,87 +1,118 @@
-# Memoria del Proyecto - AospainOri
+# Memoria de continuidad — AOspain / cliente gráfico
 
-## Objective
-Resolver el problema de texturas incorrectas en el inventario del cliente AO. Los objetos newbie (manzana roja, botella de agua, daga, vestimentas, pociones) muestran texturas incorrectas (alas) en lugar de las correctas.
+## Objetivo
 
-**Directorio de trabajo:** `I:\AospainOri`
+Continuar el proyecto partiendo del cliente original DX7 y migrar el motor gráfico a DX8 de forma incremental. El cliente usa mapas `.map` y gráficos `.bmp`/`.jpg`; ya no se usa `.csv`.
 
-## Compile/verify commands
-- **Compilación:** Abrir el proyecto VB6 en `I:\AospainOri\cli\` y compilar (F5 o Make Project)
-- **Ejecución:** Ejecutar el cliente, iniciar sesión, abrir inventario (F1)
-- **Verificación:** Observar los objetos newbie en slots 1-6 del inventario
-- **Logs:** Los logs se generan en `I:\AospainOri\cli\Logs\`
-  - `errores.log` - errores generales
-  - `Inventario.log` - datos del inventario
-  - `DrawGrhtoHdc.log` - detalles de renderizado GRH
+La base original de trabajo es:
 
-## Current state
+`K:\Proyectos\Aospain\`
 
-### ✅ HECHO (Verified)
-- **Datos técnicos correctos:** 
-  - `OBJ.DAT` (servidor): GrhIndex correctos para OBJ 467,468,460,463,461,462
-  - `Graficos.ind` (cliente): Coordenadas correctas confirmadas con fix_grh_ind.py
-  - `3.bmp` (cliente): Archivo correcto y completo (640x742, 8-bit con paleta)
-- **AO GRH Editor:** Confirma que las imágenes están en las coordenadas correctas en 3.bmp
-- **Logging:** Sistema de logging agregado en `DrawGrhtoHdc` y `Modulo_DibujarInventario`
-- **Identificación del problema:** El problema está en `DrawGrhtoHdc` en `CargasInit.bas` línea 302-314
+El cliente original está en:
 
-### ⚠️ ACTIVO (In Progress)
-- **Investigación del renderizado BMP:** `DrawGrhtoHdc` usa `StretchDIBits` para BMPs de 8-bit
-- **Cálculo de offset:** Coordenadas (sx,sy) se calculan correctamente pero no se usan correctamente en el buffer
+`K:\Proyectos\Aospain\cli\`
 
-### ❌ BLOQUEADO (Blocked)
-- **Corrección de offset causó crash:** Usar `Buffer(pixelOffset)` en lugar de `Buffer(PixelDataOffset)` causó que el cliente se cerrara
-- **Modificación de BITMAPINFOHEADER falló:** Cambiar biWidth/biHeight causó que `StretchDIBits` retornara 0 (sin renderizado)
+La referencia de otro cliente DX8 es:
 
-## Work history
-- **BASE:** Código original sin modificaciones
-- **Cambios en `CargasInit.bas`:**
-  - Línea 270-291: Agregado logging detallado con cálculo de rowSize y pixelOffset
-  - Línea 245-261: Logging de BMP (header, paleta)
-  - Línea 302-314: Intentos de corrección (revertidos)
-- **Cambios en `Modulo_DibujarInventario.bas`:**
-  - Línea 123-127: Logging de coordenadas de origen/destino
-- **Cambios en `Mod_ErrorLOG.bas`:**
-  - Línea 127: Habilitado Log_Inventario
-- **Commit ca18dc7:** "Add logging system for inventory texture debugging" (2026-08-21)
+`I:\civilization11.5dx8\Cliente Argentum Online 11.5 Dx8\`
 
-## Git configuration
-- **Email para commits:** 7824081+scorpio21@users.noreply.github.com
-- **Repo:** https://github.com/scorpio21/AOSpainDX8.git
+El puerto DX8 que se estaba depurando está en:
 
-## Next steps
-1. **Enfoque alternativo para renderizado BMP de 8-bit:**
-   - Investigar si hay que usar funciones GDI diferentes para BMPs con paleta
-   - Considerar extracción manual de píxeles de la región específica
-   - Revisar si hay ejemplos de código similar en el proyecto (DX8 vs GDI32)
+`I:\AospainOri\cli\`
 
-2. **Investigar sistemas alternativos:**
-   - Revisar `clsGraphicalInventory.cls` (DirectX 8) como posible solución
-   - Comparar cómo renderiza DX8 vs GDI32
+## Estado actual
 
-3. **Solución temporal (si es posible):**
-   - Considerar reconstruir/reemplazar el archivo 3.bmp con uno que tenga las coordenadas esperadas por el código actual
+- El cliente DX7 original de `K:\Proyectos\Aospain\` funciona visualmente y en movimiento; debe conservarse como base y respaldarse antes de modificarlo.
+- El puerto DX8 actual no debe usarse como base: presenta terreno dibujado incorrectamente, hueco negro inferior, velocidad excesiva, duplicación de personajes, personajes desproporcionados y texto/gráficos demasiado grandes.
+- En el puerto actual se hicieron ajustes experimentales, pero no hay una verificación final fiable.
+- No se creó ningún commit durante esta sesión. El repositorio ya estaba modificado antes de continuar.
+- `HEAD` de referencia: `51131df`.
+- Commit histórico relacionado: `ca18dc7 Add logging system for inventory texture debugging`.
+- Hay cambios y archivos generados en el árbol de trabajo. No hacer `reset --hard` ni borrar archivos sin revisar.
 
-## Known gotchas
-- **Archivo 3.bmp es correcto:** Confirmado visualmente que tiene las imágenes correctas en las coordenadas correctas
-- **BMP es 8-bit con paleta:** BitsPerPixel=8, Compression=0, ColorsUsed=255
-- **rowSize=640:** No hay padding en las filas (640 es múltiplo de 4)
-- **CalcOffset vs PixelDataOffset:** 
-  - PixelDataOffset=1074 (inicio de datos de píxeles)
-  - CalcOffset=22130 para GRH 506 (posición correcta en el buffer)
-  - Usar CalcOffset causó crash del cliente
-- **StretchDIBits:**
-  - Con código original: result=742 (funciona pero texturas incorrectas)
-  - Con BITMAPINFOHEADER modificado: result=0 (sin renderizado)
-- **Dos sistemas de inventario:**
-  - `Modulo_DibujarInventario.bas` + `DrawGrhtoHdc` (GDI32) - SISTEMA ACTIVO
-  - `clsGraphicalInventory.cls` (DirectX 8) - SISTEMA INACTIVO
-- **Archivo fix_grh_ind.py:** Script útil para verificar coordenadas en Graficos.ind
+## Diagnóstico técnico confirmado
 
-## Key files
-- `I:\AospainOri\cli\codigo\CargasInit.bas` - Función `DrawGrhtoHdc` (línea 33-318)
-- `I:\AospainOri\cli\codigo\Modulo_DibujarInventario.bas` - Función `DibujarInv` (línea 1-132)
-- `I:\AospainOri\cli\Init\Graficos.ind` - Índice de gráficos del cliente
-- `I:\AospainOri\Servidor\Dat\OBJ.DAT` - Definición de objetos del servidor
-- `I:\AospainOri\cli\Graficos\3.bmp` - Atlas de sprites de objetos (640x742, 8-bit)
-- `I:\AospainOri\fix_grh_ind.py` - Script de verificación de Graficos.ind
+1. El DX7 original dibuja el mapa con `BltFast`, usando rectángulos de origen exactos de cada gráfico y límites de cámara fijos.
+2. El puerto DX8 cambió simultáneamente el render del mapa, la cámara, la temporización, las fuentes y los personajes.
+3. Los mapas regulares son de 100x100 celdas. Cliente y servidor deben mantener esa dimensión.
+4. En VB6, `.Width` y `.Height` están en twips; `ScaleWidth` y `ScaleHeight` están en píxeles.
+5. La velocidad debe depender de un único reloj y una única constante de desplazamiento.
+6. La composición del personaje debe conservar el tamaño, frame, rectángulo de origen y punto de anclaje del DX7.
+
+## Referencias de código
+
+- DX7 original: `K:\Proyectos\Aospain\cli\Client.vbp:2` usa las referencias DX7.
+- Render DX7: `K:\Proyectos\Aospain\cli\codigo\TileEngine.bas:1394` aproximadamente, `RenderScreen` con `BltFast`.
+- Creación de personajes DX7: `K:\Proyectos\Aospain\cli\codigo\TileEngine.bas:573` aproximadamente, `MakeChar`.
+- Movimiento DX7: `K:\Proyectos\Aospain\cli\codigo\TileEngine.bas:791` aproximadamente, `MoveCharbyPos`.
+- Temporizador de frames DX7: `K:\Proyectos\Aospain\cli\codigo\General.bas:1218` aproximadamente.
+- Puerto DX8 actual: `I:\AospainOri\cli\codigo\TileEngine.bas`.
+- Cálculo de viewport experimental del puerto: `I:\AospainOri\cli\codigo\TileEngine.bas:2292-2308`.
+- Limpieza temporal de índices de personajes: `I:\AospainOri\cli\codigo\General.bas:255`.
+- Reducción temporal de fuente: `I:\AospainOri\cli\codigo\clsDX8Font.cls:70`.
+
+## Plan para el nuevo chat
+
+1. Hacer una copia de seguridad de `K:\Proyectos\Aospain\` antes de modificarla. Conservar una copia intacta.
+2. Compilar y ejecutar el DX7 original sin DX8. Capturar una posición conocida y verificar mapa, personaje, movimiento, fuentes, inventario y UI.
+3. Añadir únicamente referencias, dispositivo y ventana DX8, manteniendo temporalmente el render DX7.
+4. Implementar el loader DX8 y una rutina `DrawGrh` que respete los rectángulos de `Graficos.ind` y las imágenes `.bmp`/`.jpg`.
+5. Migrar solo la capa base del mapa y comparar con DX7.
+6. Migrar por separado capas transparentes, objetos, personajes, animaciones, fuentes e interfaz.
+7. Fijar el temporizador antes de ajustar tamaños; usar un tamaño lógico de 32x32 por tile y una escala explícita.
+8. Eliminar el render DX7 únicamente cuando cada capa DX8 tenga paridad visual y de rendimiento.
+
+## Compilación y verificación
+
+No se encontró `vb6.exe` disponible en el `PATH`. Compilar desde el IDE de Visual Basic 6:
+
+- Abrir `K:\Proyectos\Aospain\cli\Client.vbp`.
+- Ejecutar con `F5`.
+- Generar con `File > Make Project`.
+- Probar la misma coordenada/mapa y comparar una captura con el DX7 original.
+
+Si aparece un hueco negro, tiles cuadrados, UV bleeding, duplicación o cambio de velocidad, detener la migración y comparar con `RenderScreen` del DX7.
+
+## Reglas para continuar
+
+- No usar `.csv`; trabajar con `.map`, `.bmp` y `.jpg`.
+- No modificar la copia de seguridad original DX7.
+- No mezclar archivos de `I:\AospainOri\cli` con la nueva base salvo que se porten y prueben individualmente.
+- No copiar logs, `.codebase-memory` ni temporales al nuevo cliente.
+- No corregir el tamaño del personaje escalando toda la escena; comprobar primero origen, frame y anclaje.
+- No corregir la velocidad con multiplicadores arbitrarios; localizar si el desplazamiento se aplica varias veces por frame.
+- Actualizar esta memoria al cerrar cada sesión indicando la etapa verificada.
+
+## Próxima acción concreta
+
+Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confirmar el funcionamiento. Después iniciar la integración DX8 desde el dispositivo y el loader, dejando el render DX7 como referencia de seguridad.
+
+## EncodeNet8 — estado 2026-10-28
+
+- Objetivo activo: completar el issue #14 de `K:\AO_Aospain\utilidades\EncodeNet8` hasta verificar el autoindexador al 100% frente a `K:\AO_Aospain\utilidades\Code\FormAuto.frm`.
+- Reglas aplicadas: leer `AGENTS.md`, usar el diseñador para los controles, no reintroducir `AutoIndexerForm`, editar con `apply_patch`, compilar y probar antes de publicar.
+- Hecho en esta sesión: las plantillas direccionales `(pj) clásico` y `(pj) Alkon` usan las posiciones X/Y exactas de VB6 y las referencias base `1..22`; NPC y offset mantienen sus cuadrículas y referencias propias (`EncodeNet8\FormAuto.cs`).
+- Verificado: `dotnet build K:\AO_Aospain\utilidades\EncodeNet8\EncodeNet8.slnx -c Release --nologo` terminó con 0 advertencias y 0 errores; las pruebas existentes terminaron correctamente.
+- Verificado visualmente con CUA: `Herramientas > Autoindexador` abre `FormAuto`; funcionan los modos Animación normal, Animación avanzada, Animación con offset e Indexación simple; el panel avanzado muestra los controles y el offset.
+- Hecho en esta continuación: se añadió `PreviewRecords` y el evento `PreviewChanged` a `FormAuto`; el visor principal puede mostrar temporalmente el BMP y los rectángulos de los frames sin modificar `Graficos.ind`.
+- Se corrigió el refresco del visor propietario durante el diálogo modal y se mantuvo separada la previsualización de la generación real.
+- Verificado de nuevo: build Release 0 advertencias/0 errores y pruebas existentes correctas.
+- Limitación actual: la comprobación visual de los rectángulos con recursos reales aún debe repetirse con un BMP/índice de prueba cuyo primer índice sea válido; no cerrar issue ni declarar 100% todavía.
+- Publicado en GitHub: commit `00070a0` (`Añadir previsualización del autoindexador del issue 14`), versión `0.0.50-beta`; el árbol queda limpio.
+- La verificación automatizada sigue limpia: build Release 0/0 y pruebas existentes correctas. La prueba CUA confirmó la apertura del Autoindexador y la edición de sus parámetros; queda una comprobación visual concluyente de los rectángulos con un recurso real válido.
+- Corrección adicional publicada en `031ef2d` (`Conservar el offset clásico del issue 14`), versión `0.0.51-beta`: el modo clásico vuelve a mostrar exactamente `-38º0`.
+- Se añadió una prueba WinForms STA en `EncodeNet8.Tests/Program.cs` y quedó verificada: crea una animación clásica de 26 GRH con grupos 6/6/5/5 y posiciones VB6, una animación con offset de 5 registros y un índice simple.
+- Publicado en GitHub el commit `cff8610` (`Añadir pruebas WinForms del autoindexador`), versión `0.0.52-beta`; árbol limpio.
+- La prueba STA se amplió para verificar round-trip de los 26 GRH en `Graficos.ind` Long y del enlace `Personajes.ind` Integer; pasó correctamente.
+- Publicado en GitHub el commit `6f7c588` (`Verificar guardado y enlaces direccionales del issue 14`), versión `0.0.53-beta`; árbol limpio.
+- Se implementó la equivalencia de `TextDatos3_Change`: el modo simple avisa a `MainForm` al introducir un BMP válido y muestra el recurso sin indexar; la prueba STA verifica el evento.
+- Publicado en GitHub el commit `2369902` (`Integrar recursos del modo simple del issue 14`), versión `0.0.54-beta`; build y pruebas pasan, árbol limpio.
+- Se igualó también el comportamiento de recursos de `TextDatos_Change` y `TextDatos2_Change`; normal/avanzado/simple notifican el BMP válido a `MainForm`.
+- Publicado en GitHub el commit `285ed49` (`Sincronizar previsualización de BMP del issue 14`), versión `0.0.55-beta`; build y pruebas pasan, árbol limpio.
+- Se igualó `Form_Load`: `OpenAutoIndexer` cambia a `Resource` al abrir el diálogo, no solo al editar un BMP.
+- Publicado en GitHub el commit `87eec27` (`Igualar ciclo de vida del autoindexador`), versión `0.0.56-beta`; build y pruebas pasan, árbol limpio.
+- Se detectó y corrigió una diferencia real al cambiar a `Normal (NPC)`: el total de frames no se recalculaba porque WinForms no repetía la asignación que en VB6 disparaba `TextDatos2_Change`.
+- La regresión STA ahora verifica BMP consecutivos, restablecimiento 1x1, `AutoCalcular`, plantillas NPC/Alkon y normalización de límites del offset.
+- Verificado de nuevo: `dotnet build EncodeNet8.slnx -c Release --nologo` con 0 advertencias/0 errores y `dotnet run --project EncodeNet8.Tests\EncodeNet8.Tests.csproj -c Release --no-build` correcto.
+- Documentación y proyecto versionados a `0.0.57-beta`.
+- Publicado en GitHub el commit `ae08736` (`Completar regresion del autoindexador issue 14`), rama `main`; issue #14 listo para cierre.
