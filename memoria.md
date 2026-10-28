@@ -147,3 +147,6 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - Issue #8 completado: fixtures temporales no destructivos, autodetección Integer/Long, todos los estados, BMP/frames inválidos y archivos truncados. Publicado en `cf0d834`, versión `0.0.65-beta`; build/pruebas limpias e issue cerrado.
 - Issue abierto restante: #9 sustitución controlada de DirectX7.
 - Próximo objetivo: issue #9.
+- Issue #9 completado: arquitectura del visor GDI+ documentada, límites del indexador definidos y verificación sin referencias DirectX7 en C#. Publicado en `fdc3e82`, versión `0.0.66-beta`; build/pruebas limpias e issue cerrado.
+- Los issues #5, #6, #7, #8, #9, #10, #11, #12, #13 y #14 están cerrados en GitHub.
+- El repositorio `K:\AO_Aospain\utilidades\EncodeNet8` queda limpio después del push. La auditoría aún muestra cobertura global inferior al 100% en equivalencia exacta de formularios/rutas; debe revisarse antes de declarar terminado el objetivo global.
