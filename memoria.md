@@ -131,3 +131,5 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - Issue #11 completado: commit `fba56f3`, versión `0.0.58-beta`, documentación actualizada, build/pruebas limpias e issue cerrado en GitHub.
 - Issue #10 completado: la búsqueda por BMP conserva la lista completa y F3 recorre coincidencias; la búsqueda de BMP sin indexar cambia a Resource y muestra tamaño, dimensiones, bits y situación. Se añadió prueba WinForms con BMP real temporal.
 - Issue #10 publicado en GitHub: commit `0892902`, versión `0.0.59-beta`; build Release 0 advertencias/0 errores, issue cerrado. Siguiente objetivo: issue #12 (`LUlitError` y validaciones).
+- Issue #12 completado: validación en vivo equivalente a `TextDatos_Change`, `LUlitError`, colores rojo/amarillo/blanco, frames, BMP, dimensiones y referencias direccionales. Publicado en `5d59ee2`, versión `0.0.60-beta`; build/pruebas limpias e issue cerrado.
+- Siguiente objetivo: issue #13, rendimiento y regresión real del visor.
