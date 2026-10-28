@@ -128,3 +128,6 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - Verificado: `dotnet build K:\AO_Aospain\utilidades\EncodeNet8\EncodeNet8.slnx -c Release --nologo` y `dotnet run --project K:\AO_Aospain\utilidades\EncodeNet8\EncodeNet8.Tests\EncodeNet8.Tests.csproj -c Release --no-build`: 0 advertencias, 0 errores y regresión correcta.
 - Documentación actualizada: `MANUAL_ENCODE_NET8.md` y `CHANGELOG.md`; versión prevista/publicada para este avance: `0.0.58-beta`.
 - Pendiente de cierre: commit/push y cierre del issue #11 tras verificar el estado remoto.
+- Issue #11 completado: commit `fba56f3`, versión `0.0.58-beta`, documentación actualizada, build/pruebas limpias e issue cerrado en GitHub.
+- Issue #10 completado: la búsqueda por BMP conserva la lista completa y F3 recorre coincidencias; la búsqueda de BMP sin indexar cambia a Resource y muestra tamaño, dimensiones, bits y situación. Se añadió prueba WinForms con BMP real temporal.
+- Issue #10 publicado en GitHub: commit `0892902`, versión `0.0.59-beta`; build Release 0 advertencias/0 errores, issue cerrado. Siguiente objetivo: issue #12 (`LUlitError` y validaciones).
