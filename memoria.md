@@ -118,3 +118,13 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - Verificado de nuevo: `dotnet build EncodeNet8.slnx -c Release --nologo` con 0 advertencias/0 errores y `dotnet run --project EncodeNet8.Tests\EncodeNet8.Tests.csproj -c Release --no-build` correcto.
 - Documentación y proyecto versionados a `0.0.57-beta`.
 - Publicado en GitHub el commit `ae08736` (`Completar regresion del autoindexador issue 14`), rama `main`; issue #14 listo para cierre.
+
+## EncodeNet8 — issue #11 en curso (2026-10-28)
+
+- Se corrigió `CambiarEstado` para reproducir los estados VB6 de `MainForm`: visibilidad, etiquetas, `Enabled`, color de validación, ayuda, selector direccional y controles de guardado/borrado.
+- Se corrigió `ClickEnLista`: GRH direccionales muestran las cuatro direcciones en `TextDatos(0),(2),(3),(4)` y el offset `YºX` en Body/Alas; recursos muestran tamaño, alto, ancho, bits y situación; FX muestra GRH y offset.
+- Se completó `BuscarNuevoF` para GRH, recursos, índices direccionales y FX, incluyendo selección y creación en memoria con confirmación; se añadió doble clic en campos de datos para volver al GRH relacionado.
+- Se añadió una prueba STA que verifica el mapeo real de Body, además de los estados Resource, Body, Cabezas y FX.
+- Verificado: `dotnet build K:\AO_Aospain\utilidades\EncodeNet8\EncodeNet8.slnx -c Release --nologo` y `dotnet run --project K:\AO_Aospain\utilidades\EncodeNet8\EncodeNet8.Tests\EncodeNet8.Tests.csproj -c Release --no-build`: 0 advertencias, 0 errores y regresión correcta.
+- Documentación actualizada: `MANUAL_ENCODE_NET8.md` y `CHANGELOG.md`; versión prevista/publicada para este avance: `0.0.58-beta`.
+- Pendiente de cierre: commit/push y cierre del issue #11 tras verificar el estado remoto.
