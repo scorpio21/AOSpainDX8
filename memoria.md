@@ -152,3 +152,11 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - El repositorio `K:\AO_Aospain\utilidades\EncodeNet8` queda limpio después del push. La equivalencia declarada es 100 % para el alcance del indexador; el gestor de superficies runtime del cliente queda fuera explícitamente.
 - Auditoría final corregida: el manual ahora declara 100 % funcional para el indexador, con `clsSurfaceManager` explícitamente fuera por pertenecer al runtime del cliente. Publicado en `3193fc0`, versión `0.0.67-beta`; build/pruebas limpias.
 - Corrección posterior: `ArgumentOutOfRangeException` en `ValidateCurrentGrhInput` al seleccionar GRH con frames sobrantes. Se corrigió el relleno/recorte seguro y se añadió regresión. Publicado en `fce9c79`, versión `0.0.68-beta`; build/pruebas limpias.
+
+## EncodeNet8 — flujo WE visual (2026-10-28)
+
+- Se completó la integración visual pendiente del código VB6 `MenuHerramientasWE_Click`, `BotonI_Click` y `ChaGenerarIndices_Click`.
+- El diseñador C# contiene ahora `surfaceGroup` (equivalente a `FraDatosIndice`), `generateSurfaceButton` (equivalente a `ChaGenerarIndices`) y `capasButton` (equivalente a `BotonI(7)`).
+- El menú `Indexar Superficies` y el botón `Capas` alternan el modo, muestran/ocultan sus controles y sincronizan GRH, alto, ancho y referencias.
+- La generación valida nombre/alto, confirma sobrescritura, actualiza `Indices.ini` y conserva el contador `INIT/Referencias`.
+- Versión preparada: `0.0.69-beta`. Build Release y pruebas WinForms: 0 advertencias, 0 errores.
