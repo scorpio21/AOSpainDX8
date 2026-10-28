@@ -151,3 +151,4 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - Los issues #5, #6, #7, #8, #9, #10, #11, #12, #13 y #14 están cerrados en GitHub.
 - El repositorio `K:\AO_Aospain\utilidades\EncodeNet8` queda limpio después del push. La equivalencia declarada es 100 % para el alcance del indexador; el gestor de superficies runtime del cliente queda fuera explícitamente.
 - Auditoría final corregida: el manual ahora declara 100 % funcional para el indexador, con `clsSurfaceManager` explícitamente fuera por pertenecer al runtime del cliente. Publicado en `3193fc0`, versión `0.0.67-beta`; build/pruebas limpias.
+- Corrección posterior: `ArgumentOutOfRangeException` en `ValidateCurrentGrhInput` al seleccionar GRH con frames sobrantes. Se corrigió el relleno/recorte seguro y se añadió regresión. Publicado en `fce9c79`, versión `0.0.68-beta`; build/pruebas limpias.
