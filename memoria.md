@@ -144,3 +144,6 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - Issue #7 completado: búsquedas, autoindexador y generación de `Indices.ini` para WE mediante `WeIndexFile`, con referencias consecutivas, preservación y confirmación. Publicado en `1b000bb`, versión `0.0.64-beta`; build/pruebas limpias e issue cerrado.
 - Issues abiertos restantes: #8 regresión con recursos reales y #9 sustitución controlada de DirectX7.
 - Próximo objetivo: issue #8.
+- Issue #8 completado: fixtures temporales no destructivos, autodetección Integer/Long, todos los estados, BMP/frames inválidos y archivos truncados. Publicado en `cf0d834`, versión `0.0.65-beta`; build/pruebas limpias e issue cerrado.
+- Issue abierto restante: #9 sustitución controlada de DirectX7.
+- Próximo objetivo: issue #9.
