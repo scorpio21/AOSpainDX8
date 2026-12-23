@@ -1,0 +1,20 @@
+# Frases de los personajes. Una por linea: fichero | texto
+# Suenan al azar al abrir la ventana. Para anadir mas basta con seguir la numeracion.
+
+comerciante1 | ¡Bienvenido, viajero! Echa un vistazo, que hoy tengo buen género.
+comerciante2 | Adelante, adelante. Mirar es gratis; tocar, ya veremos.
+comerciante3 | ¿Compras o vendes? Aquí hay trato para todo.
+comerciante4 | Buen ojo tienes. Eso no lo encuentras en otra tienda.
+comerciante5 | ¡Hombre, por fin un cliente con buena cara!
+comerciante6 | Mis precios son justos. Pregunta por ahí, si quieres.
+comerciante7 | Dime qué necesitas y vemos qué se puede hacer.
+comerciante8 | Lo mejor de estas tierras, y al mejor precio.
+comerciante9 | Venga, anímate. El oro está para gastarlo.
+
+banquero1 | Bienvenido al banco Goliath. ¿Qué deseas guardar?
+banquero2 | Buenos días. Tu oro está a salvo con nosotros.
+banquero3 | Tranquilo, de aquí no sale ni una moneda sin tu permiso.
+banquero4 | ¿Ingresar o retirar? Tú dirás.
+banquero5 | Todo está en orden, tal y como lo dejaste.
+banquero6 | Haces bien en venir. Los caminos están llenos de ladrones.
+banquero7 | Tu cofre te espera. Tómate tu tiempo.

@@ -169,6 +169,7 @@ Sub HandleData(ByVal Rdata As String)
             Loop
             Comerciando = True
             frmComerciar.Show
+            Call Sound.Voz_Play("comerciante")
             Exit Sub
         '[KEVIN]-----------------------------------------------
         '**************************************************************
@@ -196,6 +197,7 @@ Sub HandleData(ByVal Rdata As String)
             Loop
             Comerciando = True
             frmBancoObj.Show
+            Call Sound.Voz_Play("banquero")
             Exit Sub
         '---------------------------------------------------------------
         '[/KEVIN]******************

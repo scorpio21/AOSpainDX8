@@ -64,6 +64,7 @@ Dim IMPos As IMediaPosition
 
 '**** AMBIENT ********
 Dim ambient_buffer As DirectSoundSecondaryBuffer8
+Private voz_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_rain_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_rain_int_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_fire_buffer As DirectSoundSecondaryBuffer8
@@ -1154,6 +1155,31 @@ intSound = MapInfo.Ambient
 'End If
 
 End Function
+
+' Frase al azar de un personaje: Wav\Voces\<Quien>1.wav, <Quien>2.wav... (las que haya).
+' Tiene su propio canal: no corta los demas sonidos, y una voz nueva calla a la anterior.
+Public Sub Voz_Play(ByVal Quien As String)
+    Static Ultima As String
+    Dim d As DSBUFFERDESC, Total As Integer, Cual As String
+
+    On Error GoTo Fallo
+    If Fx = 1 Or Not Engine_Initialized Then Exit Sub
+
+    Do While Dir$(WavPath & "Voces\" & Quien & (Total + 1) & ".wav") <> ""
+        Total = Total + 1
+    Loop
+    If Total = 0 Then Exit Sub
+    Randomize
+    Do
+        Cual = Quien & (Int(Rnd * Total) + 1)
+    Loop While Cual = Ultima And Total > 1
+    Ultima = Cual
+
+    If Not voz_buffer Is Nothing Then voz_buffer.Stop
+    Set voz_buffer = DS.CreateSoundBufferFromFile(WavPath & "Voces\" & Cual & ".wav", d)
+    voz_buffer.Play DSBPLAY_DEFAULT
+Fallo:  ' sin voz, la ventana se abre igual
+End Sub
 
 ' Sonido de la lluvia: uno al aire libre y otro, mas apagado, bajo techo
 Private Sub Lluvia_Sonar()
