@@ -75,6 +75,8 @@ Dim ambient_rain_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_rain_int_buffer As DirectSoundSecondaryBuffer8
 Dim pajaros_buffer As DirectSoundSecondaryBuffer8
 Dim grillos_buffer As DirectSoundSecondaryBuffer8
+Dim nieve_buffer As DirectSoundSecondaryBuffer8
+Dim arena_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_fire_buffer As DirectSoundSecondaryBuffer8
 
 Private mAmbienteActual As Integer
@@ -900,6 +902,8 @@ Public Function Ambient_Stop() As Boolean
     If Not ambient_rain_int_buffer Is Nothing Then ambient_rain_int_buffer.Stop
     If Not pajaros_buffer Is Nothing Then pajaros_buffer.Stop
     If Not grillos_buffer Is Nothing Then grillos_buffer.Stop
+    If Not nieve_buffer Is Nothing Then nieve_buffer.Stop
+    If Not arena_buffer Is Nothing Then arena_buffer.Stop
     'ambient_fire_buffer.Stop
     
     play_fire = False
@@ -1232,6 +1236,11 @@ Private Sub Clima_Sonar()
 
     Clima_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, Limitar(Volumen - 100)
     Clima_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, Limitar(Volumen - 400)
+
+    ' el viento se oye menos bajo techo
+    If bTecho Then Volumen = Volumen - 1200
+    Clima_Bucle nieve_buffer, "viento_nieve.wav", ClimaAqui = ecNieve And Fx = 0, Limitar(Volumen - 700)
+    Clima_Bucle arena_buffer, "viento_arena.wav", ClimaAqui = ecArena And Fx = 0, Limitar(Volumen - 300)
 
     Clima_Bucle pajaros_buffer, "pajaros.wav", FuerzaPajaros > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaPajaros * 100) - 500)
     Clima_Bucle grillos_buffer, "grillos.wav", FuerzaGrillos > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaGrillos * 100) - 700)

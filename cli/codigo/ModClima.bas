@@ -2,9 +2,17 @@ Attribute VB_Name = "ModClima"
 Option Explicit
 
 ' Lluvia que entra y sale poco a poco, con cielo oscuro, relampagos y truenos.
+' En los mapas nevados nieva en su lugar, y en los de desierto sopla viento con arena.
 ' bRain dice si llueve (lo manda el servidor); FuerzaLluvia, cuanto se nota ahora mismo.
 
-Public FuerzaLluvia As Single       ' de 0 a 1
+Public Enum eClima
+    ecNada = 0
+    ecLluvia = 1
+    ecNieve = 2
+    ecArena = 3
+End Enum
+
+Public FuerzaLluvia As Single       ' de 0 a 1; vale tambien para la nieve y la arena
 Public FuerzaPajaros As Single      ' lo que se oyen, de 0 a 1
 Public FuerzaGrillos As Single
 
@@ -65,7 +73,7 @@ End Sub
 ' Al aire libre, sin lluvia y dentro del mundo
 Private Function CampoTranquilo() As Boolean
     If Not logged Or UserMap <= 0 Or bTecho Then Exit Function
-    If bRain And LlueveAqui Then Exit Function
+    If bRain And ClimaAqui <> ecNada Then Exit Function
     CampoTranquilo = Not EsMazmorra(UserMap) And Not EsNevado(UserMap)
 End Function
 
@@ -110,19 +118,38 @@ Public Sub CortarClima()
     Trueno = 0
 End Sub
 
-' Llueve, y en este mapa se nota
-Public Function LlueveAqui() As Boolean
+' Lo que cae ahora mismo en este mapa
+Public Function ClimaAqui() As eClima
     If FuerzaLluvia <= 0 Then Exit Function
-    LlueveAqui = True
-    If UserMap >= LBound(bLluvia) And UserMap <= UBound(bLluvia) Then LlueveAqui = (bLluvia(UserMap) <> 0)
+    If EsNevado(UserMap) Then
+        ClimaAqui = ecNieve
+    ElseIf EsDesierto(UserMap) Then
+        ClimaAqui = ecArena
+    Else
+        ClimaAqui = ecLluvia
+        If UserMap >= LBound(bLluvia) And UserMap <= UBound(bLluvia) Then
+            If bLluvia(UserMap) = 0 Then ClimaAqui = ecNada
+        End If
+    End If
 End Function
 
-' El cielo cubierto oscurece y enfria la luz del dia
+Public Function LlueveAqui() As Boolean
+    LlueveAqui = (ClimaAqui = ecLluvia)
+End Function
+
+' El cielo cubierto oscurece y enfria la luz del dia; el polvo la pone amarilla
 Public Sub OscurecerPorLluvia(ByRef R As Byte, ByRef G As Byte, ByRef B As Byte)
-    If Not LlueveAqui Then Exit Sub
-    R = R * (1 - 0.32 * FuerzaLluvia)
-    G = G * (1 - 0.27 * FuerzaLluvia)
-    B = B * (1 - 0.16 * FuerzaLluvia)
+    Select Case ClimaAqui
+        Case ecLluvia: Call Tenir(R, G, B, 0.32, 0.27, 0.16)
+        Case ecNieve: Call Tenir(R, G, B, 0.3, 0.26, 0.18)
+        Case ecArena: Call Tenir(R, G, B, 0.16, 0.22, 0.34)
+    End Select
+End Sub
+
+Private Sub Tenir(ByRef R As Byte, ByRef G As Byte, ByRef B As Byte, ByVal qR As Single, ByVal qG As Single, ByVal qB As Single)
+    R = R * (1 - qR * FuerzaLluvia)
+    G = G * (1 - qG * FuerzaLluvia)
+    B = B * (1 - qB * FuerzaLluvia)
 End Sub
 
 ' Brillo del relampago ahora mismo, de 0 a DESTELLO: un golpe y otro mas flojo

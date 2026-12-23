@@ -1655,10 +1655,10 @@ On Error Resume Next
     Next Y
     '*******************************************
         
-    'Lluvia
-    Call DibujarLluvia(frmMain.renderer.ScaleWidth, frmMain.renderer.ScaleHeight, _
-                       (minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _
-                       (minYOffset - TileBufferSize - minY) * TilePixelHeight + PixelOffsetY)
+    'Lluvia, nieve o arena
+    Call DibujarClima(frmMain.renderer.ScaleWidth, frmMain.renderer.ScaleHeight, _
+                      (minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _
+                      (minYOffset - TileBufferSize - minY) * TilePixelHeight + PixelOffsetY)
 
     'Clima**************************************
     Call ClimaX

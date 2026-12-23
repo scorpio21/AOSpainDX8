@@ -9,6 +9,18 @@ Private Const GRH_GOTA As Long = 32029   ' trazo vertical (particulas.ini)
 Private GotaX(1 To GOTAS) As Single, GotaY(1 To GOTAS) As Single, GotaV(1 To GOTAS) As Single
 Private LluviaAntes As Long
 
+' Nieve y arena, con los dibujos de Herramientas\generar_clima.py
+Private Const COPOS As Long = 220
+Private Const GRH_COPO As Long = 32030
+Private Const GRH_COPO_GRANDE As Long = 32031
+Private Const GRH_ARENA As Long = 32032
+Private Const GRH_POLVO As Long = 32033
+Private Const LADO_POLVO As Long = 256
+Private CopoX(1 To COPOS) As Single, CopoY(1 To COPOS) As Single, CopoV(1 To COPOS) As Single
+Private CoposAntes As Long, CoposBaseX As Long, CoposBaseY As Long
+Private CoposDe As eClima       ' para que se repartieron: ecNieve o ecArena
+Private PolvoX As Single, PolvoY As Single
+
 Private Type tEfecto
     Cantidad As Long
     Graficos() As Long
@@ -161,11 +173,11 @@ End Sub
 ' Se llama en cada cuadro, por encima del mapa. En mapas sin lluvia no dibuja; estando bajo
 ' techo llueve fuera, pero no sobre las casillas cubiertas.
 ' BaseX/BaseY: lo que hay que sumar a un pixel del mapa para tener el de pantalla
-Public Sub DibujarLluvia(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As Long, ByVal BaseY As Long)
+Private Sub DibujarLluvia(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As Long, ByVal BaseY As Long)
     Dim i As Long, Ahora As Long, Paso As Long, Activas As Long
     Dim c(0 To 3) As Long
 
-    If Not LlueveAqui Or GrhCount < GRH_GOTA Then Exit Sub
+    If GrhCount < GRH_GOTA Then Exit Sub
     Activas = GOTAS * FuerzaLluvia
 
     Ahora = GetTickCount
@@ -206,6 +218,105 @@ Public Sub DibujarLluvia(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As
 End Sub
 
 ' Casilla bajo techo (los mismos triggers que ponen bTecho)
+' Lo que caiga en este mapa: lluvia, nieve o arena
+Public Sub DibujarClima(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As Long, ByVal BaseY As Long)
+    Select Case ClimaAqui
+        Case ecLluvia: Call DibujarLluvia(Ancho, Alto, BaseX, BaseY)
+        Case ecNieve, ecArena: Call DibujarCopos(ClimaAqui, Ancho, Alto, BaseX, BaseY)
+    End Select
+End Sub
+
+' Copos que caen despacio, o granos de arena que cruzan la pantalla. Se mueven con
+' el mapa al andar, y el que sale por un lado entra por el otro.
+Private Sub DibujarCopos(ByVal Clima As eClima, ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As Long, ByVal BaseY As Long)
+    Dim i As Long, Ahora As Long, Paso As Long, dX As Long, dY As Long
+    Dim Grh As Long, Brillo As Single, Cuantos As Long, c(0 To 3) As Long
+
+    If GrhCount < GRH_POLVO Then Exit Sub
+
+    Ahora = GetTickCount
+    Paso = Ahora - CoposAntes
+    CoposAntes = Ahora
+    If Paso < 0 Or Paso > 200 Or CoposDe <> Clima Then
+        CoposDe = Clima
+        For i = 1 To COPOS
+            CopoX(i) = Rnd * (Ancho + 60) - 30
+            CopoY(i) = Rnd * (Alto + 60) - 30
+            CopoV(i) = IIf(Clima = ecNieve, 0.03 + Rnd * 0.03, 0.4 + Rnd * 0.35)    ' pixeles por milisegundo
+        Next i
+        Paso = 0
+    End If
+
+    dX = BaseX - CoposBaseX
+    dY = BaseY - CoposBaseY
+    CoposBaseX = BaseX
+    CoposBaseY = BaseY
+    If Abs(dX) > 64 Or Abs(dY) > 64 Then dX = 0: dY = 0      ' cambio de mapa o teletransporte
+
+    If Clima = ecArena And Not bTecho Then Call DibujarPolvo(Ancho, Alto, Paso, dX, dY)
+
+    Cuantos = IIf(Clima = ecNieve, COPOS, COPOS \ 2)
+    For i = 1 To Cuantos
+        If Clima = ecNieve Then
+            Grh = IIf(i Mod 4 = 0, GRH_COPO_GRANDE, GRH_COPO)
+            CopoX(i) = CopoX(i) + dX + (Sin(Ahora / 1100 + i) * 0.025 - 0.012) * Paso
+            CopoY(i) = CopoY(i) + dY + CopoV(i) * IIf(i Mod 4 = 0, 1.5, 1) * Paso
+        Else
+            Grh = GRH_ARENA
+            CopoX(i) = CopoX(i) + dX - CopoV(i) * Paso
+            CopoY(i) = CopoY(i) + dY + (Sin(Ahora / 700 + i) * 0.03 + 0.02) * Paso
+        End If
+        CopoX(i) = Vuelta(CopoX(i), Ancho)
+        CopoY(i) = Vuelta(CopoY(i), Alto)
+
+        ' van apareciendo de uno en uno, sin saltos
+        Brillo = (FuerzaLluvia * (Cuantos + 20) - i) / 20
+        If Brillo > 1 Then Brillo = 1
+        If Brillo > 0 Then
+            If Not bTecho Then
+                Call PintarCopo(Clima, Grh, i, Brillo, c)
+            ElseIf Not Cubierta(Int((CopoX(i) - BaseX) / 32), Int((CopoY(i) - BaseY) / 32)) Then
+                Call PintarCopo(Clima, Grh, i, Brillo, c)
+            End If
+        End If
+    Next i
+End Sub
+
+Private Sub PintarCopo(ByVal Clima As eClima, ByVal Grh As Long, ByVal i As Long, ByVal Brillo As Single, ByRef c() As Long)
+    Dim k As Long
+    If Clima = ecNieve Then
+        c(0) = D3DColorARGB(255, 235 * Brillo, 240 * Brillo, 255 * Brillo)
+    Else
+        c(0) = D3DColorARGB(255, 120 * Brillo, 100 * Brillo, 65 * Brillo)
+    End If
+    For k = 1 To 3: c(k) = c(0): Next k
+    Call DDrawTransGrhIndextoSurface(Grh, CopoX(i), CopoY(i), 0, c(), True)
+End Sub
+
+Private Function Vuelta(ByVal Valor As Single, ByVal Lado As Long) As Single
+    Vuelta = Valor
+    If Vuelta < -30 Then Vuelta = Vuelta + Lado + 60
+    If Vuelta > Lado + 30 Then Vuelta = Vuelta - Lado - 60
+End Function
+
+' Velo de polvo que recorre la pantalla
+Private Sub DibujarPolvo(ByVal Ancho As Long, ByVal Alto As Long, ByVal Paso As Long, ByVal dX As Long, ByVal dY As Long)
+    Dim X As Long, Y As Long, k As Long, c(0 To 3) As Long
+
+    PolvoX = PolvoX + dX - 0.16 * Paso
+    PolvoY = PolvoY + dY
+    PolvoX = PolvoX - Int(PolvoX / LADO_POLVO) * LADO_POLVO
+    PolvoY = PolvoY - Int(PolvoY / LADO_POLVO) * LADO_POLVO
+    For k = 0 To 3
+        c(k) = D3DColorARGB(255, 85 * FuerzaLluvia, 70 * FuerzaLluvia, 44 * FuerzaLluvia)
+    Next k
+    For Y = Int(PolvoY) - LADO_POLVO To Alto Step LADO_POLVO
+        For X = Int(PolvoX) - LADO_POLVO To Ancho Step LADO_POLVO
+            Call DDrawTransGrhIndextoSurface(GRH_POLVO, X, Y, 0, c(), True)
+        Next X
+    Next Y
+End Sub
+
 Private Function Cubierta(ByVal X As Long, ByVal Y As Long) As Boolean
     If X < LBound(MapData, 1) Or X > UBound(MapData, 1) Then Exit Function
     If Y < LBound(MapData, 2) Or Y > UBound(MapData, 2) Then Exit Function
