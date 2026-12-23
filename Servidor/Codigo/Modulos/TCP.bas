@@ -1284,7 +1284,7 @@ Call SendData(ToIndex, UserIndex, 0, "IU" & UserIndex) 'Enviamos el User index
 Call SendData(ToIndex, UserIndex, 0, "CM" & UserList(UserIndex).Pos.Map & "," & MapInfo(UserList(UserIndex).Pos.Map).MapVersion) 'Carga el mapa
 Call SendData(ToIndex, UserIndex, 0, "TM" & MapInfo(UserList(UserIndex).Pos.Map).Music)
 
-If Lloviendo Then Call SendData(ToIndex, UserIndex, 0, "LLU")
+Call SendData(ToIndex, UserIndex, 0, "LLU" & IIf(Lloviendo, 1, 0))
 
 Call UpdateUserMap(UserIndex)
 Call SendUserStatsBox(UserIndex)
@@ -4074,7 +4074,7 @@ End If
 
 If UCase$(rdata) = "/LLUVIA" Then
     Lloviendo = Not Lloviendo
-    Call SendData(ToAll, 0, 0, "LLU")
+    Call SendData(ToAll, 0, 0, "LLU" & IIf(Lloviendo, 1, 0))
     Exit Sub
 End If
 

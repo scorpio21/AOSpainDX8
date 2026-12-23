@@ -532,13 +532,13 @@ Sub HandleData(ByVal Rdata As String)
         Case "BKW"                  ' >>>>> Pausa :: BKW
             pausa = Not pausa
             Exit Sub
-        Case "LLU"                  ' >>>>> LLuvia!
-            If Not InMapBounds(UserPos.X, UserPos.Y) Then Exit Sub
-            bTecho = IIf(MapData(UserPos.X, UserPos.Y).trigger = 1 Or _
-            MapData(UserPos.X, UserPos.Y).trigger = 2 Or _
-            MapData(UserPos.X, UserPos.Y).trigger = 4, True, False)
-            'DX8: la lluvia ambiental no esta soportada en clsSoundEngine, solo cambiamos el estado
-            bRain = Not bRain
+        Case "LLU"                  ' >>>>> Lluvia :: LLU1 llueve, LLU0 no
+            bRain = (Val(Mid$(Rdata, 4)) <> 0)
+            If InMapBounds(UserPos.X, UserPos.Y) Then
+                bTecho = (MapData(UserPos.X, UserPos.Y).trigger = 1 Or _
+                          MapData(UserPos.X, UserPos.Y).trigger = 2 Or _
+                          MapData(UserPos.X, UserPos.Y).trigger = 4)
+            End If
             Exit Sub
         Case "QDL"                  ' >>>>> Quitar Dialogo :: QDL
             Rdata = Right$(Rdata, Len(Rdata) - 3)

@@ -1136,24 +1136,24 @@ If Not Lloviendo Then
             If RandomNumber(1, 100) <= 10 Then
                 Lloviendo = True
                 MinutosSinLluvia = 0
-                Call SendData(ToAll, 0, 0, "LLU")
+                Call SendData(ToAll, 0, 0, "LLU" & IIf(Lloviendo, 1, 0))
             End If
     ElseIf MinutosSinLluvia >= 1440 Then
                 Lloviendo = True
                 MinutosSinLluvia = 0
-                Call SendData(ToAll, 0, 0, "LLU")
+                Call SendData(ToAll, 0, 0, "LLU" & IIf(Lloviendo, 1, 0))
     End If
 Else
     MinutosLloviendo = MinutosLloviendo + 1
     If MinutosLloviendo >= 5 Then
             Lloviendo = False
-            Call SendData(ToAll, 0, 0, "LLU")
+            Call SendData(ToAll, 0, 0, "LLU" & IIf(Lloviendo, 1, 0))
             MinutosLloviendo = 0
     Else
             If RandomNumber(1, 100) <= 7 Then
                 Lloviendo = False
                 MinutosLloviendo = 0
-                Call SendData(ToAll, 0, 0, "LLU")
+                Call SendData(ToAll, 0, 0, "LLU" & IIf(Lloviendo, 1, 0))
             End If
     End If
 End If
