@@ -370,6 +370,7 @@ End Sub
 ' --- CARGA INICIAL ---
 Private Sub Form_Load()
     EngineRun = False
+    version.Caption = "v" & App.Major & "." & App.Minor & " Beta: 1"
     
     ' Seteamos el puerto por defecto
     PortTxt.Text = Config_Inicio.Puerto

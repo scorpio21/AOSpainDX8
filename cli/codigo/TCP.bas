@@ -889,6 +889,7 @@ Sub HandleData(ByVal Rdata As String)
         Case "INIAC"
             Rdata = Right$(Rdata, Len(Rdata) - 5)
             Call LimpiarPJsCuentas
+            EstadoLogin = LoginAccount   ' tras crear un personaje se quedaba en otro estado
             frmCuent.Label3.Caption = ReadField(1, Rdata, 44)
             ' Al crear un personaje, la pantalla de creacion (modal) sigue encima: se cierra
             If frmCrearPersonaje.Visible Then Unload frmCrearPersonaje

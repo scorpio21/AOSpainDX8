@@ -1308,7 +1308,7 @@ Select Case Index
             Call Play_Midi
         End If
         
-        frmConnect.Picture = LoadPicture(App.Path & "\Graficos\conectar.jpg")
+        If frmCuent.Visible Then EstadoLogin = LoginAccount
         Me.Visible = False
         
         
