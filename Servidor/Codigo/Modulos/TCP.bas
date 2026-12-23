@@ -358,6 +358,20 @@ If Not AsciiValidos(Name) Then
     Exit Function
 End If
 
+' Los permisos se dan por el nombre: los de la lista de administradores no se pueden crear.
+' Para dar de alta uno nuevo: crear el personaje y despues anadirlo a Server.ini.
+If EsDios(Name) Or EsSemiDios(Name) Or EsConsejero(Name) Then
+    Call SendData(ToIndex, UserIndex, 0, "ERRNombre reservado.")
+    ConnectNewUser = False
+    Exit Function
+End If
+
+If Not (CampoSeguro(UserEmail) And CampoSeguro(Hogar) And CampoSeguro(UserRaza) And CampoSeguro(UserClase) And CampoSeguro(UserSexo)) Then
+    Call SendData(ToIndex, UserIndex, 0, "ERRHay caracteres no permitidos.")
+    ConnectNewUser = False
+    Exit Function
+End If
+
 Dim LoopC As Integer
 Dim totalskpts As Long
   
@@ -487,7 +501,7 @@ If totalskpts > 10 Then
 End If
 '%%%%%%%%%%%%% PREVENIR HACKEO DE LOS SKILLS %%%%%%%%%%%%%
 
-UserList(UserIndex).Password = Password
+UserList(UserIndex).Password = ClaveGuardar(Password)
 UserList(UserIndex).Char.Heading = SOUTH
 
 Call Randomize(Timer)
@@ -627,19 +641,33 @@ IsYourChr = False
 
 For i = 1 To numPjs
     ChrToView = GetVar(AccountsPath & Account & ".act", "PJS", "PJ" & i)
-    If ChrToView = PJ Then IsYourChr = True
+    If UCase$(ChrToView) = UCase$(PJ) Then IsYourChr = True
 Next i
 
 End Function
 
 Sub ConnectAccount(ByVal UserIndex As Integer, Name As String, Password As String)
 
-If Password <> GetVar(AccountsPath & Name & ".act", Name, "password") Then
-    Call SendData(ToIndex, UserIndex, 0, "ERRPassword incorrecto.")
+Dim Guardada As String
+Dim Ip As String
+Ip = frmMain.Socket2(UserIndex).PeerAddress
+If IntentoBloqueado(Ip, Name) Then
+    Call SendData(ToIndex, UserIndex, 0, "ERRDemasiados intentos. Espera 10 minutos.")
     Call CloseSocket(UserIndex)
     Exit Sub
 End If
 
+Guardada = GetVar(AccountsPath & Name & ".act", Name, "password")
+If Not ClaveCoincide(Password, Guardada) Then
+    Call IntentoFallido(Ip, Name)
+    Call SendData(ToIndex, UserIndex, 0, "ERRPassword incorrecto.")
+    Call CloseSocket(UserIndex)
+    Exit Sub
+End If
+Call IntentoAcertado(Name)
+If ClaveEsAntigua(Guardada) Then Call WriteVar(AccountsPath & Name & ".act", Name, "Password", ClaveGuardar(Password))
+
+UserList(UserIndex).CuentaSesion = Name
 UserList(UserIndex).Accounted = Name
 UserList(UserIndex).AccountedPass = Password
 
@@ -692,6 +720,16 @@ Sub CreateAccount(ByVal Account As String, Password As String, Mail As String, p
 
 On Error GoTo errhandler
 
+If Not NombreCuentaValido(Account) Then
+    Call SendData(ToIndex, UserIndex, 0, "ERRNombre de cuenta invalido: solo letras y espacios.")
+    Exit Sub
+End If
+
+If Not (CampoSeguro(Mail) And CampoSeguro(pregunta) And CampoSeguro(Respuesta)) Then
+    Call SendData(ToIndex, UserIndex, 0, "ERRHay caracteres no permitidos.")
+    Exit Sub
+End If
+
 If FileExist(AccountsPath & Account & ".act", vbNormal) = True Then
 Call SendData(ToIndex, UserIndex, 0, "ERREl nombre de la cuenta ya esta siendo utilizado por otro usuario.")
     Exit Sub
@@ -703,7 +741,7 @@ n = FreeFile()
 
 Open AccountsPath & Account & ".act" For Output As n
     Print #n, "[" & Account & "]"
-    Print #n, "password=" & MD5String(Password)
+    Print #n, "password=" & ClaveGuardar(MD5String(Password))
     Print #n, "mail=" & Mail
     Print #n, "Pregunta=" & pregunta
     Print #n, "Respuesta=" & Respuesta
@@ -755,6 +793,34 @@ End If
 
 End Function
 
+' Cuenta con nombre valido, existente y sin demasiados fallos. Si no, avisa y corta.
+Private Function CuentaPermitida(ByVal UserIndex As Integer, ByVal Cuenta As String) As Boolean
+    Dim Motivo As String
+    If IntentoBloqueado(frmMain.Socket2(UserIndex).PeerAddress, Cuenta) Then
+        Motivo = "ERRDemasiados intentos. Espera 10 minutos."
+    ElseIf Not NombreCuentaValido(Cuenta) Then
+        Motivo = "ERRLa cuenta no existe."
+    ElseIf Not CuentaExiste(CStr(Cuenta)) Then
+        Call IntentoFallido(frmMain.Socket2(UserIndex).PeerAddress, Cuenta)
+        Motivo = "ERRLa cuenta no existe."
+    Else
+        CuentaPermitida = True
+        Exit Function
+    End If
+    Call SendData(ToIndex, UserIndex, 0, Motivo)
+    Call CloseSocket(UserIndex)
+End Function
+
+' Cambia la clave de la cuenta y la de todos sus personajes.
+Private Sub CambiarClave(ByVal Cuenta As String, ByVal Recibida As String)
+    Dim i As Integer, Pj As String
+    Call WriteVar(AccountsPath & Cuenta & ".act", Cuenta, "Password", ClaveGuardar(Recibida))
+    For i = 1 To val(GetVar(AccountsPath & Cuenta & ".act", "PJS", "NumPjs"))
+        Pj = GetVar(AccountsPath & Cuenta & ".act", "PJS", "PJ" & i)
+        If Pj <> "" Then Call WriteVar(CharPath & Pj & ".chr", "INIT", "Password", ClaveGuardar(Recibida))
+    Next i
+End Sub
+
 Function CuentaExiste(Cuenta As String) As Boolean
 If FileExist(AccountsPath & Cuenta & ".act", vbNormal) Then
     CuentaExiste = True
@@ -778,6 +844,7 @@ On Error GoTo errhandler
     
     UserList(UserIndex).ConnID = -1
     UserList(UserIndex).NumeroPaquetesPorMiliSec = 0
+    Call OlvidarSesion(UserIndex)
             
     If UserList(UserIndex).Flags.UserLogged Then
             If NumUsers <> 0 Then NumUsers = NumUsers - 1
@@ -1074,7 +1141,18 @@ If FileExist(CharPath & UCase$(Name) & ".chr", vbNormal) = False Then
 End If
 
 '¿Es el passwd valido?
-If UCase$(Password) <> UCase$(GetVar(CharPath & UCase$(Name) & ".chr", "INIT", "Password")) Then
+Dim Guardada As String
+Dim Ip As String
+Ip = frmMain.Socket2(UserIndex).PeerAddress
+If IntentoBloqueado(Ip, Name) Then
+    Call SendData(ToIndex, UserIndex, 0, "ERRDemasiados intentos. Espera 10 minutos.")
+    Call CloseSocket(UserIndex)
+    Exit Sub
+End If
+
+Guardada = GetVar(CharPath & UCase$(Name) & ".chr", "INIT", "Password")
+If Not ClaveCoincide(Password, Guardada) Then
+    Call IntentoFallido(Ip, Name)
     Call SendData(ToIndex, UserIndex, 0, "ERRPassword incorrecto.")
     'Call frmMain.Socket2(UserIndex).Disconnect
     Call CloseSocket(UserIndex)
@@ -1145,7 +1223,9 @@ End If
 'Nombre de sistema
 UserList(UserIndex).Name = Name
 
-UserList(UserIndex).Password = Password
+Call IntentoAcertado(Name)
+If ClaveEsAntigua(Guardada) Then Guardada = ClaveGuardar(Password)
+UserList(UserIndex).Password = Guardada  ' es lo que graba SaveUser
 UserList(UserIndex).ip = frmMain.Socket2(UserIndex).PeerAddress
   
 'Info
@@ -1310,6 +1390,13 @@ UserList(UserIndex).Char.loops = 0
 UserList(UserIndex).Char.ShieldAnim = 0
 UserList(UserIndex).Char.WeaponAnim = 0
 
+End Sub
+
+Sub OlvidarSesion(ByVal UserIndex As Integer)
+    UserList(UserIndex).CuentaSesion = ""
+    UserList(UserIndex).CuentaRecuperar = ""
+    UserList(UserIndex).Accounted = ""
+    UserList(UserIndex).AccountedPass = ""
 End Sub
 
 Sub ResetBasicUserInfo(ByVal UserIndex As Integer)
@@ -1631,7 +1718,7 @@ Dim PassName As String
 Dim pregunta As String
 Dim PassActual As String
 Dim Newpass As String
-Dim PasswordGen As Integer
+Dim PasswordGen As String
 Dim Personaje As String
 Dim Acc As String
 Dim NCuenta As String
@@ -1760,7 +1847,17 @@ If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" And Left$(r
                          Exit Sub
                      End If
                      
-                     If ConnectNewUser(UserIndex, ReadField(1, rdata, 44), ReadField(2, rdata, 44), val(ReadField(3, rdata, 44)), ReadField(4, rdata, 44), ReadField(6, rdata, 44), ReadField(7, rdata, 44), _
+                     Passw = ReadField(2, rdata, 44)
+                     If ReadField(39, rdata, 44) <> "" Then
+                         If UCase$(ReadField(39, rdata, 44)) <> UCase$(UserList(UserIndex).CuentaSesion) Then
+                             Call SendData(ToIndex, UserIndex, 0, "ERRVuelve a entrar en tu cuenta.")
+                             Call CloseSocket(UserIndex)
+                             Exit Sub
+                         End If
+                         Passw = UserList(UserIndex).AccountedPass
+                     End If
+
+                     If ConnectNewUser(UserIndex, ReadField(1, rdata, 44), Passw, val(ReadField(3, rdata, 44)), ReadField(4, rdata, 44), ReadField(6, rdata, 44), ReadField(7, rdata, 44), _
                      ReadField(8, rdata, 44), ReadField(9, rdata, 44), ReadField(10, rdata, 44), ReadField(11, rdata, 44), ReadField(12, rdata, 44), ReadField(13, rdata, 44), _
                      ReadField(14, rdata, 44), ReadField(15, rdata, 44), ReadField(16, rdata, 44), ReadField(17, rdata, 44), ReadField(18, rdata, 44), ReadField(19, rdata, 44), _
                      ReadField(20, rdata, 44), ReadField(21, rdata, 44), ReadField(22, rdata, 44), ReadField(23, rdata, 44), ReadField(24, rdata, 44), ReadField(25, rdata, 44), _
@@ -1781,44 +1878,46 @@ If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" And Left$(r
                 rdata = Right$(rdata, Len(rdata) - 6)
                 CuentaName = ReadField(1, rdata, Asc(","))
                 Respuesta = ReadField(2, rdata, Asc(","))
-                If Respuesta <> GetVar(AccountsPath & CuentaName & ".act", CuentaName, "Respuesta") Then
-                    Call SendData(ToIndex, UserIndex, 0, "ERRLa respuesta es incorrecta.")
-                    CloseSocket (UserIndex)
-                    Exit Sub
-                Else
-                    PasswordGen = RandomNumber(100, 999)
-                    Call SendData(ToIndex, UserIndex, 0, "GENPAS" & PasswordGen)
-                    Call WriteVar(AccountsPath & CuentaName & ".act", CuentaName, "Password", MD5String(CStr(PasswordGen)))
-                    For ii = 1 To val(GetVar(AccountsPath & CuentaName & ".act", "PJS", "NumPjs"))
-                        PersonajeAsd = GetVar(AccountsPath & CuentaName & ".act", "PJS", "pj" & ii)
-                        Call WriteVar(CharPath & PersonajeAsd & ".chr", "INIT", "Password", MD5String(CStr(PasswordGen)))
-                    Next ii
+                ' solo despues de acertar el correo (RECCUU) en esta misma conexion
+                If Not CuentaPermitida(UserIndex, CuentaName) Then Exit Sub
+                If UCase$(CuentaName) <> UCase$(UserList(UserIndex).CuentaRecuperar) Then
+                    Call SendData(ToIndex, UserIndex, 0, "ERRPrimero indica la cuenta y su e-mail.")
+                    Call CloseSocket(UserIndex)
                     Exit Sub
                 End If
+                If Respuesta = "" Or Respuesta <> GetVar(AccountsPath & CuentaName & ".act", CuentaName, "Respuesta") Then
+                    Call IntentoFallido(frmMain.Socket2(UserIndex).PeerAddress, CuentaName)
+                    Call SendData(ToIndex, UserIndex, 0, "ERRLa respuesta es incorrecta.")
+                    Call CloseSocket(UserIndex)
+                    Exit Sub
+                End If
+                UserList(UserIndex).CuentaRecuperar = ""
+                Call IntentoAcertado(CuentaName)
+                PasswordGen = TextoAzar(10)
+                Call SendData(ToIndex, UserIndex, 0, "GENPAS" & PasswordGen)
+                Call CambiarClave(CuentaName, MD5String(PasswordGen))
+                Exit Sub
 
             Case "RECCUU" 'primera parte de recuperar cuenta.
                 rdata = Right$(rdata, Len(rdata) - 6)
                 CuentaName = ReadField(1, rdata, Asc(","))
                 mailName = ReadField(2, rdata, Asc(","))
-                preguntapedida = GetVar(AccountsPath & CuentaName & ".act", CuentaName, "Pregunta")
-                If Not CuentaExiste(CuentaName) Then
-                    Call SendData(ToIndex, UserIndex, 0, "ERRLa cuenta no existe.")
-                    CloseSocket (UserIndex)
-                    Exit Sub
-                End If
-                If mailName <> GetVar(AccountsPath & CuentaName & ".act", CuentaName, "mail") Then
+                If Not CuentaPermitida(UserIndex, CuentaName) Then Exit Sub
+                If mailName = "" Or mailName <> GetVar(AccountsPath & CuentaName & ".act", CuentaName, "mail") Then
+                    Call IntentoFallido(frmMain.Socket2(UserIndex).PeerAddress, CuentaName)
                     Call SendData(ToIndex, UserIndex, 0, "ERRE-mail Incorrecto.")
-                    CloseSocket (UserIndex)
+                    Call CloseSocket(UserIndex)
                     Exit Sub
                 End If
-                Call SendData(ToIndex, UserIndex, 0, "PEDPRE" & preguntapedida)
+                UserList(UserIndex).CuentaRecuperar = CuentaName
+                Call SendData(ToIndex, UserIndex, 0, "PEDPRE" & GetVar(AccountsPath & CuentaName & ".act", CuentaName, "Pregunta"))
                 Exit Sub
 
             Case "PEDPRE" 'ENVIO DE LA PREGUNTA SECRETA
                 rdata = Right$(rdata, Len(rdata) - 6)
                 CuentaName = UCase$(ReadField(1, rdata, Asc(",")))
-                preguntapedida = GetVar(AccountsPath & CuentaName & ".act", CuentaName, "Pregunta")
-                Call SendData(ToIndex, UserIndex, 0, "PEDPRE" & preguntapedida)
+                If Not CuentaPermitida(UserIndex, CuentaName) Then Exit Sub
+                Call SendData(ToIndex, UserIndex, 0, "PEDPRE" & GetVar(AccountsPath & CuentaName & ".act", CuentaName, "Pregunta"))
                 Exit Sub
 
             Case "REPASS" 'Cambio de pass
@@ -1828,30 +1927,37 @@ If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" And Left$(r
                 Respuesta = ReadField(3, rdata, Asc(","))
                 PassActual = ReadField(4, rdata, Asc(","))
                 Newpass = ReadField(5, rdata, Asc(","))
-                If pregunta <> GetVar(AccountsPath & PassName & ".act", PassName, "Pregunta") Then
-                    Call SendData(ToIndex, UserIndex, 0, "ERRLa pregunta secreta que nos proporciono, no coincide con la del registro.")
+                If Not CuentaPermitida(UserIndex, PassName) Then Exit Sub
+                If pregunta <> GetVar(AccountsPath & PassName & ".act", PassName, "Pregunta") _
+                Or Respuesta <> GetVar(AccountsPath & PassName & ".act", PassName, "Respuesta") _
+                Or Not ClaveCoincide(MD5String(PassActual), GetVar(AccountsPath & PassName & ".act", PassName, "password")) Then
+                    Call IntentoFallido(frmMain.Socket2(UserIndex).PeerAddress, PassName)
+                    Call SendData(ToIndex, UserIndex, 0, "ERRLa pregunta, la respuesta o la password actual no coinciden.")
                     Exit Sub
                 End If
-                If Respuesta <> GetVar(AccountsPath & PassName & ".act", PassName, "Respuesta") Then
-                    Call SendData(ToIndex, UserIndex, 0, "ERRLa respuesta secreta que nos proporciono, no coincide con la del registro.")
+                If Len(Newpass) < 6 Then
+                    Call SendData(ToIndex, UserIndex, 0, "ERRLa password nueva es demasiado corta.")
                     Exit Sub
                 End If
-                If MD5String(PassActual) <> GetVar(AccountsPath & PassName & ".act", PassName, "password") Then
-                    Call SendData(ToIndex, UserIndex, 0, "ERRLa Password actual que nos proporciono, no coincide con la del registro.")
-                    Exit Sub
-                End If
-                Call WriteVar(AccountsPath & PassName & ".act", PassName, "Password", MD5String(Newpass))
-                For ii = 1 To val(GetVar(AccountsPath & PassName & ".act", "PJS", "NumPjs"))
-                    PersonajeAsd = GetVar(AccountsPath & PassName & ".act", "PJS", "pj" & ii)
-                    Call WriteVar(CharPath & PersonajeAsd & ".chr", "INIT", "Password", MD5String(Newpass))
-                Next ii
+                Call IntentoAcertado(PassName)
+                Call CambiarClave(PassName, MD5String(Newpass))
                 Call SendData(ToIndex, UserIndex, 0, "ERRLa password de su cuenta fue cambiada con exito. Ahora para logear debera de utilizar la nueva.")
                 Exit Sub
 
             Case "OOLOGI"
                 rdata = Right$(rdata, Len(rdata) - 6)
                 Personaje = ReadField(1, rdata, Asc(","))
-                Acc = ReadField(2, rdata, Asc(","))
+                Acc = UserList(UserIndex).CuentaSesion  ' la que diga el cliente no vale
+                If Acc = "" Then
+                    Call SendData(ToIndex, UserIndex, 0, "ERRVuelve a entrar en tu cuenta.")
+                    Call CloseSocket(UserIndex)
+                    Exit Sub
+                End If
+                If Not AsciiValidos(Personaje) Or Not IsYourChr(Acc, Personaje) Then
+                    Call LogHackAttemp("IP:" & frmMain.Socket2(UserIndex).PeerAddress & " pidio un personaje ajeno: " & Personaje)
+                    Call CloseSocket(UserIndex)
+                    Exit Sub
+                End If
                 If Not PersonajeExiste(Personaje) Then
                     Call SendData(ToIndex, UserIndex, 0, "ERREl personaje no existe.")
                     Call CloseSocket(UserIndex)
@@ -1908,8 +2014,13 @@ Select Case Left$(rdata, 4)
             Dim PjsRestantes(1 To 8) As String
 
             CharName = UCase$(ReadField(1, rdata, Asc(",")))
-            AccName = ReadField(2, rdata, Asc(","))
-            If CharName = "" Or AccName = "" Then Exit Sub
+            AccName = UserList(UserIndex).CuentaSesion
+            If AccName = "" Or UCase$(AccName) <> UCase$(ReadField(2, rdata, Asc(","))) Then
+                Call LogHackAttemp("IP:" & frmMain.Socket2(UserIndex).PeerAddress & " intento borrar sin haber entrado en la cuenta.")
+                Call CloseSocket(UserIndex)
+                Exit Sub
+            End If
+            If CharName = "" Or Not AsciiValidos(CharName) Then Exit Sub
             actPath = AccountsPath & AccName & ".act"
             TotalPJsAccount = val(GetVar(actPath, "PJS", "NumPjs"))
             EsDeLaCuenta = False
@@ -1974,7 +2085,12 @@ Select Case Left$(rdata, 4)
         End If
 
         '¿Es el passwd valido?
-        If UCase$(ReadField(2, rdata, 44)) <> UCase$(GetVar(CharPath & UCase$(Arg1) & ".chr", "INIT", "Password")) Then
+        If IntentoBloqueado(frmMain.Socket2(UserIndex).PeerAddress, Arg1) Then
+            Call CloseSocket(UserIndex)
+            Exit Sub
+        End If
+        If Not ClaveCoincide(ReadField(2, rdata, 44), GetVar(CharPath & UCase$(Arg1) & ".chr", "INIT", "Password")) Then
+            Call IntentoFallido(frmMain.Socket2(UserIndex).PeerAddress, Arg1)
             Call CloseSocket(UserIndex)
             Exit Sub
         End If
@@ -1998,6 +2114,7 @@ ExitErr1:
         bPass = ReadField(3, rdata, Asc(","))
         bMail = ReadField(4, rdata, Asc(","))
         bRespuesta = ReadField(5, rdata, Asc(","))
+        If Not CuentaPermitida(UserIndex, bAccName) Then Exit Sub
         bPath = AccountsPath & bAccName & ".act"
         realPass = GetVar(bPath, bAccName, "Password")
         realMail = GetVar(bPath, bAccName, "Mail")
@@ -2006,7 +2123,8 @@ ExitErr1:
             Call SendData(ToIndex, UserIndex, 0, "ERREl nombre no es el correcto.")
             Exit Sub
         End If
-        If MD5String(bPass) <> realPass Then
+        If Not ClaveCoincide(MD5String(bPass), realPass) Then
+            Call IntentoFallido(frmMain.Socket2(UserIndex).PeerAddress, bAccName)
             Call SendData(ToIndex, UserIndex, 0, "ERRLa Password es incorrecta.")
             Exit Sub
         End If
@@ -3617,7 +3735,7 @@ Select Case UCase$(Left$(rdata, 8))
              Call SendData(ToIndex, UserIndex, 0, "||El password debe tener al menos 6 caracteres." & FONTTYPE_INFO)
         Else
              Call SendData(ToIndex, UserIndex, 0, "||El password ha sido cambiado." & FONTTYPE_INFO)
-             UserList(UserIndex).Password = rdata
+             UserList(UserIndex).Password = ClaveGuardar(rdata)
         End If
         Exit Sub
     Case "ACTGNEWS"

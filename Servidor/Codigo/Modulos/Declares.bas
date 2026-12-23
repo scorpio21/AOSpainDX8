@@ -939,6 +939,8 @@ Type User
     '[/Alejo]
     Accounted As String
     AccountedPass As String
+    CuentaSesion As String     ' solo la pone ALOGIN
+    CuentaRecuperar As String  ' correo acertado, falta la respuesta
 End Type
 
 

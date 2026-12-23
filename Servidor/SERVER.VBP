@@ -47,6 +47,7 @@ Module=Queue; Codigo\Modulos\Queue.bas
 Module=mdlCOmercioConUsuario; Codigo\Modulos\mdlCOmercioConUsuario.bas
 Module=History; Codigo\Modulos\History.bas
 Module=modBanco; Codigo\Modulos\modBanco.bas
+Module=modSeguridad; Codigo\Modulos\modSeguridad.bas
 Module=modQuests; Codigo\Modulos\modQuests.bas
 Class=clsLeerInis; Codigo\Clases\clsLeerInis.cls
 Module=mdlLeeMapas; Codigo\Modulos\mdlLeeMapas.bas

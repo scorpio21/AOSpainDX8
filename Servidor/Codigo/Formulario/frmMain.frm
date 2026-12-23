@@ -874,6 +874,7 @@ On Error Resume Next
                 Exit Sub
             End If
             
+            Call OlvidarSesion(NewIndex)
             UserList(NewIndex).ConnID = SocketId
             
             If DebugSocket Then frmDebugSocket.Text1.Text = frmDebugSocket.Text1.Text & Socket2(NewIndex).PeerAddress & " logged." & vbCrLf
