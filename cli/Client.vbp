@@ -8,6 +8,7 @@ Object={48E59290-9880-11CF-9754-00AA00C00908}#1.0#0; MSINET.OCX
 Form=CODIGO\frmCantidad.frm
 Form=CODIGO\frmCargando.frm
 Form=CODIGO\frmComerciar.frm
+Form=CODIGO\frmMapaMundo.frm
 Form=codigo\frmConnect.frm
 Form=codigo\frmMain.frm
 Form=CODIGO\frmOldPersonaje.frm

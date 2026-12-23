@@ -874,6 +874,8 @@ If (Not SendTxt.Visible) And _
                 End If
             Case vbKeyF5:
                 Call frmOpciones.Show(vbModeless, frmMain)
+            Case vbKeyF2:
+                frmMapaMundo.Show vbModeless, frmMain
         End Select
 End Sub
 

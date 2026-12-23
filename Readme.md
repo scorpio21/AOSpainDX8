@@ -14,6 +14,10 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - El terreno de los mapas vecinos se ve antes de llegar al borde.
 - Los jugadores, las criaturas y los objetos del otro lado son visibles. No se puede atacar ni interactuar a través de la frontera.
 
+**Mapa del mundo** (tecla **F2**)
+- Muestra dónde estás y, al hacer clic en un mapa, sus criaturas, sus datos y lo que sueltan.
+- Casillas **Dungeons** (mazmorras) y **Referencias** (nombres), y buscador por número de mapa, nombre o criatura.
+
 **Comportamiento de las criaturas** *(pendiente de prueba en el juego)*
 - Una criatura persigue como máximo 15 casillas, incluso al mapa vecino y, tras 10 segundos sin avanzar, regresa a su sitio.
 - En zona segura, los guardias eliminan a las criaturas hostiles que ven. No sueltan objetos ni oro y no dan experiencia.
@@ -77,6 +81,14 @@ python Herramientas/generar_vecinos.py
 ```
 
 Actualiza `cli/Init/vecinos.ini` y `Servidor/Dat/vecinos.ini`. Las uniones que no encajan en la rejilla se listan al terminar y conservan el cambio de mapa tradicional.
+
+### Mapa del mundo del juego
+
+Los datos de la tecla F2 se generan a partir de los mapas y las criaturas. Requiere Python con Pillow:
+
+```powershell
+python Herramientas/generar_mapa_juego.py
+```
 
 ## Limitaciones conocidas
 
