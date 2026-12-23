@@ -1084,6 +1084,7 @@ End If
 'Cargamos los datos del personaje
 Call LoadUserInit(UserIndex, CharPath & UCase$(Name) & ".chr")
 Call LoadUserStats(UserIndex, CharPath & UCase$(Name) & ".chr")
+Call QuestsCargar(UserIndex, CharPath & UCase$(Name) & ".chr")
 'Call CorregirSkills(UserIndex)
 
 If Not ValidateChr(UserIndex) Then
@@ -1233,6 +1234,7 @@ Call SendData(ToIndex, UserIndex, 0, "IP" & UserList(UserIndex).Char.CharIndex)
 Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "CFX" & UserList(UserIndex).Char.CharIndex & "," & FXWARP & "," & 0)
 Call SendData(ToIndex, UserIndex, 0, "LOGGED")
 UserList(UserIndex).Flags.UserLogged = True
+Call QuestsEnviarTodo(UserIndex)
 
 Call SendGuildNews(UserIndex)
 
@@ -1680,7 +1682,8 @@ Else
    '<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 End If
 
-If UserList(UserIndex).Flags.UserLogged Then UserList(UserIndex).Counters.IdleCount = 0
+' ZQG lo manda el cliente solo, cada segundo: no cuenta como estar jugando
+If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" Then UserList(UserIndex).Counters.IdleCount = 0
    
    If Not UserList(UserIndex).Flags.UserLogged Then
 
@@ -2885,6 +2888,21 @@ errTirarOro:
 End Select
 
 Select Case UCase$(Left$(rdata, 3))
+    Case "ZQA"  ' Aceptar mision
+        Call QuestAceptar(UserIndex, val(Mid$(rdata, 4)))
+        Exit Sub
+    Case "ZQE"  ' Entregar mision
+        Call QuestEntregar(UserIndex, val(Mid$(rdata, 4)))
+        Exit Sub
+    Case "ZQX"  ' Abandonar mision
+        Call QuestAbandonar(UserIndex, val(Mid$(rdata, 4)))
+        Exit Sub
+    Case "ZQG"  ' Donde ir: para la flecha
+        Call QuestEnviarDestino(UserIndex, val(Mid$(rdata, 4)))
+        Exit Sub
+    Case "ZQC"  ' Comerciar desde la ventana de misiones
+        Call QuestComerciar(UserIndex)
+        Exit Sub
     Case "/GM"
         If Not Ayuda.Existe(UserList(UserIndex).Name) Then
             Call SendData(ToIndex, UserIndex, 0, "||El mensaje ha sido entregado, ahora solo debes esperar que se desocupe algun GM." & FONTTYPE_INFO)

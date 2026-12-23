@@ -776,6 +776,27 @@ Sub HandleData(ByVal Rdata As String)
             frmCrearPersonaje.lbCarisma.Caption = UserAtributos(4)
             frmCrearPersonaje.lbConstitucion.Caption = UserAtributos(5)
             Exit Sub
+        Case "MISR"             ' >>>>> Vaciar el panel de misiones
+            Call PanelVaciar
+            Exit Sub
+        Case "MISP"             ' >>>>> Una mision del panel
+            Call PanelPoner(Mid$(Rdata, 5))
+            Exit Sub
+        Case "MISX"             ' >>>>> Quitar una mision del panel
+            Call PanelQuitar(Val(Mid$(Rdata, 5)))
+            Exit Sub
+        Case "MISF"             ' >>>>> Hacia donde apunta la flecha
+            Call PanelDestino(Mid$(Rdata, 5))
+            Exit Sub
+        Case "MISC"             ' >>>>> Vaciar la ventana de misiones
+            Call frmMisiones.Vaciar
+            Exit Sub
+        Case "MISQ"             ' >>>>> Una mision de la ventana
+            Call frmMisiones.Agregar(Mid$(Rdata, 5))
+            Exit Sub
+        Case "MISV"             ' >>>>> Mostrar la ventana de misiones
+            Call frmMisiones.Mostrar(Val(Mid$(Rdata, 5)) = 1)
+            Exit Sub
         Case "MCAR"              ' >>>>> Mostrar Cartel :: MCAR
             Rdata = Right$(Rdata, Len(Rdata) - 4)
             Call InitCartel(ReadField(1, Rdata, 176), CInt(ReadField(2, Rdata, 176)))

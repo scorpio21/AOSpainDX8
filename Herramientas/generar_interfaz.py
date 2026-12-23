@@ -66,11 +66,11 @@ def texto(d, xy, s, fuente, color=ROTULO, ancla="mm"):
     d.text(xy, s, font=fuente, anchor=ancla, fill=color, stroke_width=2, stroke_fill=(10, 8, 22))
 
 
-def placa(img, x0, y0, x1, y1, s, fuente, activa=True):
+def placa(img, x0, y0, x1, y1, s, fuente, activa=True, tramo=(24, 27)):
     w, h = x1 - x0 + 1, y1 - y0 + 1
     # el boton sin su rotulo: las puntas tal cual y el centro estirado desde un tramo liso
     b = Image.new("RGB", BOTON.size)
-    b.paste(BOTON.crop((24, 0, 27, 31)).resize((BOTON.width, 31)), (0, 0))
+    b.paste(BOTON.crop((tramo[0], 0, tramo[1], 31)).resize((BOTON.width, 31)), (0, 0))
     b.paste(BOTON.crop((0, 0, 22, 31)), (0, 0)); b.paste(BOTON.crop((81, 0, 103, 31)), (81, 0))
     p = nueve(b, w, h, min(9, h // 2 - 1))
     if not activa:
@@ -189,6 +189,26 @@ def comercio(titulo="COMERCIO", izquierda="EN VENTA", precio=True):
     return img
 
 
+def misiones():
+    """Fondo de frmMisiones (420 x 400)."""
+    w, h = 420, 400
+    img = escena(w, h, (0, 0, 800, 600), 0.42, 2.0)
+    d = ImageDraw.Draw(img)
+    filete(d, 0, 0, w - 1, h - 1)
+    texto(d, (w // 2, 21), "MISIONES", F("georgiab.ttf", 17))
+    for x0, x1 in ((60, 140), (280, 360)):
+        d.line((x0, 21, x1, 21), fill=PLATA); d.line((x0, 22, x1, 22), fill=(14, 14, 22))
+        gema(d, x0, 21, 3); gema(d, x1, 21, 3)
+    caja(img, 10, 36, 409, 145)
+    hundido(img, 17, 43, 402, 138)
+    caja(img, 10, 156, 409, 340)
+    hundido(img, 17, 163, 402, 333)
+    d = ImageDraw.Draw(img)
+    for x, y in ((8, 8), (w - 9, 8), (8, h - 9), (w - 9, h - 9)):
+        gema(d, x, y, 4, (30, 80, 160))
+    return img
+
+
 def intercambio():
     """Fondo de frmComerciarUsu (420 x 448)."""
     w, h = 420, 448
@@ -246,9 +266,9 @@ def signo(mas):
     return img
 
 
-def boton(w, h, s, tam, encendido=False, activo=True):
+def boton(w, h, s, tam, encendido=False, activo=True, tramo=(24, 27)):
     img = Image.new("RGB", (w, h))
-    placa(img, 0, 0, w - 1, h - 1, s, F("georgiab.ttf", tam), activo)
+    placa(img, 0, 0, w - 1, h - 1, s, F("georgiab.ttf", tam), activo, tramo)
     return ImageEnhance.Brightness(img).enhance(1.45) if encendido else img
 
 
@@ -273,6 +293,9 @@ if __name__ == "__main__":
         if nombre in ("aceptar", "rechazar"):
             boton(w, h, s, tam, activo=False).save(SALIDA / f"{nombre}_off.jpg", quality=95)
     habilidades().save(SALIDA / "habilidades.jpg", quality=95)
+    misiones().save(SALIDA / "misiones.jpg", quality=95)
+    for nombre, s in (("aceptar", "ACEPTAR"), ("entregar", "ENTREGAR"), ("comerciar", "COMERCIAR"), ("cerrar", "CERRAR")):
+        boton(120, 30, s, 11, tramo=(21, 23)).save(SALIDA / f"mis_{nombre}.jpg", quality=95)
     signo(True).save(SALIDA / "mas.jpg", quality=95)
     signo(False).save(SALIDA / "menos.jpg", quality=95)
     boton(90, 28, "ACEPTAR", 11).save(SALIDA / "aceptarsk.jpg", quality=95)

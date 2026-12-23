@@ -665,6 +665,8 @@ Else
 
 End If
 
+Call QuestsInventario(UserIndex)
+
 err_inv_usuario:
 End Sub
 

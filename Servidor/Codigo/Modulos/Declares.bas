@@ -876,6 +876,7 @@ End Type
 
 'Tipo de los Usuarios
 Type User
+    Misiones As tQuestsUsuario      ' ver modQuests
     
     Name As String
     ID As Long

@@ -38,6 +38,8 @@ On Error Resume Next
 '¿Posicion valida?
 If InMapBounds(Map, X, Y) Then
 
+    ' Doble clic sobre quien tiene una mision: abre su ventana
+    If AccionConMision(UserIndex, Map, X, Y) Then Exit Sub
     ' Doble clic sobre un vendedor: abre el comercio
     If AccionConVendedor(UserIndex, Map, X, Y) Then Exit Sub
    

@@ -1356,6 +1356,7 @@ Sub ShowNextFrame(ByVal DisplayFormTop As Integer, ByVal DisplayFormLeft As Inte
     
     Call Dialogos.Render
     Call DibujarCartel
+    Call DibujarPanelMisiones(re.Right, re.Bottom)
         
     'FPS update
     If fpsLastCheck + 1000 < GetTickCount Then

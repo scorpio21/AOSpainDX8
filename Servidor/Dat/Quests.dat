@@ -1,0 +1,37 @@
+' Misiones. Total = cuantas hay; cada una es [QUESTn].
+' NpcDa / NpcEntrega: numero de NPC (157 = Organizador Quest, mapas 1 y 34)
+' Matar = numero de criatura,cantidad      Llevar = numero de objeto,cantidad
+
+[INIT]
+Total=3
+
+[QUEST1]
+Nombre=Plaga de serpientes
+Texto=Las serpientes rondan el pueblo. Acaba con unas cuantas.
+NpcDa=157
+NpcEntrega=157
+Nivel=1
+Matar=504,10
+Oro=500
+Exp=1000
+
+[QUEST2]
+Nombre=Fruta para el camino
+Texto=Se me ha vaciado la despensa. Traeme unas manzanas rojas.
+NpcDa=157
+NpcEntrega=157
+Nivel=1
+Llevar=1,5
+Oro=200
+Exp=300
+
+[QUEST3]
+Nombre=Agua y veneno
+Texto=Limpia el pozo de serpientes y trae agua limpia.
+NpcDa=157
+NpcEntrega=157
+Nivel=1
+Matar=504,3
+Llevar=43,2
+Oro=400
+Exp=800

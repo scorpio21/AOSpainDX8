@@ -1,0 +1,392 @@
+Attribute VB_Name = "modPanelMisiones"
+Option Explicit
+
+' Panel de misiones dibujado sobre el juego: se despliega, se arrastra por la
+' cabecera, se cierra con la X (F3 lo abre) y el clic derecho abandona.
+' El servidor manda MISR (vaciar), MISP (una mision) y MISX (quitarla).
+' La flecha hacia la mision seguida: se pregunta con ZQG y contesta MISF.
+
+Public Const PANEL_ANCHO As Long = 224
+Private Const CABECERA As Long = 24
+Private Const MAX_PANEL As Integer = 5
+
+Private Type tMisionPanel
+    Id As Integer
+    Nombre As String
+    Lista As Boolean
+    NumObj As Integer
+    Texto(1 To 2) As String
+    Tiene(1 To 2) As Long
+    Pide(1 To 2) As Long
+End Type
+
+Private Mis(1 To MAX_PANEL) As tMisionPanel
+Private NumMis As Integer
+
+Private PanelX As Long
+Private PanelY As Long
+Private Plegado As Boolean
+Private Cerrado As Boolean
+Private Seguida As Integer          ' la de la flecha
+Private DestinoX As Integer         ' 0 = sin flecha
+Private DestinoY As Integer
+Private ProximaPregunta As Long
+
+Private Arrastrando As Boolean
+Private AgarreX As Long
+Private AgarreY As Long
+Private PorAbandonar As Integer
+Private AbandonarHasta As Long
+Private Cargado As Boolean
+
+Private Function Fichero() As String
+    Fichero = App.Path & "\Init\panel_misiones.ini"
+End Function
+
+Private Sub Cargar()
+    If Cargado Then Exit Sub
+    Cargado = True
+    PanelX = 8: PanelY = 8
+    If Dir$(Fichero) = "" Then Exit Sub
+    PanelX = Val(GetVar(Fichero, "PANEL", "X"))
+    PanelY = Val(GetVar(Fichero, "PANEL", "Y"))
+    Plegado = (Val(GetVar(Fichero, "PANEL", "Plegado")) = 1)
+    Cerrado = (Val(GetVar(Fichero, "PANEL", "Cerrado")) = 1)
+End Sub
+
+Private Sub Guardar()
+    Call WriteVar(Fichero, "PANEL", "X", CStr(PanelX))
+    Call WriteVar(Fichero, "PANEL", "Y", CStr(PanelY))
+    Call WriteVar(Fichero, "PANEL", "Plegado", IIf(Plegado, "1", "0"))
+    Call WriteVar(Fichero, "PANEL", "Cerrado", IIf(Cerrado, "1", "0"))
+End Sub
+
+' ---------------- datos del servidor ----------------
+
+Public Sub PanelVaciar()
+    NumMis = 0
+    Seguida = 0
+    DestinoX = 0
+    ProximaPregunta = 0
+    PorAbandonar = 0
+    Arrastrando = False
+End Sub
+
+Private Function Buscar(ByVal Id As Integer) As Integer
+    Dim i As Integer
+    For i = 1 To NumMis
+        If Mis(i).Id = Id Then
+            Buscar = i
+            Exit Function
+        End If
+    Next i
+End Function
+
+' id^nombre^lista^numero de objetivos^texto^tiene^pide[^texto^tiene^pide]
+Public Sub PanelPoner(ByVal Datos As String)
+    Dim p() As String
+    Dim M As tMisionPanel
+    Dim n As Integer, i As Integer
+
+    p = Split(Datos, "^")
+    If UBound(p) < 3 Then Exit Sub
+    M.Id = Val(p(0))
+    M.Nombre = p(1)
+    M.Lista = (Val(p(2)) = 1)
+    M.NumObj = Val(p(3))
+    If M.NumObj > 2 Then M.NumObj = 2
+    If UBound(p) < 3 + M.NumObj * 3 Then Exit Sub
+    For i = 1 To M.NumObj
+        M.Texto(i) = p(1 + i * 3)
+        M.Tiene(i) = Val(p(2 + i * 3))
+        M.Pide(i) = Val(p(3 + i * 3))
+    Next i
+
+    n = Buscar(M.Id)
+    If n = 0 Then
+        If NumMis = MAX_PANEL Then Exit Sub
+        NumMis = NumMis + 1
+        n = NumMis
+        Seguida = M.Id
+        ProximaPregunta = 0
+    End If
+    Mis(n) = M
+End Sub
+
+Public Sub PanelQuitar(ByVal Id As Integer)
+    Dim i As Integer, n As Integer
+    n = Buscar(Id)
+    If n = 0 Then Exit Sub
+    For i = n To NumMis - 1
+        Mis(i) = Mis(i + 1)
+    Next i
+    NumMis = NumMis - 1
+    If Seguida = Id Then
+        If NumMis > 0 Then Seguida = Mis(1).Id Else Seguida = 0
+        DestinoX = 0
+        ProximaPregunta = 0
+    End If
+End Sub
+
+Public Function MisionSeguida() As Integer
+    MisionSeguida = Seguida
+End Function
+
+' x^y de la casilla a la que ir
+Public Sub PanelDestino(ByVal Datos As String)
+    DestinoX = Val(ReadField(1, Datos, 94))
+    DestinoY = Val(ReadField(2, Datos, 94))
+End Sub
+
+' ---------------- medidas y raton ----------------
+
+Private Function AltoMision(ByVal i As Integer) As Long
+    AltoMision = 24 + Mis(i).NumObj * 22
+End Function
+
+Private Function AltoPanel() As Long
+    Dim i As Integer
+    AltoPanel = CABECERA
+    If Plegado Then Exit Function
+    For i = 1 To NumMis
+        AltoPanel = AltoPanel + AltoMision(i)
+    Next i
+End Function
+
+' No deja que se salga del area de juego
+Private Sub Ajustar(ByVal AreaW As Long, ByVal AreaH As Long)
+    If PanelX > AreaW - PANEL_ANCHO Then PanelX = AreaW - PANEL_ANCHO
+    If PanelY > AreaH - AltoPanel() Then PanelY = AreaH - AltoPanel()
+    If PanelX < 0 Then PanelX = 0
+    If PanelY < 0 Then PanelY = 0
+End Sub
+
+Private Function Visible() As Boolean
+    Cargar
+    Visible = (NumMis > 0) And Not Cerrado
+End Function
+
+Public Function PanelDentro(ByVal X As Long, ByVal Y As Long) As Boolean
+    If Not Visible() Then Exit Function
+    PanelDentro = (X >= PanelX And X < PanelX + PANEL_ANCHO And Y >= PanelY And Y < PanelY + AltoPanel())
+End Function
+
+' Boton pulsado sobre el juego. True si era para el panel.
+Public Function PanelBoton(ByVal X As Long, ByVal Y As Long, ByVal Boton As Integer) As Boolean
+    Dim i As Integer
+    Dim Arriba As Long
+
+    If Not PanelDentro(X, Y) Then Exit Function
+    PanelBoton = True
+
+    If Y < PanelY + CABECERA Then
+        If Boton <> 1 Then Exit Function
+        If X < PanelX + 24 Then
+            Cerrado = True
+            Guardar
+        ElseIf X >= PanelX + PANEL_ANCHO - 28 Then
+            Plegado = Not Plegado
+            Guardar
+        Else
+            Arrastrando = True
+            AgarreX = X - PanelX
+            AgarreY = Y - PanelY
+        End If
+        Exit Function
+    End If
+
+    Arriba = PanelY + CABECERA
+    For i = 1 To NumMis
+        If Y >= Arriba And Y < Arriba + AltoMision(i) Then
+            If Boton = 1 Then
+                Seguida = Mis(i).Id
+                PorAbandonar = 0
+                DestinoX = 0
+                ProximaPregunta = 0
+            ElseIf PorAbandonar = Mis(i).Id And GetTickCount < AbandonarHasta Then
+                PorAbandonar = 0
+                Call SendData("ZQX" & Mis(i).Id)
+            Else
+                ' segundo clic derecho para confirmar, sin parar el juego
+                PorAbandonar = Mis(i).Id
+                AbandonarHasta = GetTickCount + 3000
+            End If
+            Exit Function
+        End If
+        Arriba = Arriba + AltoMision(i)
+    Next i
+End Function
+
+Public Sub PanelMover(ByVal X As Long, ByVal Y As Long, ByVal AreaW As Long, ByVal AreaH As Long)
+    If Not Arrastrando Then Exit Sub
+    PanelX = X - AgarreX
+    PanelY = Y - AgarreY
+    Ajustar AreaW, AreaH
+End Sub
+
+Public Sub PanelSoltar()
+    If Not Arrastrando Then Exit Sub
+    Arrastrando = False
+    Guardar
+End Sub
+
+Public Sub PanelAbrir()
+    Cargar
+    Cerrado = False
+    Plegado = False
+    Guardar
+End Sub
+
+' ---------------- dibujo ----------------
+
+Private Sub Caja(ByVal X As Long, ByVal Y As Long, ByVal W As Long, ByVal H As Long, ByVal Color As Long)
+    Dim v(3) As TLVERTEX
+    Dim i As Long
+    If W <= 0 Or H <= 0 Then Exit Sub
+    For i = 0 To 3
+        v(i).X = X + (i And 1) * W
+        v(i).Y = Y + (i \ 2) * H
+        v(i).rhw = 1
+        v(i).Color = Color
+    Next i
+    DirectDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, v(0), Len(v(0))
+End Sub
+
+' Para rellenar sin textura: el color y la transparencia salen del vertice
+Private Sub SinTextura(ByVal Activo As Boolean)
+    With DirectDevice
+        If Activo Then
+            .SetTexture 0, Nothing
+            .SetTextureStageState 0, D3DTSS_COLOROP, D3DTOP_SELECTARG2
+            .SetTextureStageState 0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2
+            .SetTextureStageState 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE
+        Else
+            .SetTextureStageState 0, D3DTSS_COLOROP, D3DTOP_MODULATE
+            .SetTextureStageState 0, D3DTSS_ALPHAOP, D3DTOP_MODULATE
+            .SetTextureStageState 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR
+        End If
+    End With
+End Sub
+
+' Rastro de puntas que avanzan del personaje hasta el destino
+Private Sub Flechas(ByVal AreaW As Long, ByVal AreaH As Long)
+    Const PASO As Single = 30
+    Const INICIO As Single = 36
+    Dim cx As Single, cy As Single, dx As Single, dy As Single
+    Dim X As Single, Y As Single
+    Dim Largo As Single, Fin As Single, D As Single, Alfa As Single
+
+    ' el personaje siempre esta en la casilla central
+    cx = ((AreaW / 32) \ 2) * 32 + 16
+    cy = ((AreaH / 32) \ 2) * 32
+    dx = (DestinoX - UserPos.X) * 32
+    dy = (DestinoY - UserPos.Y) * 32
+    Largo = Sqr(dx * dx + dy * dy)
+    If Largo < 80 Then Exit Sub     ' ya esta al lado
+    dx = dx / Largo: dy = dy / Largo
+    Fin = Largo - 20
+
+    D = INICIO + (GetTickCount Mod 700) / 700 * PASO
+    Do While D < Fin
+        X = cx + dx * D
+        Y = cy + dy * D
+        ' lo que queda fuera de la pantalla no se dibuja
+        If X < -16 Or Y < -16 Or X > AreaW + 16 Or Y > AreaH + 16 Then Exit Do
+        ' aparecen junto al personaje y se apagan al llegar
+        Alfa = 255
+        If (D - INICIO) * 9 < Alfa Then Alfa = (D - INICIO) * 9
+        If (Fin - D) * 9 < Alfa Then Alfa = (Fin - D) * 9
+        If Alfa < 0 Then Alfa = 0
+        Punta X, Y, dx, dy, 12, D3DColorARGB(Alfa, 30, 20, 0)
+        Punta X, Y, dx, dy, 9, D3DColorARGB(Alfa, 255, 205, 60)
+        D = D + PASO
+    Loop
+End Sub
+
+' Una punta de flecha en X,Y mirando hacia (dx, dy)
+Private Sub Punta(ByVal X As Single, ByVal Y As Single, ByVal dx As Single, ByVal dy As Single, ByVal T As Single, ByVal Color As Long)
+    Dim v(3) As TLVERTEX
+    Dim i As Long
+
+    v(0).X = X - dx * T + dy * T: v(0).Y = Y - dy * T - dx * T        ' ala
+    v(1).X = X + dx * T: v(1).Y = Y + dy * T                          ' pico
+    v(2).X = X - dx * T * 0.3: v(2).Y = Y - dy * T * 0.3              ' hendidura
+    v(3).X = X - dx * T - dy * T: v(3).Y = Y - dy * T + dx * T        ' otra ala
+    For i = 0 To 3
+        v(i).rhw = 1
+        v(i).Color = Color
+    Next i
+    DirectDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, v(0), Len(v(0))
+End Sub
+
+Private Function Corto(ByVal S As String, ByVal Largo As Integer) As String
+    If Len(S) > Largo Then Corto = Left$(S, Largo - 2) & ".." Else Corto = S
+End Function
+
+Public Sub DibujarPanelMisiones(ByVal AreaW As Long, ByVal AreaH As Long)
+    Dim i As Integer, k As Integer
+    Dim Y As Long, Ancho As Long, Alto As Long
+    Dim Cuenta As String
+
+    If Not Visible() Then Exit Sub
+    Ajustar AreaW, AreaH
+    Alto = AltoPanel()
+
+    ' con el panel cerrado no se llega aqui: tampoco hay flecha
+    If Seguida > 0 And GetTickCount >= ProximaPregunta Then
+        ProximaPregunta = GetTickCount + 1000
+        Call SendData("ZQG" & Seguida)
+    End If
+
+    ' cajas primero y letras despues
+    SinTextura True
+    If DestinoX > 0 Then Flechas AreaW, AreaH
+    Caja PanelX, PanelY, PANEL_ANCHO, Alto, D3DColorARGB(225, 24, 20, 17)
+    Caja PanelX, PanelY, PANEL_ANCHO, 1, D3DColorARGB(255, 196, 154, 72)
+    Caja PanelX, PanelY + Alto - 1, PANEL_ANCHO, 1, D3DColorARGB(255, 196, 154, 72)
+    Caja PanelX, PanelY, 1, Alto, D3DColorARGB(255, 196, 154, 72)
+    Caja PanelX + PANEL_ANCHO - 1, PanelY, 1, Alto, D3DColorARGB(255, 196, 154, 72)
+    If Not Plegado Then
+        Caja PanelX + 1, PanelY + CABECERA - 1, PANEL_ANCHO - 2, 1, D3DColorARGB(255, 110, 88, 44)
+        Y = PanelY + CABECERA
+        For i = 1 To NumMis
+            If Mis(i).Id = Seguida Then
+                Caja PanelX + 2, Y + 2, PANEL_ANCHO - 4, AltoMision(i) - 3, D3DColorARGB(60, 196, 154, 72)
+                Caja PanelX + 3, Y + 3, 3, AltoMision(i) - 5, D3DColorARGB(255, 214, 170, 80)
+            End If
+            For k = 1 To Mis(i).NumObj
+                Caja PanelX + 12, Y + 18 + (k - 1) * 22 + 15, PANEL_ANCHO - 24, 4, D3DColorARGB(255, 6, 6, 6)
+                If Mis(i).Pide(k) > 0 Then
+                    Ancho = (PANEL_ANCHO - 24) * Mis(i).Tiene(k) / Mis(i).Pide(k)
+                    If Mis(i).Tiene(k) >= Mis(i).Pide(k) Then
+                        Caja PanelX + 12, Y + 18 + (k - 1) * 22 + 15, Ancho, 4, D3DColorARGB(255, 96, 190, 80)
+                    Else
+                        Caja PanelX + 12, Y + 18 + (k - 1) * 22 + 15, Ancho, 4, D3DColorARGB(255, 196, 154, 72)
+                    End If
+                End If
+            Next k
+            Y = Y + AltoMision(i)
+        Next i
+    End If
+    SinTextura False
+
+    Texto.Engine_Text_Draw PanelX + 9, PanelY + 5, "x", D3DColorXRGB(210, 214, 230)
+    Texto.Engine_Text_Draw PanelX + 28, PanelY + 5, "Misiones", D3DColorXRGB(250, 214, 90)
+    Texto.Engine_Text_Draw PanelX + PANEL_ANCHO - 18, PanelY + 5, IIf(Plegado, ">", "v"), D3DColorXRGB(210, 214, 230)
+    If Plegado Then Exit Sub
+
+    Y = PanelY + CABECERA
+    For i = 1 To NumMis
+        If PorAbandonar = Mis(i).Id And GetTickCount < AbandonarHasta Then
+            Texto.Engine_Text_Draw PanelX + 12, Y + 3, "Clic derecho: abandonar", D3DColorXRGB(255, 120, 100)
+        Else
+            Texto.Engine_Text_Draw PanelX + 12, Y + 3, Corto(Mis(i).Nombre, 28), D3DColorXRGB(255, 255, 255)
+        End If
+        For k = 1 To Mis(i).NumObj
+            Cuenta = Mis(i).Tiene(k) & "/" & Mis(i).Pide(k)
+            Texto.Engine_Text_Draw PanelX + 12, Y + 18 + (k - 1) * 22, Corto(Mis(i).Texto(k), 24), D3DColorXRGB(196, 190, 176)
+            Texto.Engine_Text_Draw PanelX + PANEL_ANCHO - 12 - Len(Cuenta) * 7, Y + 18 + (k - 1) * 22, Cuenta, D3DColorXRGB(255, 255, 255)
+        Next k
+        Y = Y + AltoMision(i)
+    Next i
+End Sub

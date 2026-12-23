@@ -1692,6 +1692,8 @@ End If
 Dim LoopC As Integer
 
 
+Call QuestsGuardar(UserIndex, UserFile)
+
 Call WriteVar(UserFile, "FLAGS", "Muerto", val(UserList(UserIndex).Flags.Muerto))
 Call WriteVar(UserFile, "FLAGS", "Escondido", val(UserList(UserIndex).Flags.Escondido))
 Call WriteVar(UserFile, "FLAGS", "Hambre", val(UserList(UserIndex).Flags.Hambre))

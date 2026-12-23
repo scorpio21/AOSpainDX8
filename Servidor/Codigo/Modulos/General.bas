@@ -366,6 +366,7 @@ Call CargarHechizos
 Call LoadArmasHerreria
 Call LoadArmadurasHerreria
 Call LoadObjCarpintero
+Call CargarQuests(DatPath & "Quests.dat")
 
 If BootDelBackUp Then
     

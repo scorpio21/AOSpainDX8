@@ -650,6 +650,7 @@ Attribute VB_Exposed = False
 'Pablo Ignacio Marquez
 
 Option Explicit
+Private ClicEnPanel As Boolean
 
 Private Type tEsquina
     X As Long
@@ -905,6 +906,8 @@ If (Not SendTxt.Visible) And _
                 Call frmOpciones.Show(vbModeless, frmMain)
             Case vbKeyF2:
                 frmMapaMundo.Show vbModeless, frmMain
+            Case vbKeyF3:
+                Call PanelAbrir
         End Select
 End Sub
 
@@ -928,11 +931,13 @@ Private Sub Form_Load()
     GuardarAviso SendTxt
 End Sub
 Private Sub renderer_Click()
+    If ClicEnPanel Then Exit Sub
     Form_Click
 End Sub
 
 ' El juego se dibuja en renderer: su doble clic abre puertas, habla, comercia...
 Private Sub renderer_DblClick()
+    If ClicEnPanel Then Exit Sub
     Form_DblClick
 End Sub
 ' La ventana no tiene marco: se arrastra desde el fondo o desde la parte de arriba del panel
@@ -957,7 +962,17 @@ Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y A
     MouseY = Y
 End Sub
 
+' El panel de misiones se queda con los clics que caen encima
+Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    ClicEnPanel = PanelBoton(X, Y, Button)
+End Sub
+
+Private Sub renderer_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PanelSoltar
+End Sub
+
 Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PanelMover(X, Y, renderer.ScaleWidth, renderer.ScaleHeight)
     MouseX = X
     MouseY = Y
 

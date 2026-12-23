@@ -112,6 +112,7 @@ On Error GoTo errhandler
         Call SendData(ToIndex, UserIndex, 0, "||Has ganado " & MiNPC.GiveEXP & " puntos de experiencia." & FONTTYPE_FIGHT)
         Call SendData(ToIndex, UserIndex, 0, "||Has matado la criatura!" & FONTTYPE_FIGHT)
         Call AddtoVar(UserList(UserIndex).Stats.NPCsMuertos, 1, 32000)
+        Call QuestMuerte(UserIndex, MiNPC.Numero)
         
         If MiNPC.Stats.Alineacion = 0 Then
               If MiNPC.Numero = Guardias Then
