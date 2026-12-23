@@ -332,8 +332,8 @@ End Sub
 
 Private Sub Form_Load()
 
-Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
-Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
+Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
 
 SkillPoints = 10
 
@@ -351,9 +351,9 @@ i = 0
 
 For i = 0 To command1.UBound
     If i Mod 2 = 0 Then
-        command1(i).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nMï¿½s.jpg")
+        command1(i).Picture = LoadPicture(App.Path & "\Graficos\BotónMás.jpg")
     Else
-        command1(i).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nMenos.jpg")
+        command1(i).Picture = LoadPicture(App.Path & "\Graficos\BotónMenos.jpg")
     End If
 Next
 End Sub

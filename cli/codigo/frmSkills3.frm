@@ -923,36 +923,51 @@ Me.Visible = False
 End Sub
 
 Private Sub Form_Load()
+    Dim i As Integer, t As Integer
 
-Image1.Picture = LoadPicture(App.Path & "\Graficos\Botónok.jpg")
+    Me.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\habilidades.jpg")
+    t = Screen.TwipsPerPixelX
 
+    Image1.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\aceptarsk.jpg")
+    Image1.Move 153 * t, 546 * t
 
-'Nombres de los skills
+    Puntos.AutoSize = False
+    Puntos.BackStyle = 0
+    Puntos.Alignment = 2
+    Puntos.Font.Bold = True
+    Puntos.ForeColor = RGB(255, 215, 80)
+    Puntos.Move 0, 36 * t, Me.ScaleWidth, 16 * t
 
-Dim l
-Dim i As Integer
-i = 1
-For Each l In Label2
-    l.Caption = SkillsNames(i)
-    l.AutoSize = True
-    i = i + 1
-Next
-i = 0
+    'Flags para saber que skills se modificaron
+    ReDim flags(1 To NUMSKILLS)
 
-'Flags para saber que skills se modificaron
-ReDim flags(1 To NUMSKILLS)
+    'Una fila por skill: nombre, menos, puntos y mas
+    For i = 1 To NUMSKILLS
+        With Label2(Label2.LBound + i - 1)
+            .Caption = SkillsNames(i)
+            .BackStyle = 0
+            .ForeColor = RGB(226, 230, 240)
+            .Font.Bold = True
+            .AutoSize = True
+            .Move 30 * t, (59 + (i - 1) * 22) * t
+        End With
+        With text1(i)
+            .AutoSize = False
+            .BackStyle = 0
+            .Alignment = 2
+            .Font.Bold = True
+            .ForeColor = RGB(255, 225, 130)
+            .Move 290 * t, (59 + (i - 1) * 22) * t, 38 * t, 15 * t
+        End With
+        command1(2 * i - 2).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\mas.jpg")
+        command1(2 * i - 2).Move 336 * t, (57 + (i - 1) * 22) * t
+        command1(2 * i - 1).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\menos.jpg")
+        command1(2 * i - 1).Move 260 * t, (57 + (i - 1) * 22) * t
+    Next i
+End Sub
 
-
-'Cargamos el jpg correspondiente
-For i = 0 To NUMSKILLS * 2 - 1
-    If i Mod 2 = 0 Then
-        command1(i).Picture = LoadPicture(App.Path & "\Graficos\BotónMás.jpg")
-    Else
-        command1(i).Picture = LoadPicture(App.Path & "\Graficos\BotónMenos.jpg")
-    End If
-Next
-
-'Alocados = SkillPoints
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = vbLeftButton And Y < 34 * Screen.TwipsPerPixelY Then Call Auto_Drag(Me.hwnd)   ' se arrastra por el titulo
 End Sub
 
 Private Sub Image1_Click()

@@ -341,7 +341,7 @@ On Local Error GoTo errhandler
     
     If RequiredSpace >= General_Drive_Get_Free_Bytes(Left(App.Path, 3)) Then
         Erase InfoHead
-        MsgBox "ï¿½No hay espacio suficiente para extraer el archivo!", , "Error"
+        MsgBox "¡No hay espacio suficiente para extraer el archivo!", , "Error"
         Exit Function
     End If
     
@@ -1061,7 +1061,7 @@ On Local Error GoTo errhandler
     'Make sure there is enough space in the HD
     If InfoHead.lngFileSizeUncompressed > General_Drive_Get_Free_Bytes(Left$(App.Path, 3)) Then
         Close Handle
-        MsgBox "ï¿½Espacio insuficiente!", , "Error"
+        MsgBox "¡Espacio insuficiente!", , "Error"
         Exit Function
     End If
     

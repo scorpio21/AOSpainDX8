@@ -68,8 +68,8 @@ For i = LBound(ListaClases) To UBound(ListaClases)
 Next i
 list1.Text = list1.List(LBound(ListaClases))
 Me.Picture = LoadPicture(App.Path & "\Graficos\clase.jpg")
-Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
-Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
+Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
 
 
 
@@ -95,13 +95,13 @@ Select Case Index
         If Image1(0).Tag = "0" Then
             Image1(0).Tag = "1"
             Call PlayWaveDS(SND_WAV_OVER)
-            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguienteApretado.jpg")
+            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguienteApretado.jpg")
         End If
     Case 1
         If Image1(1).Tag = "0" Then
             Image1(1).Tag = "1"
             Call PlayWaveDS(SND_WAV_OVER)
-            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolverApretado.jpg")
+            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónVolverApretado.jpg")
         End If
 End Select
 End Sub
@@ -109,11 +109,11 @@ End Sub
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
 If Image1(0).Tag = "1" Then
             Image1(0).Tag = "0"
-            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
 End If
 If Image1(1).Tag = "1" Then
             Image1(1).Tag = "0"
-            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
+            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
 End If
 End Sub
 

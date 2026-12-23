@@ -147,8 +147,8 @@ End Sub
 Private Sub Form_Load()
 Me.Picture = LoadPicture(App.Path & "\Graficos\CrearCaracter.jpg")
 
-Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
-Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
+Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
 
 UserName = ""
 UserPassword = ""
@@ -156,11 +156,11 @@ End Sub
 
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
 If Image1(0).Tag = 1 Then
-    Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
+    Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
     Image1(0).Tag = 0
 End If
 If Image1(1).Tag = 1 Then
-    Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+    Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
     Image1(1).Tag = 0
 End If
   
@@ -204,13 +204,13 @@ Select Case Index
 Case 0
     If Image1(0).Tag = 0 Then
             Call PlayWaveDS(SND_WAV_OVER)
-            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolverapretado.jpg")
+            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónVolverapretado.jpg")
             Image1(0).Tag = 1
     End If
 Case 1
     If Image1(1).Tag = 0 Then
             Call PlayWaveDS(SND_WAV_OVER)
-            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguienteapretado.jpg")
+            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguienteapretado.jpg")
             Image1(1).Tag = 1
     End If
     
@@ -220,11 +220,11 @@ End Sub
 
 Private Sub Text1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
   If Image1(0).Tag = 1 Then
-            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
+            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
             Image1(0).Tag = 0
   End If
   If Image1(1).Tag = 1 Then
-    Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+    Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
     Image1(1).Tag = 0
   End If
 

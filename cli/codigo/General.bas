@@ -307,7 +307,7 @@ cad = LCase$(cad)
 For i = 1 To Len(cad)
     car = Asc(mid$(cad, i, 1))
     
-    If ((car < 97 Or car > 122) Or car = Asc("ï¿½")) And (car <> 255) And (car <> 32) Then
+    If ((car < 97 Or car > 122) Or car = Asc("¬")) And (car <> 255) And (car <> 32) Then
         AsciiValidos = False
         Exit Function
     End If
@@ -1090,9 +1090,9 @@ Ciudades(2) = "Arcadia"
 Ciudades(3) = "Banderbill"
 
 ReDim CityDesc(1 To NUMCIUDADES) As String
-CityDesc(1) = "Ullathorpe esta establecida en el medio de los grandes bosques de Argentum, es principalmente un pueblo de campesinos y leï¿½adores. Su ubicacion hace de Ullathorpe un punto de paso obligado para todos los aventureros ya que se encuentra cerca de los lugares mas legendarios de este mundo."
+CityDesc(1) = "Ullathorpe esta establecida en el medio de los grandes bosques de Argentum, es principalmente un pueblo de campesinos y leñadores. Su ubicacion hace de Ullathorpe un punto de paso obligado para todos los aventureros ya que se encuentra cerca de los lugares mas legendarios de este mundo."
 CityDesc(2) = "Arcadia es una gran ciudad. Edificada sobre la costa oeste del principal continente de Argentum."
-CityDesc(3) = "Banderbill se encuentra al norte de Ullathorpe y Arcadia, es una de las ciudades mï¿½s importantes de todo el imperio."
+CityDesc(3) = "Banderbill se encuentra al norte de Ullathorpe y Arcadia, es una de las ciudades más importantes de todo el imperio."
 
 ReDim ListaRazas(1 To NUMRAZAS) As String
 ListaRazas(1) = "Humano"
@@ -1118,7 +1118,7 @@ ListaClases(9) = "Paladin"
 ListaClases(10) = "Cazador"
 ListaClases(11) = "Pescador"
 ListaClases(12) = "Herrero"
-ListaClases(13) = "Leï¿½ador"
+ListaClases(13) = "Leñador"
 ListaClases(14) = "Minero"
 ListaClases(15) = "Carpintero"
 ListaClases(16) = "Pirata"
@@ -1136,7 +1136,7 @@ SkillsNames(3) = "Robar"
 SkillsNames(4) = "Tacticas de combate"
 SkillsNames(5) = "Combate con armas"
 SkillsNames(6) = "Meditar"
-SkillsNames(7) = "Apuï¿½alar"
+SkillsNames(7) = "Apuñalar"
 SkillsNames(8) = "Ocultarse"
 SkillsNames(9) = "Supervivencia"
 SkillsNames(10) = "Talar Arboles"
@@ -1217,7 +1217,7 @@ Call CargarAnimArmas
 Call CargarAnimEscudos
 
 
-AddtoRichTextBox frmCargando.status, "                    ï¿½Bienvenido a Argentum Online!", , , , 1
+AddtoRichTextBox frmCargando.status, "                    ¡Bienvenido a Argentum Online!", , , , 1
 
 
 Unload frmCargando

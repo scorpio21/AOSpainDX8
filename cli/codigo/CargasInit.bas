@@ -101,7 +101,7 @@ Public Sub DrawGrhtoHdc(ByVal hwnd As Long, ByVal Hdc As Long, ByVal grhIdx As I
     If FileSize < 54 Then
         Close #fNum
 
-        LogError "DrawGrhtoHdc: BMP demasiado pequeï¿½o. " & _
+        LogError "DrawGrhtoHdc: BMP demasiado pequeño. " & _
                  "Size=" & FileSize & _
                  " GrhIdx=" & grhIdx
 
@@ -208,7 +208,7 @@ Public Sub DrawGrhtoHdc(ByVal hwnd As Long, ByVal Hdc As Long, ByVal grhIdx As I
 
 
     If PixelDataOffset < 0 Or PixelDataOffset >= FileSize Then
-        LogError "DrawGrhtoHdc: FAIL PixelDataOffset invï¿½lido"
+        LogError "DrawGrhtoHdc: FAIL PixelDataOffset inválido"
         Exit Sub
     End If
 
@@ -221,7 +221,7 @@ Public Sub DrawGrhtoHdc(ByVal hwnd As Long, ByVal Hdc As Long, ByVal grhIdx As I
     colorTableSize = PixelDataOffset - 14 - 40
 
     If colorTableSize < 0 Then
-        LogError "BMP: ERROR tamaï¿½o de paleta=" & colorTableSize
+        LogError "BMP: ERROR tamaño de paleta=" & colorTableSize
         Exit Sub
     End If
 

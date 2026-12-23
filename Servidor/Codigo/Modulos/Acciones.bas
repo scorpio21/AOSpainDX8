@@ -37,6 +37,9 @@ On Error Resume Next
 
 '¿Posicion valida?
 If InMapBounds(Map, X, Y) Then
+
+    ' Doble clic sobre un vendedor: abre el comercio
+    If AccionConVendedor(UserIndex, Map, X, Y) Then Exit Sub
    
     Dim FoundChar As Byte
     Dim FoundSomething As Byte
@@ -249,3 +252,27 @@ End If
 
 End Sub
 
+' True si en la casilla hay un vendedor. La cabeza del dibujo queda una casilla
+' por encima de sus pies, por eso se mira tambien la de abajo.
+Private Function AccionConVendedor(ByVal UserIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer) As Boolean
+    Dim Npc As Integer
+
+    Npc = MapData(Map, X, Y).NpcIndex
+    If Npc = 0 Then
+        If InMapBounds(Map, X, Y + 1) Then Npc = MapData(Map, X, Y + 1).NpcIndex
+    End If
+    If Npc = 0 Then Exit Function
+    If Npclist(Npc).Comercia = 0 Then Exit Function
+
+    AccionConVendedor = True
+    UserList(UserIndex).Flags.TargetNpc = Npc
+    UserList(UserIndex).Flags.TargetNpcTipo = Npclist(Npc).NPCtype
+
+    If UserList(UserIndex).Flags.Muerto = 1 Then
+        Call SendData(ToIndex, UserIndex, 0, "||¡¡Estas muerto!!" & FONTTYPE_INFO)
+    ElseIf Distancia(Npclist(Npc).Pos, UserList(UserIndex).Pos) > 3 Then
+        Call SendData(ToIndex, UserIndex, 0, "||Estas demasiado lejos del vendedor." & FONTTYPE_INFO)
+    Else
+        Call IniciarCOmercioNPC(UserIndex)
+    End If
+End Function

@@ -353,7 +353,7 @@ Begin VB.Form frmMain
          Left            =   2040
          MouseIcon       =   "frmMain.frx":1D20B
          MousePointer    =   99  'Custom
-         ToolTipText     =   "Muestra las estadï¿½sticas de tu pj"
+         ToolTipText     =   "Muestra las estadísticas de tu pj"
          Top             =   6840
          Width           =   1290
       End

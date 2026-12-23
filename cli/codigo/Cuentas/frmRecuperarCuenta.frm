@@ -65,7 +65,7 @@ Begin VB.Form frmRecuperarCuenta
       Appearance      =   0  'Flat
       BackColor       =   &H80000005&
       BackStyle       =   0  'Transparent
-      Caption         =   "ï¿½Tamaï¿½o de mi pija? "
+      Caption         =   "¿Tamaño de mi pija? "
       BeginProperty Font 
          Name            =   "MS Sans Serif"
          Size            =   8.25

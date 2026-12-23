@@ -211,6 +211,41 @@ def intercambio():
     return img
 
 
+def habilidades():
+    """Fondo de frmSkills3 (397 x 584): una fila de 22 px por habilidad."""
+    w, h = 397, 584
+    img = escena(w, h, (0, 0, 800, 600), 0.42, 2.0)
+    d = ImageDraw.Draw(img)
+    filete(d, 0, 0, w - 1, h - 1)
+    texto(d, (w // 2, 20), "HABILIDADES", F("georgiab.ttf", 16))
+    for x0, x1 in ((30, 110), (287, 367)):
+        d.line((x0, 20, x1, 20), fill=PLATA); d.line((x0, 21, x1, 21), fill=(14, 14, 22))
+        gema(d, x0, 20, 3); gema(d, x1, 20, 3)
+    caja(img, 12, 52, w - 13, 542)
+    hundido(img, 19, 56, w - 20, 538)
+    d = ImageDraw.Draw(img)
+    for i in range(22):
+        y = 56 + i * 22
+        if i % 2:
+            d.rectangle((19, y, w - 20, y + 21), fill=(20, 20, 30))
+        d.rectangle((290, y + 2, 327, y + 19), fill=(4, 4, 8), outline=(92, 94, 110))
+    for x, y in ((8, 8), (w - 9, 8), (8, h - 9), (w - 9, h - 9)):
+        gema(d, x, y, 4, (30, 80, 160))
+    return img
+
+
+def signo(mas):
+    """Boton cuadrado de + o - (22 x 18)."""
+    img = Image.new("RGB", (22, 18), (20, 20, 30))
+    d = ImageDraw.Draw(img)
+    filete(d, 0, 0, 21, 17)
+    d.rectangle((5, 5, 16, 12), fill=(24, 40, 92))
+    d.rectangle((7, 8, 14, 9), fill=CLARO)
+    if mas:
+        d.rectangle((10, 5, 11, 12), fill=CLARO)
+    return img
+
+
 def boton(w, h, s, tam, encendido=False, activo=True):
     img = Image.new("RGB", (w, h))
     placa(img, 0, 0, w - 1, h - 1, s, F("georgiab.ttf", tam), activo)
@@ -237,3 +272,7 @@ if __name__ == "__main__":
         boton(w, h, s, tam, True).save(SALIDA / f"{nombre}_on.jpg", quality=95)
         if nombre in ("aceptar", "rechazar"):
             boton(w, h, s, tam, activo=False).save(SALIDA / f"{nombre}_off.jpg", quality=95)
+    habilidades().save(SALIDA / "habilidades.jpg", quality=95)
+    signo(True).save(SALIDA / "mas.jpg", quality=95)
+    signo(False).save(SALIDA / "menos.jpg", quality=95)
+    boton(90, 28, "ACEPTAR", 11).save(SALIDA / "aceptarsk.jpg", quality=95)

@@ -1345,7 +1345,7 @@ Sub ShowNextFrame(ByVal DisplayFormTop As Integer, ByVal DisplayFormLeft As Inte
 
         Texto.Engine_Text_Draw 360, 50, MapInfo.Name, vbWhite, TransMapAB, True, 2
         If MapInfo.battle_mode = True Then
-            Texto.Engine_Text_Draw 350, 120, "ï¿½Estas en zona insegura!", vbBlue, TransMapAB, True
+            Texto.Engine_Text_Draw 350, 120, "¡Estas en zona insegura!", vbBlue, TransMapAB, True
         Else
             Texto.Engine_Text_Draw 350, 120, "Estas en zona segura", vbGreen, TransMapAB, True
         End If

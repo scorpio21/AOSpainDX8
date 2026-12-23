@@ -185,7 +185,44 @@ Begin VB.Form frmConnect
       Top             =   3401
       Width           =   1725
    End
+   Begin VB.Label lblMarca 
+      BackStyle       =   0  'Transparent
+      Caption         =   "o"
+      BeginProperty Font 
+         Name            =   "Wingdings"
+         Size            =   12
+         Charset         =   2
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00FFFFFF&
+      Height          =   255
+      Left            =   5100
+      Top             =   5070
+      Width           =   240
+   End
+   Begin VB.Label lblRecordar 
+      BackStyle       =   0  'Transparent
+      Caption         =   "Recordar cuenta"
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00FFFFFF&
+      Height          =   255
+      Left            =   5370
+      Top             =   5100
+      Width           =   1650
+   End
    Begin VB.CheckBox Check1 
+      Visible         =   0   'False
       BackColor       =   &H00FFFFFF&
       Caption         =   "Recordar cuenta"
       BeginProperty Font 
@@ -356,6 +393,7 @@ Private Sub Form_Load()
     End If
     
     bLoadingRecordar = False
+    Call PintarRecordar
 End Sub
 
 ' --- BOTON: CREAR CUENTA ---
@@ -490,7 +528,21 @@ Private Sub EliminarCuenta_Click()
 End Sub
 
 ' --- CHECK: RECORDAR CUENTA ---
+Private Sub lblMarca_Click()
+    Check1.value = IIf(Check1.value = 1, 0, 1)   ' dispara Check1_Click
+End Sub
+
+Private Sub lblRecordar_Click()
+    Call lblMarca_Click
+End Sub
+
+' Wingdings: 254 = casilla marcada, 168 = casilla vacia
+Private Sub PintarRecordar()
+    lblMarca.Caption = Chr$(IIf(Check1.value = 1, 254, 168))
+End Sub
+
 Private Sub Check1_Click()
+    Call PintarRecordar
     If bLoadingRecordar Then Exit Sub
     
     Dim sFile As String

@@ -83,9 +83,9 @@ Select Case clRaza.Text
     Case "Elfo Oscuro"
       lDESC.Caption = "En general son malvados, son muy odiados a lo largo de todo Argentum. Son muy buenos con las armas."
     Case "Gnomo"
-      lDESC.Caption = "Son una raza extraï¿½a, tienen mucha suerte y ciertos gnomos tiene propiedades magicas"
+      lDESC.Caption = "Son una raza extraña, tienen mucha suerte y ciertos gnomos tiene propiedades magicas"
     Case "Enano"
-      lDESC.Caption = "Son muy bueno luchadores. Habitan las zonas montaï¿½osas. Existe una gran enemistad entre gnomos y enanos"
+      lDESC.Caption = "Son muy bueno luchadores. Habitan las zonas montañosas. Existe una gran enemistad entre gnomos y enanos"
 End Select
 End Sub
 
@@ -93,8 +93,8 @@ End Sub
 
 Private Sub Form_Load()
 Me.Picture = LoadPicture(App.Path & "\Graficos\raza.jpg")
-Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
-Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
+Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
 
 Dim j
 For Each j In Image1()
@@ -115,11 +115,11 @@ End Sub
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
 If Image1(0).Tag = "1" Then
             Image1(0).Tag = "0"
-            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguiente.jpg")
+            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguiente.jpg")
 End If
 If Image1(1).Tag = "1" Then
             Image1(1).Tag = "0"
-            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolver.jpg")
+            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónVolver.jpg")
 End If
 End Sub
 
@@ -142,13 +142,13 @@ Select Case Index
         If Image1(0).Tag = "0" Then
             Image1(0).Tag = "1"
             Call PlayWaveDS(SND_WAV_OVER)
-            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nSiguienteApretado.jpg")
+            Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónSiguienteApretado.jpg")
         End If
     Case 1
         If Image1(1).Tag = "0" Then
             Image1(1).Tag = "1"
             Call PlayWaveDS(SND_WAV_OVER)
-            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botï¿½nVolverApretado.jpg")
+            Image1(1).Picture = LoadPicture(App.Path & "\Graficos\BotónVolverApretado.jpg")
         End If
 End Select
 End Sub

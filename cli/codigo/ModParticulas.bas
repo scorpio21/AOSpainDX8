@@ -143,8 +143,9 @@ End Sub
 Public Sub ParticulasSegunFx(ByVal CharIndex As Integer, ByVal Fx As Long, ByVal Loops As Integer)
     Dim Efecto As Long
 
+    ' La sangre de un golpe o un hechizo duran un momento: la meditacion sigue
+    If Fx <> 0 And Loops <> LoopAdEternum Then Exit Sub
     Char_Particle_Group_Remove_All CharIndex
-    If Loops <> LoopAdEternum Then Exit Sub
     Select Case Fx
         Case 26, 6: Efecto = 34     ' meditacionlvl1
         Case 4: Efecto = 43         ' meditacionlvl25
