@@ -2021,7 +2021,6 @@ Select Case Left$(rdata, 4)
             Dim bakPath As String
             Dim tempPJ As String
             Dim countRestantes As Integer
-            Dim PjsRestantes(1 To 8) As String
 
             CharName = UCase$(ReadField(1, rdata, Asc(",")))
             AccName = UserList(UserIndex).CuentaSesion
@@ -2058,18 +2057,16 @@ Select Case Left$(rdata, 4)
                 On Error GoTo 0
             End If
             countRestantes = 0
-            For iPJ = 1 To 8
+            ' los que quedan suben un hueco; el borrado no se vuelve a escribir
+            For iPJ = 1 To TotalPJsAccount
                 tempPJ = GetVar(actPath, "PJS", "PJ" & iPJ)
-                If tempPJ <> "" Then
+                If tempPJ <> "" And UCase$(tempPJ) <> CharName Then
                     countRestantes = countRestantes + 1
-                    PjsRestantes(countRestantes) = tempPJ
+                    If countRestantes <> iPJ Then Call WriteVar(actPath, "PJS", "PJ" & countRestantes, tempPJ)
                 End If
             Next iPJ
-            For iPJ = 1 To 8
+            For iPJ = countRestantes + 1 To TotalPJsAccount
                 Call WriteVar(actPath, "PJS", "PJ" & iPJ, "")
-            Next iPJ
-            For iPJ = 1 To countRestantes
-                Call WriteVar(actPath, "PJS", "PJ" & iPJ, PjsRestantes(iPJ))
             Next iPJ
             Call WriteVar(actPath, "PJS", "NumPjs", CStr(countRestantes))
             Call SendData(ToIndex, UserIndex, 0, "BORROK")

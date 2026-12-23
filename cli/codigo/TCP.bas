@@ -235,9 +235,10 @@ Sub HandleData(ByVal Rdata As String)
             Unload frmRecuperar
             Exit Sub
         Case "BORROK"
+            ' se limpia antes del aviso: mientras esta abierto llega la lista nueva
+            If frmCuent.Visible Then Call LimpiarPJsCuentas
             Call MsgBox("El personaje ha sido borrado.", vbApplicationModal + vbDefaultButton1 + vbInformation + vbOKOnly, "Borrado de personaje")
             If frmCuent.Visible Then
-                Call LimpiarPJsCuentas
                 If frmBorrar.Visible Then frmBorrar.MousePointer = 0: Unload frmBorrar
             Else
                 frmBorrar.MousePointer = 0
