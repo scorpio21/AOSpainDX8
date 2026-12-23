@@ -123,6 +123,7 @@ Sub HandleData(ByVal Rdata As String)
             Call Sound.Sound_Stop_All
             Call Sound.Ambient_Stop
             bRain = False
+            Call CortarLluvia
             bFogata = False
             SkillPoints = 0
             frmMain.Label1.Visible = False

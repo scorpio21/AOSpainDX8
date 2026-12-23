@@ -4,7 +4,7 @@ Attribute VB_Name = "ModParticulas"
 Option Explicit
 
 ' Lluvia: gotas sueltas por toda la pantalla (un grupo de particulas solo cubre una casilla)
-Private Const GOTAS As Long = 90
+Private Const GOTAS As Long = 150
 Private Const GRH_GOTA As Long = 32029   ' trazo vertical (particulas.ini)
 Private GotaX(1 To GOTAS) As Single, GotaY(1 To GOTAS) As Single, GotaV(1 To GOTAS) As Single
 Private LluviaAntes As Long
@@ -162,13 +162,11 @@ End Sub
 ' techo llueve fuera, pero no sobre las casillas cubiertas.
 ' BaseX/BaseY: lo que hay que sumar a un pixel del mapa para tener el de pantalla
 Public Sub DibujarLluvia(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As Long, ByVal BaseY As Long)
-    Dim i As Long, Ahora As Long, Paso As Long
+    Dim i As Long, Ahora As Long, Paso As Long, Activas As Long
     Dim c(0 To 3) As Long
 
-    If Not bRain Or GrhCount < GRH_GOTA Then Exit Sub
-    If UserMap >= LBound(bLluvia) And UserMap <= UBound(bLluvia) Then
-        If bLluvia(UserMap) = 0 Then Exit Sub
-    End If
+    If Not LlueveAqui Or GrhCount < GRH_GOTA Then Exit Sub
+    Activas = GOTAS * FuerzaLluvia
 
     Ahora = GetTickCount
     Paso = Ahora - LluviaAntes
@@ -176,7 +174,7 @@ Public Sub DibujarLluvia(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As
     If Paso < 0 Or Paso > 200 Then   ' acaba de empezar: repartir por toda la pantalla
         For i = 1 To GOTAS
             GotaX(i) = Rnd * (Ancho + 120)
-            GotaY(i) = Rnd * Alto
+            GotaY(i) = IIf(i <= Activas, Rnd * Alto, Alto + 1)
             GotaV(i) = 0.25 + Rnd * 0.15   ' pixeles por milisegundo
         Next i
         Paso = 0
@@ -190,10 +188,16 @@ Public Sub DibujarLluvia(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As
         GotaY(i) = GotaY(i) + GotaV(i) * Paso
         GotaX(i) = GotaX(i) - GotaV(i) * Paso * 0.18   ' un poco de viento
         If GotaY(i) > Alto Then
-            GotaY(i) = -30
-            GotaX(i) = Rnd * (Ancho + 120)
+            If i <= Activas Then    ' al escampar, las que sobran acaban de caer y no vuelven
+                GotaY(i) = -30 - Rnd * 60
+                GotaX(i) = Rnd * (Ancho + 120)
+            Else
+                GotaY(i) = Alto + 1
+            End If
         End If
-        If Not bTecho Then
+        If GotaY(i) > Alto Then
+            ' fuera de la pantalla
+        ElseIf Not bTecho Then
             Call DDrawTransGrhIndextoSurface(GRH_GOTA, GotaX(i), GotaY(i), 0, c(), True)
         ElseIf Not Cubierta(Int((GotaX(i) + 6 - BaseX) / 32), Int((GotaY(i) + 25 - BaseY) / 32)) Then
             Call DDrawTransGrhIndextoSurface(GRH_GOTA, GotaX(i), GotaY(i), 0, c(), True)

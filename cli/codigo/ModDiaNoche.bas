@@ -25,6 +25,7 @@ Public Sub LuzDelAmbiente(ByRef R As Byte, ByRef G As Byte, ByRef B As Byte)
     Else
         LuzDeLaHora Hour(Now) + Minute(Now) / 60, R, G, B
     End If
+    Call OscurecerPorLluvia(R, G, B)
 End Sub
 
 Public Sub LuzDeLaHora(ByVal Hora As Single, ByRef R As Byte, ByRef G As Byte, ByRef B As Byte)

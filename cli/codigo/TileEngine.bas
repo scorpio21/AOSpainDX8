@@ -1219,6 +1219,8 @@ Public Sub ClimaX()
 'Descripci�n: Efectos climatologicos
 '*****************************************************
 
+    Call ActualizarClima
+
     'Si el usuario esta muerto mostramos otro color
     If UserEstado = 1 Then ' Or Zona = "DUNGEON" Then 'Esto del dungeon hay que buscar otra forma, no me gusta nada.
         Call CalculateRGB(160, 160, 160, 1)
@@ -1237,7 +1239,9 @@ With ColorClimax
     .g = .g + Sgn(CInt(g) - .g)
     .b = .b + Sgn(CInt(b) - .b)
     .A = .A + Sgn(CInt(A) - .A)
-    base_light = ARGB(.r, .g, .b, .A)
+    Dim Brillo As Single
+    Brillo = BrilloRelampago
+    base_light = ARGB(.r + (255 - .r) * Brillo, .g + (255 - .g) * Brillo, .b + (255 - .b) * Brillo, .A)
     For i = 0 To 3
         TechoColor(i) = base_light
     Next i

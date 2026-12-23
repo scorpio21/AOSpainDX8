@@ -14,6 +14,7 @@ Module=DragInventario; CODIGO\DragInventario.bas
 Module=ModParticulas; CODIGO\ModParticulas.bas
 Module=ModEstelas; CODIGO\ModEstelas.bas
 Module=ModDiaNoche; CODIGO\ModDiaNoche.bas
+Module=ModClima; CODIGO\ModClima.bas
 Form=codigo\frmConnect.frm
 Form=codigo\frmMain.frm
 Form=CODIGO\frmOldPersonaje.frm

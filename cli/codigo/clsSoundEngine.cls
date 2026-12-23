@@ -1181,8 +1181,6 @@ Public Sub Volumenes_Aplicar()
     mMusicVolume = mMusicVolumeMax
     Call Music_Volume_Set(mMusicVolume)
     Opciones.AmbientVol = Decibelios(VolSonido(vsAmbiente)) - 500
-    If Not ambient_rain_buffer Is Nothing Then ambient_rain_buffer.SetVolume Limitar(Opciones.AmbientVol - 100)
-    If Not ambient_rain_int_buffer Is Nothing Then ambient_rain_int_buffer.SetVolume Limitar(Opciones.AmbientVol - 400)
     If Not voz_buffer Is Nothing Then voz_buffer.SetVolume Decibelios(VolSonido(vsVoces))
     play_fire = False   ' el fuego toma el volumen nuevo al volver a empezar
 End Sub
@@ -1222,14 +1220,14 @@ End Sub
 
 ' Sonido de la lluvia: uno al aire libre y otro, mas apagado, bajo techo
 Private Sub Lluvia_Sonar()
-    Dim Toca As Boolean
+    Dim Toca As Boolean, Volumen As Long
 
     On Error Resume Next
-    Toca = bRain And (Fx = 0)
-    If Toca And UserMap >= LBound(bLluvia) And UserMap <= UBound(bLluvia) Then Toca = (bLluvia(UserMap) <> 0)
+    Toca = LlueveAqui And (Fx = 0)
+    Volumen = Opciones.AmbientVol + Decibelios(FuerzaLluvia * 100)
 
-    Lluvia_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, Limitar(Opciones.AmbientVol - 100)
-    Lluvia_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, Limitar(Opciones.AmbientVol - 400)
+    Lluvia_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, Limitar(Volumen - 100)
+    Lluvia_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, Limitar(Volumen - 400)
 End Sub
 
 Private Sub Lluvia_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo As String, ByVal Sonar As Boolean, ByVal Volumen As Long)
@@ -1241,10 +1239,10 @@ Private Sub Lluvia_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo
         d.lFlags = DSBCAPS_CTRLVOLUME
         Set Buf = DS.CreateSoundBufferFromFile(WavPath & Archivo, d)
         If Buf Is Nothing Then Exit Sub
-        Buf.SetVolume Volumen
     End If
 
     If Sonar Then
+        Buf.SetVolume Volumen   ' sube y baja con la fuerza de la lluvia
         If (Buf.GetStatus And DSBSTATUS_PLAYING) = 0 Then Buf.Play DSBPLAY_LOOPING
     ElseIf (Buf.GetStatus And DSBSTATUS_PLAYING) <> 0 Then
         Buf.Stop
