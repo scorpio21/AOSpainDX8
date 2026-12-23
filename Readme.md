@@ -14,6 +14,9 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - El terreno de los mapas vecinos se ve antes de llegar al borde.
 - Los jugadores, las criaturas y los objetos del otro lado son visibles. No se puede atacar ni interactuar a través de la frontera.
 
+**Partículas**
+- Al meditar salen partículas según el nivel. Los efectos se definen en `cli/Init/particulas.ini`.
+
 **Inventario**
 - Arrastra un objeto a otra casilla para moverlo, o a la pantalla del juego para tirarlo.
 - Al pasar el ratón por un objeto se ven su cantidad, valor de venta, daño o defensa y las clases que pueden usarlo.

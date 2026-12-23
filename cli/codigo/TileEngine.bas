@@ -1122,6 +1122,7 @@ Public Sub SetCharacterFx(ByVal CharIndex As Integer, ByVal Fx As Long, ByVal Lo
             .Fx.Loops = Loops
         End If
     End With
+    Call ParticulasSegunFx(CharIndex, Fx, Loops)
 End Sub
 
 '**************************************************************
@@ -3251,17 +3252,10 @@ Public Sub Particle_Group_Render(ByVal particle_group_index As Long, ByVal scree
     Dim no_move As Boolean
     
     'Set colors
-    If UserMinHP = 0 And frmRenderConnect.Visible = False Then
-        temp_rgb(0) = D3DColorARGB(particle_group_list(particle_group_index).alpha_blend, 255, 255, 255)
-        temp_rgb(1) = D3DColorARGB(particle_group_list(particle_group_index).alpha_blend, 255, 255, 255)
-        temp_rgb(2) = D3DColorARGB(particle_group_list(particle_group_index).alpha_blend, 255, 255, 255)
-        temp_rgb(3) = D3DColorARGB(particle_group_list(particle_group_index).alpha_blend, 255, 255, 255)
-    Else
-        temp_rgb(0) = particle_group_list(particle_group_index).rgb_list(0)
-        temp_rgb(1) = particle_group_list(particle_group_index).rgb_list(1)
-        temp_rgb(2) = particle_group_list(particle_group_index).rgb_list(2)
-        temp_rgb(3) = particle_group_list(particle_group_index).rgb_list(3)
-    End If
+    temp_rgb(0) = particle_group_list(particle_group_index).rgb_list(0)
+    temp_rgb(1) = particle_group_list(particle_group_index).rgb_list(1)
+    temp_rgb(2) = particle_group_list(particle_group_index).rgb_list(2)
+    temp_rgb(3) = particle_group_list(particle_group_index).rgb_list(3)
     
     If particle_group_list(particle_group_index).alive_counter Then
     
@@ -3335,6 +3329,7 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, ByVal screen_x As L
         If temp_particle.alive_counter = 0 Then
             'Start new particle
             InitGrh temp_particle.Grh, grh_index, alpha_blend
+            temp_particle.Grh.Angle = 0
             If Radio = 0 Then
                 temp_particle.X = RandomNumber(x1, x2)
                 temp_particle.Y = RandomNumber(y1, y2)

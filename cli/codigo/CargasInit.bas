@@ -776,14 +776,6 @@ Sub LoadMiniMap()
 On Error Resume Next
 End Sub
 
-Sub CargarParticulas()
-'*****************************************************************
-'El cliente no dispone de particulas.ini; las particulas se crean en
-'tiempo de ejecucion via Particle_Group_Create / Char_Particle_Group_Create.
-'*****************************************************************
-On Error Resume Next
-End Sub
-
 Private Function GetGrhPictureForHdc(ByVal FileNum As Integer) As Object
     Dim i As Long
     For i = 1 To GrhHdcCache_Count

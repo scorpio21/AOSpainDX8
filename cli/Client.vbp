@@ -11,6 +11,7 @@ Form=CODIGO\frmComerciar.frm
 Form=CODIGO\frmMapaMundo.frm
 Form=CODIGO\frmAviso.frm
 Module=DragInventario; CODIGO\DragInventario.bas
+Module=ModParticulas; CODIGO\ModParticulas.bas
 Form=codigo\frmConnect.frm
 Form=codigo\frmMain.frm
 Form=CODIGO\frmOldPersonaje.frm
