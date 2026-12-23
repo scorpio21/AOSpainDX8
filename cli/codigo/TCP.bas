@@ -744,7 +744,7 @@ Sub HandleData(ByVal Rdata As String)
             Exit Sub
         Case "HLQ"                  ' >>>>> Cuenta creada con exito :: HLQ
             ' El servidor confirma la creacion de la cuenta (esta cuenta ya esta logueada)
-            MsgBox "La cuenta fue creada con Ã©xito.", vbInformation + vbOKOnly, "CreaciÃ³n de cuenta"
+            MsgBox "La cuenta fue creada con éxito.", vbInformation + vbOKOnly, "Creación de cuenta"
             Exit Sub
         Case "ERR"
             Rdata = Right$(Rdata, Len(Rdata) - 3)
@@ -937,7 +937,7 @@ Sub HandleData(ByVal Rdata As String)
             Exit Sub
         Case "GENPAS"
             Rdata = Right$(Rdata, Len(Rdata) - 6)
-            MsgBox "Su nueva contraseÃ±a es: " & Rdata & ". Asegurate de cambiarla antes de entrar en un personaje, de lo contrario no podras acceder a tus personajes."
+            MsgBox "Su nueva contraseña es: " & Rdata & ". Asegurate de cambiarla antes de entrar en un personaje, de lo contrario no podras acceder a tus personajes."
             On Error Resume Next: Unload frmRecuperarCuenta
             Exit Sub
         Case "PEDPRE"
