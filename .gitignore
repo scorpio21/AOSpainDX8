@@ -35,3 +35,6 @@ Servidor/copia-antes-seguridad/
 !.gitkeep
 # imagenes de otro juego, solo para uso local
 cli/Graficos/Quest/
+
+# datos locales del cliente
+cli/LIBS/Recordar.dat
