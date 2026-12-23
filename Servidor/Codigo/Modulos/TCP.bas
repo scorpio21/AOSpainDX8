@@ -1392,6 +1392,16 @@ UserList(UserIndex).Char.WeaponAnim = 0
 
 End Sub
 
+' Saca el personaje del mundo sin cortar la conexion ni la sesion de cuenta.
+Private Sub SalirAlPanel(ByVal UserIndex As Integer)
+    Dim Codigo As Integer
+    Codigo = UserList(UserIndex).Flags.ValCoDe  ' hace falta para crear otro personaje
+    If NumUsers <> 0 Then NumUsers = NumUsers - 1
+    Call CloseUser(UserIndex)
+    UserList(UserIndex).Flags.ValCoDe = Codigo
+    UserList(UserIndex).Accounted = UserList(UserIndex).CuentaSesion
+End Sub
+
 Sub OlvidarSesion(ByVal UserIndex As Integer)
     UserList(UserIndex).CuentaSesion = ""
     UserList(UserIndex).CuentaRecuperar = ""
@@ -2163,6 +2173,8 @@ End Select
 'de arriba cerramos la conexion.
 '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 If Not UserList(UserIndex).Flags.UserLogged Then
+    ' en el panel de cuentas pueden llegar mensajes rezagados del juego: se ignoran
+    If UserList(UserIndex).CuentaSesion <> "" Then Exit Sub
     Call LogHackAttemp("Mesaje enviado sin logearse:" & rdata)
     'Call frmMain.Socket2(UserIndex).Disconnect
     Call CloseSocket(UserIndex)
@@ -2350,8 +2362,11 @@ Select Case UCase$(rdata)
             Exit Sub
         Else
             Call SendData(ToIndex, UserIndex, 0, "FINOK")
-            If UserList(UserIndex).Accounted <> "" Then
-                Call EnviarListaPJs(UserIndex, UserList(UserIndex).Accounted)
+            ' con sesion de cuenta la conexion sigue abierta: el personaje sale del mundo
+            ' y el panel es el de la cuenta en la que se entro, no el de su ficha
+            If UserList(UserIndex).CuentaSesion <> "" Then
+                Call SalirAlPanel(UserIndex)
+                Call EnviarListaPJs(UserIndex, UserList(UserIndex).CuentaSesion)
             End If
         End If
         Exit Sub
