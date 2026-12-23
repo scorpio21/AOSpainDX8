@@ -1072,8 +1072,8 @@ If Not haciendoBK Then
                 mapa = Npclist(NpcIndex).Pos.Map
                 If mapa > 0 Then
                      If MapInfo(mapa).NumUsers > 0 Or VecinosConUsuarios(mapa) Then
-                             If Npclist(NpcIndex).Movement <> ESTATICO Then
-                                   Call NPCAI(NpcIndex)
+                             If Not GuardiaCaza(NpcIndex) Then
+                                   If Npclist(NpcIndex).Movement <> ESTATICO Then Call NPCAI(NpcIndex)
                              End If
                      End If
                 End If

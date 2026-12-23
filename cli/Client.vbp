@@ -76,7 +76,6 @@ Module=Mod_Cripto; codigo\Mod_Cripto.bas
 Form=CODIGO\frmComerciarUsu.frm
 Form=CODIGO\frmBancoObj.frm
 Form=codigo\frmayuda.frm
-Object={AF8B3B7F-5EEF-45C5-8DF5-C063AA68663C}#2.0#0; listadoservers.ocx
 IconForm="frmMain"
 Startup="Sub Main"
 HelpFile=""

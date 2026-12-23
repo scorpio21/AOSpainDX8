@@ -1,117 +1,94 @@
-# AOSpainDX8 🐉
-**Servidor clásico de Argentum Online — Motor DirectX 8 (VB6)**
+# AOSpain DX8
 
-AOSpainDX8 es la evolución del histórico servidor **AoSpain** (2003–2014), migrado de DirectX 7 a **DirectX 8** para compatibilidad moderna. Este repositorio contiene tanto el **cliente** como el **servidor** del juego, completamente en Visual Basic 6.
+Cliente y servidor de **AOSpain**, un MMORPG 2D basado en Argentum Online, escrito en Visual Basic 6.
 
----
+Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfico y de audio de DirectX 7 a **DirectX 8** y añade un mundo continuo entre mapas.
 
-## 🎯 Objetivo del proyecto
+## Características
 
-- Migrar el motor gráfico y de audio de **DX7 → DX8** manteniendo toda la lógica de juego original.
-- Preservar el **protocolo cliente↔servidor** sin cambios (valores numéricos de skills, clases, direcciones, etc.).
-- Crear una base limpia, documentada y compilable para desarrollo futuro.
-- Modernizar el stack sin romper la esencia del AO clásico.
+**Motor DirectX 8**
+- Renderizado del mapa, los personajes, el inventario y los textos.
+- Sonido y música con DirectSound8 y DirectMusic8.
 
----
+**Mundo continuo**
+- El terreno de los mapas vecinos se ve antes de llegar al borde.
+- Los jugadores, las criaturas y los objetos del otro lado son visibles. No se puede atacar ni interactuar a través de la frontera.
 
-## ✅ Estado de la migración DX7 → DX8
+**Comportamiento de las criaturas** *(pendiente de prueba en el juego)*
+- Una criatura persigue como máximo 15 casillas, incluso al mapa vecino y, tras 10 segundos sin avanzar, regresa a su sitio.
+- En zona segura, los guardias eliminan a las criaturas hostiles que ven. No sueltan objetos ni oro y no dan experiencia.
 
-| Componente | Estado |
+## Estructura
+
+```
+├── cli/                 Cliente
+│   ├── Client.vbp       Proyecto VB6
+│   ├── codigo/          Código fuente
+│   ├── Init/            Configuración e índices gráficos
+│   ├── Graficos/        Imágenes
+│   └── Mapas/           Mapas del cliente
+├── Servidor/            Servidor
+│   ├── SERVER.VBP       Proyecto VB6
+│   ├── Codigo/          Código fuente
+│   ├── Dat/             Datos del juego (objetos, criaturas, ciudades)
+│   ├── Maps/            Mapas del servidor
+│   └── Server.ini       Configuración
+├── Herramientas/        Utilidades de desarrollo
+└── docs/                Estudios y diseños técnicos
+```
+
+## Requisitos
+
+- Windows con Visual Basic 6 (SP6).
+- DirectX 8 para VB (`cli/DX8VB.DLL`), registrado en el sistema.
+- Controles registrados: `CSWSK32.OCX`, `RICHTX32.OCX` y `MSINET.OCX` para el cliente; `CSWSK32.OCX` y `COMCTL32.OCX` para el servidor.
+- Python 3, solo para regenerar la tabla de mapas vecinos.
+
+Para registrar la librería de DirectX, desde una consola de administrador en la raíz del proyecto:
+
+```powershell
+C:\Windows\SysWOW64\regsvr32.exe "$PWD\cli\DX8VB.DLL"
+```
+
+Los controles `.OCX` se registran del mismo modo.
+
+## Puesta en marcha
+
+1. **Servidor.** Abre `Servidor/SERVER.VBP` y ejecútalo con **Ctrl+F5**.
+2. **Cliente.** Abre `cli/Client.vbp` y ejecútalo, o genera `aoscorpio2.exe` desde *Archivo → Generar*.
+3. Selecciona **Servidor local** (`127.0.0.1:7666`), crea una cuenta y un personaje.
+
+## Configuración
+
+| Qué | Dónde |
 |---|---|
-| `TileEngine.bas` — Motor gráfico | ✅ Migrado a DX8 (`Direct3DDevice8`) |
-| `clsSoundEngine.cls` — Motor de audio | ✅ Integrado (`DirectSound8` + `DirectMusic8`) |
-| `Mod_Wav.bas` — Efectos de sonido | ✅ Reescrito con `sndPlaySound` (Win32) |
-| `MoDuLo_MIDI.bas` — Música | ✅ Delegado a `clsSoundEngine` |
-| `clsBufferMan.cls` — Buffer de sonido | ✅ DX8 (`DirectSoundSecondaryBuffer8`) |
-| `modRenderValue.bas` — Render de daño | ✅ Integrado |
-| `client.vbp` — Referencias | ✅ `DX8VB.DLL` + `quartz.dll` |
-| `Declares.bas` — Tipos y enums | ✅ `E_Heading`, `eSkill`, `eClass`, `tOption`, etc. |
-| Protocolo cliente↔servidor | ✅ Preservado (valores numéricos originales) |
-| Compilación limpia | 🔄 En progreso |
+| Puerto del servidor | `Servidor/Server.ini`, `StartPort` |
+| Lista de servidores del cliente | `cli/Init/servers.txt` |
+| Registros de depuración del cliente | `cli/Init/config.ini`, sección `[LOGS]` |
+| Ciudades de inicio | `Servidor/Dat/Ciudades.Dat` |
+| Distancia y espera de la persecución | `Servidor/Codigo/Modulos/modCorrea.bas` |
 
----
+### Mapas vecinos
 
-## 📁 Estructura del repositorio
+La tabla que une los mapas se genera a partir de sus salidas. Ejecútalo después de modificar mapas:
 
-```
-AOSpainDX8/
-├── cli/                    # Cliente DX8 (Visual Basic 6)
-│   ├── client.vbp          # Proyecto VB6 del cliente
-│   ├── codigo/             # Fuentes del cliente
-│   │   ├── TileEngine.bas  # Motor gráfico DX8
-│   │   ├── clsSoundEngine.cls
-│   │   ├── Declares.bas
-│   │   ├── General.bas
-│   │   └── ...
-│   ├── DX8VB.DLL           # Runtime DirectX 8 para VB6
-│   ├── quartz.dll          # DirectShow (audio MP3)
-│   └── zlib.dll            # Compresión
-│
-├── Servidor/               # Servidor de juego (Visual Basic 6)
-│   ├── SERVER.VBP
-│   └── Codigo/
-│       └── Modulos/
-│           ├── Declares.bas
-│           ├── TCP.bas
-│           ├── GameLogic.bas
-│           └── ...
-│
-├── Readme.md
-└── License.txt
+```powershell
+python Herramientas/generar_vecinos.py
 ```
 
----
+Actualiza `cli/Init/vecinos.ini` y `Servidor/Dat/vecinos.ini`. Las uniones que no encajan en la rejilla se listan al terminar y conservan el cambio de mapa tradicional.
 
-## � Requisitos para compilar
+## Limitaciones conocidas
 
-### Cliente
-- **Visual Basic 6** (SP6)
-- `DX8VB.DLL` en la carpeta `cli/` (incluido)
-- `quartz.dll` en la carpeta `cli/` (incluido)
+- Al cruzar de mapa puede notarse una pausa muy breve.
+- Una criatura pegada a la frontera no puede atacar al otro lado.
 
-### Servidor
-- **Visual Basic 6** (SP6)
+## Documentación
 
----
+- [Estudio del mundo continuo](docs/estudio-mundo-continuo.md)
+- [Diseño: terreno de los mapas vecinos](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-a-design.md)
+- [Diseño: visibilidad entre mapas](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-b-design.md)
 
-## 🎮 Clases de personaje (protocolo)
+## Licencia
 
-| # | Clase | # | Clase |
-|---|---|---|---|
-| 1 | Mago | 11 | Pescador |
-| 2 | Clérigo | 12 | Herrero |
-| 3 | Guerrero | 13 | Leñador |
-| 4 | Asesino | 14 | Minero |
-| 5 | Ladrón | 15 | Carpintero |
-| 6 | Bardo | 16 | Pirata |
-| 7 | Druida | 17 | Gladiador |
-| 8 | Bandido | 18 | Arquero |
-| 9 | Paladín | 19 | Chamán |
-| 10 | Cazador | 21 | Aldeano |
-
----
-
-## 🤝 Contribuciones
-
-Las contribuciones son bienvenidas. Puedes aportar:
-- Correcciones de bugs
-- Mejoras de código
-- Documentación
-- Herramientas auxiliares
-
-Abre un **Issue** o un **Pull Request**.
-
----
-
-## 📄 Licencia
-
-Este proyecto se distribuye bajo licencia **GPL v2** (heredada del código original de Argentum Online).  
-Copyright (C) 2002 Marquez Pablo Ignacio, Otto Perez, Aaron Perkins.
-
----
-
-## 📬 Contacto
-
-Repositorio: [https://github.com/scorpio21/AOSpainDX8](https://github.com/scorpio21/AOSpainDX8)
-
-deepwiki: [https://deepwiki.com/scorpio21/AOSpainDX8](https://deepwiki.com/scorpio21/AOSpainDX8)
+Basado en Argentum Online, de Pablo Márquez (2003). Se permite usar, estudiar y modificar el código. **No se permite venderlo** ni cobrar por el acceso al cliente o al servidor, y las modificaciones sustanciales deben indicar qué se cambió y quién lo hizo. El texto completo está en [License.txt](License.txt).

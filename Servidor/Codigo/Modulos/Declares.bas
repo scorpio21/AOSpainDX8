@@ -171,6 +171,7 @@ Public Const NPCTYPE_GUARDIAS = 2
 Public Const NPCTYPE_ENTRENADOR = 3
 Public Const NPCTYPE_BANQUERO = 4
 Public Const NPCTYPE_GUARDIASMALVADOS = 8
+Public Const NPCTYPE_GUARDIACAOS = 17   ' NPCs.dat: "Guardia Del Caos"
 
 
 

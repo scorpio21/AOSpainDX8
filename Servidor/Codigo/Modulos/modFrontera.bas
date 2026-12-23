@@ -149,6 +149,21 @@ Public Function Origen(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Inte
     Origen = True
 End Function
 
+' Desplazamiento de un vecino: casilla vista desde Map = casilla del vecino - (DX, DY).
+Public Function Desplaza(ByVal Map As Integer, ByVal Vecino As Integer, DX As Integer, DY As Integer) As Boolean
+    Dim Z As Integer
+
+    If Map <= 0 Or Map > Total Then Exit Function
+    For Z = 0 To 7
+        If F(Map).Mapa(Z) = Vecino Then
+            DX = F(Map).DX(Z)
+            DY = F(Map).DY(Z)
+            Desplaza = True
+            Exit Function
+        End If
+    Next Z
+End Function
+
 ' Hay jugadores en algun mapa vecino (que pueden estar mirando).
 Public Function VecinosConUsuarios(ByVal Map As Integer) As Boolean
     Dim Z As Integer

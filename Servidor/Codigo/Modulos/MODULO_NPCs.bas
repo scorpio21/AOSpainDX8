@@ -83,6 +83,8 @@ On Error GoTo errhandler
    
    Dim MiNPC As Npc
    MiNPC = Npclist(NpcIndex)
+   Dim MapaCasa As Integer
+   MapaCasa = CorreaMapaCasa(NpcIndex)
    
    'Quitamos el npc
    Call QuitarNPC(NpcIndex)
@@ -139,6 +141,7 @@ On Error GoTo errhandler
    End If
    
    'ReSpawn o no
+   MiNPC.Pos.Map = MapaCasa   ' pudo morir persiguiendo en el mapa vecino
    Call ReSpawnNpc(MiNPC)
    
 Exit Sub
@@ -280,7 +283,7 @@ Sub QuitarNPC(ByVal NpcIndex As Integer)
 On Error GoTo errhandler
 
 Npclist(NpcIndex).Flags.NPCActive = False
-
+Call CorreaBorrar(NpcIndex)
 
 If InMapBounds(Npclist(NpcIndex).Pos.Map, Npclist(NpcIndex).Pos.X, Npclist(NpcIndex).Pos.Y) Then
     Call EraseNPCChar(ToMap, 0, Npclist(NpcIndex).Pos.Map, NpcIndex)
@@ -509,6 +512,7 @@ On Error GoTo errh
                 Npclist(NpcIndex).Pos = nPos
                 Npclist(NpcIndex).Char.Heading = nHeading
                 MapData(Npclist(NpcIndex).Pos.Map, Npclist(NpcIndex).Pos.X, Npclist(NpcIndex).Pos.Y).NpcIndex = NpcIndex
+                Call CorreaPaso(NpcIndex)
             Else
                 If Npclist(NpcIndex).Movement = NPC_PATHFINDING Then
                     'Someone has blocked the npc's way, we must to seek a new path!

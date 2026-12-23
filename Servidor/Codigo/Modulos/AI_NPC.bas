@@ -203,7 +203,7 @@ For Y = Npclist(NpcIndex).Pos.Y - 10 To Npclist(NpcIndex).Pos.Y + 10
                   If UserList(UI).Flags.Muerto = 0 And UserList(UI).Flags.Invisible = 0 Then
                        If Npclist(NpcIndex).Flags.LanzaSpells <> 0 Then Call NpcLanzaUnSpell(NpcIndex, UI)
                        tHeading = FindDirection(Npclist(NpcIndex).Pos, UserList(MapData(Npclist(NpcIndex).Pos.Map, X, Y).UserIndex).Pos)
-                       Call MoveNPCChar(NpcIndex, tHeading)
+                       If CorreaPersigue(NpcIndex, UI) Then Call MoveNPCChar(NpcIndex, tHeading)
                        Exit Sub
                   End If
                End If
@@ -236,7 +236,7 @@ For Y = Npclist(NpcIndex).Pos.Y - 10 To Npclist(NpcIndex).Pos.Y + 10
                               Call NpcLanzaUnSpell(NpcIndex, UI)
                          End If
                          tHeading = FindDirection(Npclist(NpcIndex).Pos, UserList(MapData(Npclist(NpcIndex).Pos.Map, X, Y).UserIndex).Pos)
-                         Call MoveNPCChar(NpcIndex, tHeading)
+                         If CorreaPersigue(NpcIndex, UI) Then Call MoveNPCChar(NpcIndex, tHeading)
                          Exit Sub
                     End If
                 End If
@@ -401,7 +401,7 @@ On Error GoTo ErrorHandler
             '¿Es un guardia?
             If Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIAS Then
                     Call GuardiasAI(NpcIndex)
-            ElseIf Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIASMALVADOS Then
+            ElseIf Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIASMALVADOS Or Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIACAOS Then
                     Call GuardiasMA(NpcIndex)
             ElseIf Npclist(NpcIndex).Hostile And Npclist(NpcIndex).Stats.Alineacion <> 0 Then
                     Call HostilMalvadoAI(NpcIndex)
@@ -415,6 +415,9 @@ On Error GoTo ErrorHandler
         End If
         
         '<<<<<<<<<<<Movimiento>>>>>>>>>>>>>>>>
+        If CorreaVuelve(NpcIndex) Then Exit Function
+        If CorreaCruza(NpcIndex) Then Exit Function
+
         Select Case Npclist(NpcIndex).Movement
             Case MUEVE_AL_AZAR
                 If Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIAS Then
@@ -422,7 +425,7 @@ On Error GoTo ErrorHandler
                         Call MoveNPCChar(NpcIndex, CByte(RandomNumber(1, 4)))
                     End If
                     Call PersigueCriminal(NpcIndex)
-                ElseIf Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIASMALVADOS Then
+                ElseIf Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIASMALVADOS Or Npclist(NpcIndex).NPCtype = NPCTYPE_GUARDIACAOS Then
                     If Int(RandomNumber(1, 12)) = 3 Then
                         Call MoveNPCChar(NpcIndex, CByte(RandomNumber(1, 4)))
                     End If
@@ -592,6 +595,7 @@ For Y = Npclist(NpcIndex).Pos.Y - 10 To Npclist(NpcIndex).Pos.Y + 10    'Makes a
                   Npclist(NpcIndex).PFINFO.Target.X = UserList(tmpUserIndex).Pos.Y
                   Npclist(NpcIndex).PFINFO.Target.Y = UserList(tmpUserIndex).Pos.X 'ops!
                   Npclist(NpcIndex).PFINFO.TargetUser = tmpUserIndex
+                  If Not CorreaPersigue(NpcIndex, tmpUserIndex) Then Exit Function
                   Call SeekPath(NpcIndex)
                   Exit Function
              End If
