@@ -161,6 +161,7 @@ Public Type char
     particle_group() As Long
     
     Criminal As Byte
+    Vida As Byte            ' % de vida de una criatura hostil; 0 = sin barra
     
     Nombre As String
     ClanName As String
@@ -616,6 +617,7 @@ Sub ResetCharInfo(ByVal CharIndex As Integer)
     With charlist(CharIndex)
         .Active = 0
         .Criminal = 0
+        .Vida = 0
         .FxIndex = 0
         .invisible = False
         .Moving = 0
@@ -1686,6 +1688,25 @@ RenderErr:
     Resume Next
 End Sub
 
+' Barra de vida: el marco es 11212.bmp y el relleno 11213.bmp, recortados a 40x5
+Private Sub DibujarBarraVida(ByVal X As Integer, ByVal Y As Integer, ByVal Vida As Byte)
+    Const ANCHO As Long = 40
+    Dim R As RECT
+    Dim Luz(3) As Long
+    Dim i As Long
+
+    For i = 0 To 3
+        Luz(i) = -1         ' blanco: se ve igual de noche
+    Next i
+
+    R.Right = ANCHO: R.Bottom = 5
+    Call Device_Textured_Render(X, Y, SurfaceDB.Surface(11212), R, Luz)
+
+    R.Right = (ANCHO - 2) * Vida \ 100: R.Bottom = 3
+    If R.Right < 1 Then R.Right = 1
+    Call Device_Textured_Render(X + 1, Y + 1, SurfaceDB.Surface(11213), R, Luz)
+End Sub
+
 Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer, ByVal X As Byte, ByVal Y As Byte, Light() As Long)
 '*******************************************************
 'Esto forma parte del RenderScreen.
@@ -1830,6 +1851,8 @@ Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, B
             End If
         End If
         
+        If .Vida > 0 And Not .invisible Then DibujarBarraVida PixelOffsetX - 4, PixelOffsetY + 33, .Vida
+
         If .invisible = False Then
             'Dibujamos el nombre debajo de la cabeza.
             If Opciones.NamePlayers Then

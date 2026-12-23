@@ -22,3 +22,6 @@ desktop.ini
 
 # Carpeta de referencia externa (nunca subir)
 Aodrag9/
+
+# Graficos apartados porque el juego no los usa
+cli/Graficos/noseusa/

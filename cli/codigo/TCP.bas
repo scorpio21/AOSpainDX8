@@ -412,6 +412,7 @@ Sub HandleData(ByVal Rdata As String)
             Call SetCharacterFx(CharIndex, Val(ReadField(9, Rdata, 44)), Val(ReadField(10, Rdata, 44)))
             charlist(CharIndex).Nombre = ReadField(12, Rdata, 44)
             charlist(CharIndex).Criminal = Val(ReadField(13, Rdata, 44))
+            charlist(CharIndex).Vida = Val(ReadField(14, Rdata, 44))
             
             Call MakeChar(CharIndex, ReadField(1, Rdata, 44), ReadField(2, Rdata, 44), ReadField(3, Rdata, 44), X, Y, Val(ReadField(7, Rdata, 44)), Val(ReadField(8, Rdata, 44)), Val(ReadField(11, Rdata, 44)), 0)
             
@@ -505,6 +506,10 @@ Sub HandleData(ByVal Rdata As String)
     End Select
 
     Select Case Left(sData, 3)
+        Case "HPN"                  ' >>>>> Vida de una criatura hostil
+            Rdata = Right$(Rdata, Len(Rdata) - 3)
+            charlist(Val(ReadField(1, Rdata, 44))).Vida = Val(ReadField(2, Rdata, 44))
+            Exit Sub
         Case "VAL"                  ' >>>>> Validar Cliente :: VAL
             Rdata = Right$(Rdata, Len(Rdata) - 3)
             If frmBorrar.Visible Then

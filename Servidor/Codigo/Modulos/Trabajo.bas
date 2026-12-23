@@ -983,6 +983,7 @@ If res = 3 Then
     Else
         Npclist(VictimNpcIndex).Stats.MinHP = Npclist(VictimNpcIndex).Stats.MinHP - (Daño * 2)
         If Npclist(VictimNpcIndex).Stats.MinHP < 0 Then Npclist(VictimNpcIndex).Stats.MinHP = 0
+        Call AvisarVidaNPC(VictimNpcIndex)
         Call SendData(ToIndex, UserIndex, 0, "||Has Apuñalado la criatura por " & (Daño * 2) & " (" & Npclist(VictimNpcIndex).Stats.MinHP & "/" & Npclist(VictimNpcIndex).Stats.MaxHP & ")" & FONTTYPE_FIGHT)
         Call SubirSkill(UserIndex, Apuñalar)
     End If

@@ -406,9 +406,35 @@ errhandler:
     Call LogError("Error en CrearNPC")
 End Sub
 
+' Vida de 1 a 100 de las criaturas hostiles; 0 = no lleva barra
+Public Function VidaPorciento(ByVal NpcIndex As Integer) As Byte
+    With Npclist(NpcIndex)
+        If .Hostile = 0 Or .Attackable = 0 Or .Stats.MaxHP <= 0 Or .Stats.MinHP <= 0 Then Exit Function
+        If .Stats.MinHP >= .Stats.MaxHP Then
+            VidaPorciento = 100
+        Else
+            VidaPorciento = Int(.Stats.MinHP * 100# / .Stats.MaxHP)
+            If VidaPorciento = 0 Then VidaPorciento = 1
+        End If
+    End With
+End Function
+
+' Al recibir dano: actualiza la barra a quien ve la criatura
+Public Sub AvisarVidaNPC(ByVal NpcIndex As Integer)
+    Dim Msg As String
+    With Npclist(NpcIndex)
+        If .Char.CharIndex = 0 Or VidaPorciento(NpcIndex) = 0 Then Exit Sub
+        Msg = "HPN" & .Char.CharIndex & "," & VidaPorciento(NpcIndex)
+        Call SendData(ToMap, 0, .Pos.Map, Msg)
+        AvisarFrontera .Pos.Map, .Pos.X, .Pos.Y, Msg
+    End With
+End Sub
+
 Public Function MensajeCCNPC(ByVal NpcIndex As Integer, ByVal X As Integer, ByVal Y As Integer) As String
     With Npclist(NpcIndex).Char
         MensajeCCNPC = "CC" & .Body & "," & .Head & "," & .Heading & "," & .CharIndex & "," & X & "," & Y
+        If VidaPorciento(NpcIndex) > 0 Then _
+            MensajeCCNPC = MensajeCCNPC & ",0,0,0,0,0,,0," & VidaPorciento(NpcIndex)
     End With
 End Function
 

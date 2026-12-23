@@ -28,7 +28,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - Muestra dónde estás y, al hacer clic en un mapa, sus criaturas, sus datos y lo que sueltan.
 - Casillas **Dungeons** (mazmorras) y **Referencias** (nombres), y buscador por número de mapa, nombre o criatura.
 
-**Comportamiento de las criaturas** *(pendiente de prueba en el juego)*
+**Comportamiento de las criaturas**
 - Una criatura persigue como máximo 15 casillas, incluso al mapa vecino y, tras 10 segundos sin avanzar, regresa a su sitio.
 - En zona segura, los guardias eliminan a las criaturas hostiles que ven. No sueltan objetos ni oro y no dan experiencia.
 

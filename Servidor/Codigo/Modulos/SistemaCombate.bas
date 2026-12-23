@@ -573,6 +573,7 @@ Npclist(NpcIndex).Stats.MinHP = Npclist(NpcIndex).Stats.MinHP - Daño
 
 
 If Npclist(NpcIndex).Stats.MinHP < 0 Then Npclist(NpcIndex).Stats.MinHP = 0
+Call AvisarVidaNPC(NpcIndex)
 Call SendData(ToIndex, UserIndex, 0, "||Has golpeado a la criatura por " & Daño & " (" & Npclist(NpcIndex).Stats.MinHP & "/" & Npclist(NpcIndex).Stats.MaxHP & ")" & FONTTYPE_FIGHT)
 
 'Call SendData(ToIndex, UserIndex, 0, "U2" & Daño)
@@ -774,6 +775,7 @@ ANpc = Npclist(atacante)
 
 Daño = RandomNumber(ANpc.Stats.MinHIT, ANpc.Stats.MaxHIT)
 Npclist(Victima).Stats.MinHP = Npclist(Victima).Stats.MinHP - Daño
+Call AvisarVidaNPC(Victima)
 
 If Npclist(Victima).Stats.MinHP < 1 Then
         

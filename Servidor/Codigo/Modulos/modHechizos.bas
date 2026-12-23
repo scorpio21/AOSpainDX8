@@ -572,6 +572,7 @@ ElseIf Hechizos(hIndex).SubeHP = 2 Then
       
     'Indica la vida restante del npc :) (by LiQuiD)
     If Npclist(NpcIndex).Stats.MinHP < 1 Then Npclist(NpcIndex).Stats.MinHP = 0 'Esto es pa ke no tire numeros menores a 0
+    Call AvisarVidaNPC(NpcIndex)
     SendData ToIndex, UserIndex, 0, "||Le has causado " & daño & " puntos de daño a la criatura!" & "(" & Npclist(NpcIndex).Stats.MinHP & "/" & Npclist(NpcIndex).Stats.MaxHP & ")" & FONTTYPE_FIGHT
     '-
     
