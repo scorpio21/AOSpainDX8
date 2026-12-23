@@ -788,6 +788,9 @@ Sub HandleData(ByVal Rdata As String)
         Case "MISF"             ' >>>>> Hacia donde apunta la flecha
             Call PanelDestino(Mid$(Rdata, 5))
             Exit Sub
+        Case "MISM"             ' >>>>> Marcas ! y ? sobre los NPC
+            Call PanelMarcas(Mid$(Rdata, 5))
+            Exit Sub
         Case "MISC"             ' >>>>> Vaciar la ventana de misiones
             Call frmMisiones.Vaciar
             Exit Sub

@@ -327,7 +327,6 @@ Sub MakeObj(ByVal sndRoute As Byte, ByVal sndIndex As Integer, ByVal sndMap As I
 
 'Crea un Objeto
 MapData(Map, X, Y).OBJInfo = Obj
-If (Obj.ObjIndex > 964) Then Obj.ObjIndex = Obj.ObjIndex - 1
 
 If Not (sndRoute = ToMap And EnMargenCubierto(Map, X, Y)) Then
     Call SendData(sndRoute, sndIndex, sndMap, "HO" & ObjData(Obj.ObjIndex).GrhIndex & "," & X & "," & Y)

@@ -116,7 +116,7 @@ Los personajes sin sección `[QUESTS]` empiezan sin misiones. Si se borra de
 
 ## Flechas (añadido después de la primera prueba)
 
-Se adelantan las flechas al mismo mapa y entre mapas. Las marcas `!`/`?` siguen pendientes.
+Se adelantan las flechas al mismo mapa y entre mapas. Las marcas `!`/`?` se añaden a continuación: `!` amarilla si el NPC tiene una misión nueva, `?` verde si se le puede entregar una; el cliente las pide cada 2 segundos (`ZQM`) y el servidor contesta `MISM char^marca^…` con los NPC a la vista.
 
 - El cliente pregunta cada segundo por la misión seguida (`ZQG<id>`); el servidor contesta `MISF x^y` (casilla del mapa actual) o `MISF0^0`.
 - Destino: la criatura viva más cercana; si está en otro mapa, la salida más cercana del camino más corto; con la misión cumplida, quien la recibe.

@@ -1853,6 +1853,7 @@ Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, B
         End If
         
         If .Vida > 0 And Not .invisible Then DibujarBarraVida PixelOffsetX - 4, PixelOffsetY + 33, .Vida
+        If Not .invisible Then DibujarMarca CharIndex, PixelOffsetX + 16, PixelOffsetY + .Body.HeadOffset.Y - 18   ' ! y ? de las misiones
 
         If .invisible = False Then
             'Dibujamos el nombre debajo de la cabeza.

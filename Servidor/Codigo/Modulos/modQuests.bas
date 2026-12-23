@@ -4,7 +4,8 @@ Option Explicit
 ' Misiones: se definen en Dat\Quests.dat y el avance se guarda en la ficha del personaje.
 ' Al cliente: MISR, MISP, MISX (panel) y MISC, MISQ, MISV (ventana del NPC).
 ' Del cliente: ZQA aceptar, ZQE entregar, ZQX abandonar, ZQC comerciar,
-' ZQG donde ir (se contesta MISF x^y, o MISF0^0 si no hay flecha).
+' ZQG donde ir (se contesta MISF x^y, o MISF0^0 si no hay flecha),
+' ZQM que NPC cercanos llevan marca (MISM char^marca^char^marca...; 1 = !, 2 = ?).
 
 Public Const MAX_QUESTS As Integer = 100
 Public Const MAX_QUESTS_ACTIVAS As Integer = 5
@@ -380,6 +381,7 @@ Public Sub QuestAceptar(ByVal UserIndex As Integer, ByVal Id As Integer)
     Call SendData(ToIndex, UserIndex, 0, "||Has aceptado la mision " & Quests(Id).Nombre & "." & FONTTYPE_INFO)
     Call EnviarMision(UserIndex, n)
     Call EnviarVentana(UserIndex, Npc)
+    Call QuestEnviarMarcas(UserIndex)
 End Sub
 
 Public Sub QuestEntregar(ByVal UserIndex As Integer, ByVal Id As Integer)
@@ -419,6 +421,7 @@ Public Sub QuestEntregar(ByVal UserIndex As Integer, ByVal Id As Integer)
     Call SendUserStatsBox(UserIndex)
     Call SendData(ToIndex, UserIndex, 0, "MISX" & Id)
     Call EnviarVentana(UserIndex, Npc)
+    Call QuestEnviarMarcas(UserIndex)
 End Sub
 
 Public Sub QuestAbandonar(ByVal UserIndex As Integer, ByVal Id As Integer)
@@ -431,6 +434,7 @@ Public Sub QuestAbandonar(ByVal UserIndex As Integer, ByVal Id As Integer)
     UserList(UserIndex).Misiones.Activa(n) = Libre
     Call SendData(ToIndex, UserIndex, 0, "||Has abandonado la mision " & Quests(Id).Nombre & "." & FONTTYPE_INFO)
     Call SendData(ToIndex, UserIndex, 0, "MISX" & Id)
+    Call QuestEnviarMarcas(UserIndex)
 End Sub
 
 ' Boton Comerciar de la ventana
@@ -564,4 +568,37 @@ Public Sub QuestEnviarDestino(ByVal UserIndex As Integer, ByVal Id As Integer)
     Dim X As Integer, Y As Integer
     If Not QuestDestino(UserIndex, Id, X, Y) Then X = 0: Y = 0
     Call SendData(ToIndex, UserIndex, 0, "MISF" & X & "^" & Y)
+End Sub
+
+' ---------------- las marcas ----------------
+
+' 2 = hay una mision que entregarle, 1 = tiene una nueva, 0 = nada
+Private Function Marca(ByVal UserIndex As Integer, ByVal NpcNum As Integer) As Integer
+    Dim i As Integer, E As Integer
+    For i = 1 To NumQuests
+        E = EstadoEnNpc(UserIndex, i, NpcNum)
+        If E = 2 Then
+            Marca = 2
+            Exit Function
+        End If
+        If E = 0 Then Marca = 1
+    Next i
+End Function
+
+' Los NPC que el jugador tiene a la vista
+Public Sub QuestEnviarMarcas(ByVal UserIndex As Integer)
+    Dim i As Integer, M As Integer
+    Dim S As String
+
+    For i = 1 To LastNPC
+        If Npclist(i).Flags.NPCActive Then
+            If Npclist(i).Pos.Map = UserList(UserIndex).Pos.Map Then
+                If Abs(Npclist(i).Pos.X - UserList(UserIndex).Pos.X) <= 12 And Abs(Npclist(i).Pos.Y - UserList(UserIndex).Pos.Y) <= 10 Then
+                    M = Marca(UserIndex, Npclist(i).Numero)
+                    If M > 0 Then S = S & Npclist(i).Char.CharIndex & "^" & M & "^"
+                End If
+            End If
+        End If
+    Next i
+    Call SendData(ToIndex, UserIndex, 0, "MISM" & S)
 End Sub

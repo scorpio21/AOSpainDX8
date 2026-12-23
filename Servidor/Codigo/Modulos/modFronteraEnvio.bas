@@ -185,7 +185,6 @@ Public Sub EnviarFranjas(ByVal UserIndex As Integer)
                     If .UserIndex > 0 And .UserIndex <> UserIndex Then EnviarPersonaje UserIndex, False, .UserIndex, X, Y
                     If .NpcIndex > 0 Then EnviarPersonaje UserIndex, True, .NpcIndex, X, Y
                     ObjIndex = .OBJInfo.ObjIndex
-                    If ObjIndex > 964 Then ObjIndex = ObjIndex - 1
                     If .OBJInfo.ObjIndex > 0 Then Enviar UserIndex, "HO" & ObjData(ObjIndex).GrhIndex & "," & X & "," & Y
                 End With
             End If

@@ -5,6 +5,7 @@ Option Explicit
 ' cabecera, se cierra con la X (F3 lo abre) y el clic derecho abandona.
 ' El servidor manda MISR (vaciar), MISP (una mision) y MISX (quitarla).
 ' La flecha hacia la mision seguida: se pregunta con ZQG y contesta MISF.
+' Las marcas ! y ? sobre los NPC: se pregunta con ZQM y contesta MISM.
 
 Public Const PANEL_ANCHO As Long = 224
 Private Const CABECERA As Long = 24
@@ -31,6 +32,8 @@ Private Seguida As Integer          ' la de la flecha
 Private DestinoX As Integer         ' 0 = sin flecha
 Private DestinoY As Integer
 Private ProximaPregunta As Long
+Private MarcaNpc(1 To 10000) As Byte    ' por CharIndex: 1 = !, 2 = ?
+Private ProximaMarca As Long
 
 Private Arrastrando As Boolean
 Private AgarreX As Long
@@ -68,6 +71,8 @@ Public Sub PanelVaciar()
     Seguida = 0
     DestinoX = 0
     ProximaPregunta = 0
+    Erase MarcaNpc
+    ProximaMarca = 0
     PorAbandonar = 0
     Arrastrando = False
 End Sub
@@ -136,6 +141,19 @@ End Function
 Public Sub PanelDestino(ByVal Datos As String)
     DestinoX = Val(ReadField(1, Datos, 94))
     DestinoY = Val(ReadField(2, Datos, 94))
+End Sub
+
+' char^marca^char^marca^  (vacio = ninguna)
+Public Sub PanelMarcas(ByVal Datos As String)
+    Dim p() As String
+    Dim i As Integer, C As Long
+
+    Erase MarcaNpc
+    p = Split(Datos, "^")
+    For i = 0 To UBound(p) - 1 Step 2
+        C = Val(p(i))
+        If C >= 1 And C <= 10000 Then MarcaNpc(C) = Val(p(i + 1))
+    Next i
 End Sub
 
 ' ---------------- medidas y raton ----------------
@@ -319,6 +337,37 @@ Private Sub Punta(ByVal X As Single, ByVal Y As Single, ByVal dx As Single, ByVa
     DirectDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, v(0), Len(v(0))
 End Sub
 
+' Se llama al dibujar cada personaje; X es el centro e Y el borde de arriba de la marca
+Public Sub DibujarMarca(ByVal CharIndex As Long, ByVal X As Long, ByVal Y As Long)
+    Dim Dibujo As Variant
+    Dim Color As Long
+
+    If MarcaNpc(CharIndex) = 0 Then Exit Sub
+    If MarcaNpc(CharIndex) = 1 Then
+        Dibujo = Array(".##.", ".##.", ".##.", ".##.", ".##.", "....", ".##.", ".##.")
+        Color = D3DColorARGB(255, 255, 205, 40)
+    Else
+        Dibujo = Array(".###.", "##.##", "...##", "..##.", "..##.", ".....", "..##.", "..##.")
+        Color = D3DColorARGB(255, 110, 230, 90)
+    End If
+    X = X - Len(Dibujo(0)) * 3 \ 2
+    Y = Y + Abs((GetTickCount \ 90) Mod 8 - 4)   ' sube y baja un poco
+
+    SinTextura True
+    Pintar Dibujo, X, Y, 1, D3DColorARGB(255, 20, 12, 0)     ' borde
+    Pintar Dibujo, X, Y, 0, Color
+    SinTextura False
+End Sub
+
+Private Sub Pintar(Dibujo As Variant, ByVal X As Long, ByVal Y As Long, ByVal Borde As Long, ByVal Color As Long)
+    Dim f As Integer, c As Integer
+    For f = 0 To UBound(Dibujo)
+        For c = 1 To Len(Dibujo(f))
+            If Mid$(Dibujo(f), c, 1) = "#" Then Caja X + (c - 1) * 3 - Borde * 2, Y + f * 3 - Borde * 2, 3 + Borde * 4, 3 + Borde * 4, Color
+        Next c
+    Next f
+End Sub
+
 Private Function Corto(ByVal S As String, ByVal Largo As Integer) As String
     If Len(S) > Largo Then Corto = Left$(S, Largo - 2) & ".." Else Corto = S
 End Function
@@ -327,6 +376,12 @@ Public Sub DibujarPanelMisiones(ByVal AreaW As Long, ByVal AreaH As Long)
     Dim i As Integer, k As Integer
     Dim Y As Long, Ancho As Long, Alto As Long
     Dim Cuenta As String
+
+    ' las marcas se piden aunque no haya panel: un personaje nuevo tambien las ve
+    If GetTickCount >= ProximaMarca Then
+        ProximaMarca = GetTickCount + 2000
+        Call SendData("ZQM")
+    End If
 
     If Not Visible() Then Exit Sub
     Ajustar AreaW, AreaH

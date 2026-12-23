@@ -1682,8 +1682,8 @@ Else
    '<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 End If
 
-' ZQG lo manda el cliente solo, cada segundo: no cuenta como estar jugando
-If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" Then UserList(UserIndex).Counters.IdleCount = 0
+' ZQG y ZQM los manda el cliente solo, cada poco: no cuentan como estar jugando
+If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" And Left$(rdata, 3) <> "ZQM" Then UserList(UserIndex).Counters.IdleCount = 0
    
    If Not UserList(UserIndex).Flags.UserLogged Then
 
@@ -2899,6 +2899,9 @@ Select Case UCase$(Left$(rdata, 3))
         Exit Sub
     Case "ZQG"  ' Donde ir: para la flecha
         Call QuestEnviarDestino(UserIndex, val(Mid$(rdata, 4)))
+        Exit Sub
+    Case "ZQM"  ' Que NPC llevan ! o ?
+        Call QuestEnviarMarcas(UserIndex)
         Exit Sub
     Case "ZQC"  ' Comerciar desde la ventana de misiones
         Call QuestComerciar(UserIndex)
