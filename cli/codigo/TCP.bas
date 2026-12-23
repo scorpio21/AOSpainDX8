@@ -246,6 +246,11 @@ Sub HandleData(ByVal Rdata As String)
                 Unload frmBorrar
             End If
             Exit Sub
+        Case "BRCUOK"            ' >>>>> Cuenta eliminada :: BRCUOK
+            frmMain.Socket1.Disconnect
+            Unload frmEliminarCuenta
+            Call MsgBox("La cuenta y sus personajes han sido eliminados.", vbInformation, "Eliminar cuenta")
+            Exit Sub
         Case "SFH"
             frmHerrero.Show
             Exit Sub
@@ -750,7 +755,7 @@ Sub HandleData(ByVal Rdata As String)
             Rdata = Right$(Rdata, Len(Rdata) - 3)
             frmOldPersonaje.MousePointer = 1
             frmPasswd.MousePointer = 1
-            If Not frmCrearPersonaje.Visible And EstadoLogin <> LoginAccount And EstadoLogin <> Normal Then frmMain.Socket1.Disconnect
+            If Not frmCrearPersonaje.Visible And EstadoLogin <> LoginAccount And EstadoLogin <> Normal And EstadoLogin <> RecuperarPass Then frmMain.Socket1.Disconnect
             MsgBox Rdata
             Exit Sub
     End Select
@@ -1134,6 +1139,27 @@ Public Sub EnviarSolicitudBorrado(ByVal iIndex As Integer)
     EstadoLogin = BorrarPj
     Call Login(0)
 End Sub
+
+' Conecta para recuperar o eliminar una cuenta. Con RecuperarPass, Login no manda
+' nada al validar el cliente; con otro estado intentaria entrar con una cuenta.
+Public Function ConectarSinEntrar() As Boolean
+    Dim Inicio As Long
+    EstadoLogin = RecuperarPass
+    If Not frmMain.Socket1.Connected Then
+        frmMain.Socket1.HostAddress = CurServerIp
+        frmMain.Socket1.RemotePort = CurServerPort
+        frmMain.Socket1.Connect
+        Inicio = GetTickCount
+        Do While Not frmMain.Socket1.Connected
+            DoEvents
+            If GetTickCount - Inicio > 3000 Then
+                MsgBox "No se ha podido establecer conexion con el servidor.", vbCritical
+                Exit Function
+            End If
+        Loop
+    End If
+    ConectarSinEntrar = True
+End Function
 
 Sub Login(ByVal valcode As Integer)
 Dim Passcliente As String

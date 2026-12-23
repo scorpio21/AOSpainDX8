@@ -486,46 +486,7 @@ End Sub
 ' --- BOTON: ELIMINAR CUENTA (SEGURIDAD CRITICA) ---
 Private Sub EliminarCuenta_Click()
     Call PlayWaveDS(SND_CLICK)
-    
-    Dim sAccount As String
-    sAccount = InputBox("Ingrese el nombre de la CUENTA que desea eliminar permanentemente:", "ELIMINAR CUENTA")
-    
-    If sAccount = "" Then Exit Sub
-    
-    Dim sPass As String
-    sPass = InputBox("Para borrar la cuenta " & sAccount & " escriba su CONTRASEÑA:", "VALIDACION DE SEGURIDAD")
-    If sPass = "" Then Exit Sub
-    
-    Dim sMail As String
-    sMail = InputBox("Escriba el CORREO registrado en la cuenta " & sAccount & ":", "VALIDACION DE SEGURIDAD")
-    If sMail = "" Then Exit Sub
-    
-    Dim sRespuesta As String
-    sRespuesta = InputBox("Escriba la RESPUESTA SECRETA de la cuenta " & sAccount & ":", "VALIDACION DE SEGURIDAD")
-    If sRespuesta = "" Then Exit Sub
-    
-    ' Si el socket no estï¿½ conectado, intentamos conectar para enviar el paquete
-    If Not frmMain.Socket1.Connected Then
-        frmMain.Socket1.HostAddress = CurServerIp
-        frmMain.Socket1.RemotePort = CurServerPort
-        frmMain.Socket1.Connect
-        
-        ' Esperamos un momento a que conecte (max 3 segundos)
-        Dim lWait As Long
-        lWait = GetTickCount
-        Do While Not frmMain.Socket1.Connected
-            DoEvents
-            If GetTickCount - lWait > 3000 Then
-                MsgBox "No se ha podido establecer conexion con el servidor.", vbCritical
-                Exit Sub
-            End If
-        Loop
-    End If
-    
-    ' Enviamos la solicitud: BRCU [Cuenta],[Nombre],[Pass],[Mail],[Respuesta]
-    ' El servidor valida: campo Nombre contra GetVar("Nombre") (vacio), la pass
-    ' comparada con MD5String(bPass) contra la guardada, mail y respuesta en claro.
-    Call SendData("BRCU" & sAccount & ",," & sPass & "," & sMail & "," & sRespuesta)
+    frmEliminarCuenta.Show vbModal, Me
 End Sub
 
 ' --- CHECK: RECORDAR CUENTA ---

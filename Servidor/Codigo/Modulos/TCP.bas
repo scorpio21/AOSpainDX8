@@ -821,6 +821,48 @@ Private Sub CambiarClave(ByVal Cuenta As String, ByVal Recibida As String)
     Next i
 End Sub
 
+' Elimina la cuenta y todos sus personajes; los ficheros pasan a ChrBackUp.
+Private Sub EliminarCuenta(ByVal UserIndex As Integer, ByVal Cuenta As String)
+    Dim i As Integer, u As Integer, Total As Integer
+    Dim Pj As String, Ficha As String, Copia As String
+
+    On Error GoTo Fallo
+    Ficha = AccountsPath & Cuenta & ".act"
+    Copia = App.Path & "\ChrBackUp\"
+    Total = val(GetVar(Ficha, "PJS", "NumPjs"))
+
+    For u = 1 To MaxUsers
+        If u <> UserIndex And UCase$(UserList(u).CuentaSesion) = UCase$(Cuenta) Then GoTo EnUso
+        If UserList(u).Flags.UserLogged Then
+            For i = 1 To Total
+                If UCase$(UserList(u).Name) = UCase$(GetVar(Ficha, "PJS", "PJ" & i)) Then GoTo EnUso
+            Next i
+        End If
+    Next u
+
+    If Dir$(Copia, vbDirectory) = "" Then MkDir Copia
+    For i = 1 To Total
+        Pj = GetVar(Ficha, "PJS", "PJ" & i)
+        If Pj <> "" Then Call MoverACopia(CharPath & UCase$(Pj) & ".chr", Copia & UCase$(Pj) & ".bak")
+    Next i
+    Call MoverACopia(Ficha, Copia & UCase$(Cuenta) & ".act.bak")
+    Call SendData(ToIndex, UserIndex, 0, "BRCUOK")
+    Exit Sub
+
+EnUso:
+    Call SendData(ToIndex, UserIndex, 0, "ERRLa cuenta se esta usando. Sal del juego y vuelve a intentarlo.")
+    Exit Sub
+Fallo:
+    Call LogError("EliminarCuenta: " & Err.Description)
+    Call SendData(ToIndex, UserIndex, 0, "ERRNo se ha podido eliminar la cuenta. Avisa a un administrador.")
+End Sub
+
+Private Sub MoverACopia(ByVal Origen As String, ByVal Destino As String)
+    If Not FileExist(Origen, vbNormal) Then Exit Sub
+    If FileExist(Destino, vbNormal) Then Kill Destino
+    Name Origen As Destino
+End Sub
+
 Function CuentaExiste(Cuenta As String) As Boolean
 If FileExist(AccountsPath & Cuenta & ".act", vbNormal) Then
     CuentaExiste = True
@@ -1746,9 +1788,6 @@ Dim bPath As String
 Dim realPass As String
 Dim realMail As String
 Dim realRespuesta As String
-Dim numPjs As Integer
-Dim pIdx As Integer
-Dim pName As String
 
 CadenaOriginal = rdata
 
@@ -2113,7 +2152,7 @@ ExitErr1:
     Call LogError(Err.Description & " " & rdata)
     Exit Sub
         'End If
-    Case "BRCU" ' <<< borrar personaje de una cuenta (desde el cliente por cuenta)
+    Case "BRCU" ' <<< eliminar una cuenta con todos sus personajes
         On Error GoTo ErrBrcu
         rdata = Right$(rdata, Len(rdata) - 4)
         bAccName = ReadField(1, rdata, Asc(","))
@@ -2143,22 +2182,7 @@ ExitErr1:
             Call SendData(ToIndex, UserIndex, 0, "ERRLa respuesta secreta es incorrecta.")
             Exit Sub
         End If
-        numPjs = val(GetVar(bPath, "PJS", "NumPjs"))
-        Dim bAux As Integer
-        bAux = 0
-        For pIdx = 1 To 8
-            pName = GetVar(bPath, "PJS", "PJ" & pIdx)
-            If pName <> "" Then
-                bAux = bAux + 1
-                If bAux = numPjs Then
-                    If FileExist(CharPath & pName & ".chr", vbNormal) Then Kill CharPath & pName & ".chr"
-                    Call WriteVar(bPath, "PJS", "PJ" & pIdx, "")
-                    Call WriteVar(bPath, "PJS", "NumPjs", CStr(numPjs - 1))
-                    Call SendData(ToIndex, UserIndex, 0, "BORROK")
-                    Exit Sub
-                End If
-            End If
-        Next pIdx
+        Call EliminarCuenta(UserIndex, bAccName)
         Exit Sub
 ErrBrcu:
     Call LogError("BRCU: " & Err.Description)
