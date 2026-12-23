@@ -655,7 +655,9 @@ If Object.ObjIndex > 0 Then
     & ObjData(Object.ObjIndex).MaxHIT & "," _
     & ObjData(Object.ObjIndex).MinHIT & "," _
     & ObjData(Object.ObjIndex).MaxDef & "," _
-    & ObjData(Object.ObjIndex).Valor \ 3)
+    & ObjData(Object.ObjIndex).Valor \ 3 & "," _
+    & ObjData(Object.ObjIndex).MinDef & "," _
+    & TextoClases(Object.ObjIndex))
 
 Else
 

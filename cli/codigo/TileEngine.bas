@@ -608,7 +608,7 @@ Sub ConvertCPtoTP(ByVal viewPortX As Integer, ByVal viewPortY As Integer, ByRef 
 '******************************************
 'Converts where the mouse is in the main window to a tile position. MUST be called eveytime the mouse moves.
 '******************************************
-    tX = UserPos.X + viewPortX \ 32 - frmMain.renderer.ScaleWidth \ 64 - 1
+    tX = UserPos.X + viewPortX \ 32 - frmMain.renderer.ScaleWidth \ 64
     tY = UserPos.Y + viewPortY \ 32 - frmMain.renderer.ScaleHeight \ 64
 End Sub
 

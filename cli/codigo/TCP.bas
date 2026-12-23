@@ -607,6 +607,8 @@ Sub HandleData(ByVal Rdata As String)
             UserInventory(Slot).MinHit = Val(ReadField(9, Rdata, 44))
             UserInventory(Slot).Def = Val(ReadField(10, Rdata, 44))
             UserInventory(Slot).Valor = Val(ReadField(11, Rdata, 44))
+            UserInventory(Slot).MinDef = Val(ReadField(12, Rdata, 44))
+            UserInventory(Slot).ClasesUso = ReadField(13, Rdata, 44)
         
             tempstr = ""
             If UserInventory(Slot).Equipped = 1 Then

@@ -16,6 +16,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 
 **Inventario**
 - Arrastra un objeto a otra casilla para moverlo, o a la pantalla del juego para tirarlo.
+- Al pasar el ratón por un objeto se ven su cantidad, valor de venta, daño o defensa y las clases que pueden usarlo.
 
 **Mapa del mundo** (tecla **F2**)
 - Muestra dónde estás y, al hacer clic en un mapa, sus criaturas, sus datos y lo que sueltan.
@@ -91,6 +92,14 @@ Los datos de la tecla F2 se generan a partir de los mapas y las criaturas. Requi
 
 ```powershell
 python Herramientas/generar_mapa_juego.py
+```
+
+### Pantalla principal
+
+El fondo y el panel derecho se generan a partir del arte de la pantalla de cuentas. Requiere Python con Pillow:
+
+```powershell
+python Herramientas/generar_interfaz.py
 ```
 
 ## Limitaciones conocidas

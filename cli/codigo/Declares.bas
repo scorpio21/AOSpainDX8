@@ -198,6 +198,7 @@ Type Inventory
     MaxHit As Integer
     MinHit As Integer
     PuedeUsar As Integer
+    ClasesUso As String
 End Type
 
 Type NpCinV

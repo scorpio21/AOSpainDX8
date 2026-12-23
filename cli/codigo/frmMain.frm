@@ -622,6 +622,12 @@ Attribute VB_Exposed = False
 
 Option Explicit
 
+Private Type tEsquina
+    X As Long
+    Y As Long
+End Type
+Private Declare Function ClientToScreen Lib "user32" (ByVal hWnd As Long, p As tEsquina) As Long
+
 Public ActualSecond As Long
 Public LastSecond As Long
 Public tX As Byte
@@ -881,13 +887,17 @@ End Sub
 
 Private Sub Form_Load()
     frmMain.Caption = "AOSpain v.1.1"
-    PanelDer.Picture = LoadPicture(App.Path & _
-    "\Graficos\Principalnuevo_sin_energia.jpg")
+    Me.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\fondo.jpg")
+    PanelDer.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\panel.jpg")
+    InvEqu.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\inventario.jpg")
+    MainViewShp.Visible = False 'el marco del juego ya va dibujado en el fondo
     
-    InvEqu.Picture = LoadPicture(App.Path & _
-    "\Graficos\Centronuevoinventario.jpg")
-    
-   
+    'Los avisos de los botones los dibuja frmAviso, no Windows
+    Dim Boton As Object
+    For Each Boton In Image1
+        Boton.Tag = Boton.ToolTipText
+        Boton.ToolTipText = ""
+    Next
 End Sub
 Private Sub renderer_Click()
     Form_Click
@@ -943,7 +953,7 @@ Private Sub Image1_Click(Index As Integer)
         Case 3
             Call frmayuda.Show(vbModeless, frmMain)
         Case 4
-            ShellExecute frmMain.hwnd, vbNullString, "http://caratula2000.redtotalonline.com/aospain/aospainmap.php", vbNullString, vbNullString, vbNormalFocus
+            frmMapaMundo.Show vbModeless, frmMain
     End Select
     
 End Sub
@@ -971,7 +981,7 @@ End Sub
 Private Sub Label4_Click()
     Call PlayWaveDS(SND_WAV_CLICK)
 
-    InvEqu.Picture = LoadPicture(App.Path & "\Graficos\Centronuevoinventario.jpg")
+    InvEqu.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\inventario.jpg")
 
     DespInv(0).Visible = True
     DespInv(1).Visible = True
@@ -985,7 +995,7 @@ End Sub
 Private Sub Label7_Click()
     Call PlayWaveDS(SND_WAV_CLICK)
 
-    InvEqu.Picture = LoadPicture(App.Path & "\Graficos\Centronuevohechizos.jpg")
+    InvEqu.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\hechizos.jpg")
     '%%%%%%OCULTAMOS EL INV&&&&&&&&&&&&
     DespInv(0).Visible = False
     DespInv(1).Visible = False
@@ -1020,14 +1030,39 @@ End Sub
 
 Private Sub picInv_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     ArrastreMover Button, X, Y, picInv
-    Dim mx As Integer
-    Dim my As Integer
-    Dim aux As Integer
-    mx = X \ 32 + 1
-    my = Y \ 32 + 1
-    aux = (mx + (my - 1) * 5) + OffsetDelInv
-    If aux > 0 And aux < MAX_INVENTORY_SLOTS Then _
-        picInv.ToolTipText = UserInventory(aux).Name
+    AvisoDeObjeto Button, X, Y
+End Sub
+
+' Datos del objeto al pasar el raton por su casilla
+Private Sub AvisoDeObjeto(ByVal Button As Integer, ByVal X As Single, ByVal Y As Single)
+    Dim Casilla As Integer, Indice As Integer
+    Dim Origen As tEsquina
+
+    If Button <> 0 Then Exit Sub
+    Casilla = CasillaEn(X, Y)
+    If Casilla = 0 Then Exit Sub
+    If UserInventory(Casilla).OBJIndex = 0 Then Exit Sub
+
+    ClientToScreen picInv.hWnd, Origen
+    Indice = Casilla - OffsetDelInv - 1
+    Origen.X = Origen.X + (Indice Mod XCantItems) * 32
+    Origen.Y = Origen.Y + (Indice \ XCantItems) * 32
+    frmAviso.Mostrar Me.hWnd, frmAviso.TextoObjeto(Casilla), Origen.X, Origen.Y, Origen.X + 32, Origen.Y + 32
+End Sub
+
+Private Sub Image1_MouseMove(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Dim Origen As tEsquina
+    Dim Caja As Object
+    Dim Izq As Long, Arr As Long
+
+    If Button <> 0 Or Len(Image1(Index).Tag) = 0 Then Exit Sub
+    Set Caja = Image1(Index).Container
+    ClientToScreen Caja.hWnd, Origen
+    Izq = Origen.X + Me.ScaleX(Image1(Index).Left, Caja.ScaleMode, vbPixels)
+    Arr = Origen.Y + Me.ScaleY(Image1(Index).Top, Caja.ScaleMode, vbPixels)
+    frmAviso.Mostrar Me.hWnd, Image1(Index).Tag, Izq, Arr, _
+        Izq + Me.ScaleX(Image1(Index).Width, Caja.ScaleMode, vbPixels), _
+        Arr + Me.ScaleY(Image1(Index).Height, Caja.ScaleMode, vbPixels)
 End Sub
 
 Private Sub picInv_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)

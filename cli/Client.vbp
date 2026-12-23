@@ -9,6 +9,7 @@ Form=CODIGO\frmCantidad.frm
 Form=CODIGO\frmCargando.frm
 Form=CODIGO\frmComerciar.frm
 Form=CODIGO\frmMapaMundo.frm
+Form=CODIGO\frmAviso.frm
 Module=DragInventario; CODIGO\DragInventario.bas
 Form=codigo\frmConnect.frm
 Form=codigo\frmMain.frm

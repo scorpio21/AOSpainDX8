@@ -87,6 +87,41 @@ manejador:
     LogError ("Error en ClasePuedeUsarItem")
 End Function
 
+' Clases que pueden usar un objeto, para el aviso del cliente. "" = todas.
+' Van separadas por "/" porque la coma separa los campos del paquete.
+Public Function TextoClases(ByVal ObjIndex As Integer) As String
+    Dim i As Integer, j As Integer
+    Dim Pueden As String, NoPueden As String
+    Dim nSi As Integer, nNo As Integer
+    Dim Prohibida As Boolean
+
+    For i = 1 To NUMCLASES
+        If Len(ListaClases(i)) > 0 Then
+            Prohibida = False
+            For j = 1 To NUMCLASES
+                If ObjData(ObjIndex).ClaseProhibida(j) = UCase$(ListaClases(i)) Then Prohibida = True: Exit For
+            Next j
+            If Prohibida Then
+                NoPueden = NoPueden & "/" & ListaClases(i)
+                nNo = nNo + 1
+            Else
+                Pueden = Pueden & "/" & ListaClases(i)
+                nSi = nSi + 1
+            End If
+        End If
+    Next i
+
+    If nNo = 0 Then
+        TextoClases = ""
+    ElseIf nSi = 0 Then
+        TextoClases = "Ninguna"
+    ElseIf nSi <= nNo Then
+        TextoClases = "Solo " & Mid$(Pueden, 2)
+    Else
+        TextoClases = "Todas menos " & Mid$(NoPueden, 2)
+    End If
+End Function
+
 Sub QuitarNewbieObj(ByVal UserIndex As Integer)
 Dim j As Integer
 For j = 1 To MAX_INVENTORY_SLOTS
