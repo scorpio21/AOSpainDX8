@@ -942,7 +942,7 @@ Sub HandleData(ByVal Rdata As String)
             Exit Sub
         Case "GENPAS"
             Rdata = Right$(Rdata, Len(Rdata) - 6)
-            MsgBox "Su nueva contraseña es: " & Rdata & ". Asegurate de cambiarla antes de entrar en un personaje, de lo contrario no podras acceder a tus personajes."
+            Call AvisarClaveNueva(Rdata)
             On Error Resume Next: Unload frmRecuperarCuenta
             Exit Sub
         Case "PEDPRE"
@@ -952,17 +952,7 @@ Sub HandleData(ByVal Rdata As String)
                 Exit Sub
             End If
             If frmRecuperarCuenta.Visible Then
-                frmRecuperarCuenta.Height = 4980
-                frmRecuperarCuenta.txtMail.Locked = True
-                frmRecuperarCuenta.txtNombre.Locked = True
-                frmRecuperarCuenta.txtPregunta.Visible = True
-                frmRecuperarCuenta.txtRespuesta.Visible = True
-                frmRecuperarCuenta.txtRespuesta.SetFocus
-                frmRecuperarCuenta.Recuperar.Visible = True
-                frmRecuperarCuenta.Picture = LoadPicture(App.Path & "\Graficos\Principal\Recuperar2Fin.jpg")
-                frmRecuperarCuenta.Siguiente.Visible = False
-                frmRecuperarCuenta.Cancelar.Visible = False
-                frmRecuperarCuenta.txtPregunta.Caption = Rdata
+                Call frmRecuperarCuenta.PasoDos(Rdata)
             End If
             Exit Sub
         Case "REPASS"
@@ -1138,6 +1128,22 @@ Public Sub EnviarSolicitudBorrado(ByVal iIndex As Integer)
     PJClickeado = iIndex
     EstadoLogin = BorrarPj
     Call Login(0)
+End Sub
+
+' La clave nueva vale para la cuenta y para todos sus personajes.
+Private Sub AvisarClaveNueva(ByVal Clave As String)
+    Dim Texto As String
+    Texto = "Tu nueva contraseña es: " & Clave & vbCrLf & vbCrLf
+    On Error Resume Next    ' el portapapeles puede estar ocupado por otro programa
+    Clipboard.Clear
+    Clipboard.SetText Clave
+    If Err.Number = 0 Then
+        Texto = Texto & "Ya está copiada: puedes pegarla con Ctrl+V."
+    Else
+        Texto = Texto & "Apúntala antes de cerrar este aviso."
+    End If
+    On Error GoTo 0
+    MsgBox Texto & " Cámbiala por una tuya desde el panel de la cuenta.", vbInformation, "Contraseña nueva"
 End Sub
 
 ' Conecta para recuperar o eliminar una cuenta. Con RecuperarPass, Login no manda

@@ -1,107 +1,115 @@
 VERSION 5.00
 Begin VB.Form frmRecuperarCuenta 
-   BorderStyle     =   1  'Fixed Single
-   ClientHeight    =   4890
-   ClientLeft      =   15
-   ClientTop       =   15
-   ClientWidth     =   4890
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "AOSpain"
+   ClientHeight    =   4200
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6300
    ControlBox      =   0   'False
    Icon            =   "frmRecuperarCuenta.frx":0000
+   KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
-   MaxButton       =   0   'False
-   MinButton       =   0   'False
-   Moveable        =   0   'False
-   ScaleHeight     =   4890
-   ScaleWidth      =   4890
+   ScaleHeight     =   280
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
+   ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox txtNombre 
-      BackColor       =   &H00000080&
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00C0FFFF&
-      Height          =   315
-      Left            =   255
-      TabIndex        =   2
-      Top             =   1440
-      Width           =   4350
-   End
-   Begin VB.TextBox txtMail 
-      BackColor       =   &H00000080&
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00C0FFFF&
-      Height          =   315
-      Left            =   255
-      TabIndex        =   1
-      Top             =   2280
-      Width           =   4350
-   End
-   Begin VB.TextBox txtRespuesta 
-      Height          =   495
-      IMEMode         =   3  'DISABLE
-      Left            =   240
-      PasswordChar    =   "*"
-      TabIndex        =   0
-      Top             =   3750
-      Visible         =   0   'False
-      Width           =   4455
-   End
-   Begin VB.Label txtPregunta 
-      Alignment       =   2  'Center
       Appearance      =   0  'Flat
-      BackColor       =   &H80000005&
-      BackStyle       =   0  'Transparent
-      Caption         =   "¿Tamaño de mi pija? "
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
       BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
+         Name            =   "Tahoma"
+         Size            =   9
          Charset         =   0
          Weight          =   700
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00C0FFFF&
+      ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   255
-      TabIndex        =   3
-      Top             =   3105
+      Left            =   720
+      TabIndex        =   0
+      Top             =   1860
+      Width           =   4860
+   End
+   Begin VB.TextBox txtMail 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   720
+      TabIndex        =   1
+      Top             =   2700
+      Width           =   4860
+   End
+   Begin VB.TextBox txtRespuesta 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   720
+      TabIndex        =   2
+      Top             =   4380
       Visible         =   0   'False
-      Width           =   4455
+      Width           =   4860
    End
-   Begin VB.Image Cancelar 
-      Height          =   465
-      Left            =   255
-      Stretch         =   -1  'True
-      Top             =   2640
-      Width           =   1710
+   Begin VB.Label txtPregunta 
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   450
+      Left            =   600
+      TabIndex        =   3
+      Top             =   3465
+      UseMnemonic     =   0   'False
+      Visible         =   0   'False
+      Width           =   5100
    End
-   Begin VB.Image Siguiente 
-      Height          =   465
-      Left            =   2880
-      Stretch         =   -1  'True
-      Top             =   2640
-      Width           =   1725
+   Begin VB.Image boton 
+      Height          =   540
+      Index           =   0
+      Left            =   600
+      Top             =   3330
+      Width           =   2400
    End
-   Begin VB.Image Recuperar 
-      Height          =   525
-      Left            =   300
-      Top             =   4260
-      Width           =   4455
+   Begin VB.Image boton 
+      Height          =   540
+      Index           =   1
+      Left            =   3300
+      Top             =   3330
+      Width           =   2400
    End
 End
 Attribute VB_Name = "frmRecuperarCuenta"
@@ -109,66 +117,92 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+' Recuperar una cuenta en dos pasos: cuenta y correo, y despues la respuesta secreta.
 Option Explicit
-Private Sub Cancelar_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
-PlayWaveDS (SND_CLICK)
-If frmMain.Socket1.HostAddress = CurServerIp Or frmMain.Socket1.RemotePort = CurServerPort Then
-            frmMain.Socket1.Disconnect
-            frmMain.Socket1.Cleanup
-            End If
-            
-Cancelar.Picture = LoadPicture(App.Path & "\Graficos\Principal\RecuperarCancelarA.jpg")
-Unload Me
-End Sub
+
+Private Const CARPETA As String = "\Graficos\VentanasCuenta\"
+Private Encendido As Integer
+Private EnPasoDos As Boolean
+
 Private Sub Form_Load()
-
-Me.Picture = LoadPicture(App.Path & "\Graficos\Principal\Recuperar.jpg")
-Cancelar.Picture = LoadPicture(App.Path & "\Graficos\Principal\RecuperarCancelar.jpg")
-Siguiente.Picture = LoadPicture(App.Path & "\Graficos\Principal\RecuperarSiguiente.jpg")
-Recuperar.Picture = LoadPicture(App.Path & "\Graficos\Principal\Recuperar2Fin.jpg")
-Me.Height = 3345
-txtPregunta.Visible = False
-
-
-            If frmCuent.Visible = True Then
-            Unload frmCuent
-            End If
-            
+    EnPasoDos = False
+    Me.Picture = LoadPicture(App.Path & CARPETA & "Recuperar1.jpg")
+    Encendido = -1
+    Call Pintar(0, False)
+    Call Pintar(1, False)
+    If frmCuent.Visible = True Then Unload frmCuent
 End Sub
 
-Private Sub Recuperar_Click()
-PlayWaveDS (SND_CLICK)
-Call SendData("REECUU" & txtNombre & "," & txtRespuesta)
+' El correo es correcto: el servidor ha mandado la pregunta secreta.
+Public Sub PasoDos(ByVal Pregunta As String)
+    EnPasoDos = True
+    Me.Height = 392 * Screen.TwipsPerPixelY
+    Me.Top = (Screen.Height - Me.Height) \ 2
+    Me.Picture = LoadPicture(App.Path & CARPETA & "Recuperar2.jpg")
+    boton(0).Top = 334
+    boton(1).Top = 334
+    Encendido = -1
+    Call Pintar(0, False)
+    Call Pintar(1, False)
+    txtNombre.Locked = True
+    txtMail.Locked = True
+    txtPregunta.Caption = Pregunta
+    txtPregunta.Visible = True
+    txtRespuesta.Visible = True
+    On Error Resume Next    ' sin foco si hay un aviso delante
+    txtRespuesta.SetFocus
 End Sub
 
-Private Sub Recuperar_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
-Me.Recuperar.Picture = LoadPicture(App.Path & "\Graficos\Principal\Recuperar2FinA.jpg")
+Private Function NombreBoton(ByVal Cual As Integer) As String
+    NombreBoton = IIf(Cual = 0, "Cancelar", IIf(EnPasoDos, "Recuperar", "Siguiente"))
+End Function
+
+Private Sub Pintar(ByVal Cual As Integer, ByVal Vivo As Boolean)
+    boton(Cual).Picture = LoadPicture(App.Path & CARPETA & NombreBoton(Cual) & IIf(Vivo, "_on", "") & ".jpg")
 End Sub
 
-Private Sub Recuperar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
-Me.Recuperar.Picture = LoadPicture(App.Path & "\Graficos\Principal\Recuperar2Fin.jpg")
+Private Sub Encender(ByVal Cual As Integer)
+    If Cual = Encendido Then Exit Sub
+    If Encendido >= 0 Then Call Pintar(Encendido, False)
+    Encendido = Cual
+    If Cual >= 0 Then Call Pintar(Cual, True)
 End Sub
 
-Private Sub Siguiente_Click()
-
-PlayWaveDS (SND_CLICK)
-
-
-        
-If txtNombre = "" Or txtMail = "" Then
-MsgBox "¡Completa todo!"
-Exit Sub
-End If
-
-If Not frmMain.Socket1.Connected Then
-    frmMain.Socket1.HostName = CurServerIp
-    frmMain.Socket1.RemotePort = CurServerPort
-    frmMain.Socket1.Connect
-End If
-Call SendData("RECCUU" & txtNombre & "," & txtMail)
+Private Sub boton_MouseMove(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Index)
 End Sub
 
-Private Sub Siguiente_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
-Siguiente.Picture = LoadPicture(App.Path & "\Graficos\Principal\RecuperarSiguienteA.jpg")
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(-1)
 End Sub
 
+Private Sub boton_Click(Index As Integer)
+    Call PlayWaveDS(SND_CLICK)
+    If Index = 0 Then Call Cancelar Else Call Aceptar
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyReturn Then KeyAscii = 0: Call Aceptar
+    If KeyAscii = vbKeyEscape Then KeyAscii = 0: Call Cancelar
+End Sub
+
+Private Sub Cancelar()
+    If frmMain.Socket1.Connected Then
+        frmMain.Socket1.Disconnect
+        frmMain.Socket1.Cleanup
+    End If
+    Unload Me
+End Sub
+
+Private Sub Aceptar()
+    If txtNombre.Text = "" Or txtMail.Text = "" Or (EnPasoDos And txtRespuesta.Text = "") Then
+        MsgBox "Rellena todos los datos.", vbExclamation
+        Exit Sub
+    End If
+    If EnPasoDos Then
+        Call SendData("REECUU" & txtNombre.Text & "," & txtRespuesta.Text)
+    Else
+        If Not ConectarSinEntrar() Then Exit Sub
+        Call SendData("RECCUU" & txtNombre.Text & "," & txtMail.Text)
+    End If
+End Sub
