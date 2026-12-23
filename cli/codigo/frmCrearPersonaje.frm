@@ -15,7 +15,7 @@ Begin VB.Form frmCrearPersonaje
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ComboBox lstProfesion 
-      BackColor       =   &H00000000&
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "MS Sans Serif"
          Size            =   8.25
@@ -25,18 +25,18 @@ Begin VB.Form frmCrearPersonaje
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00FFFFFF&
+      ForeColor       =   &H00F0D6E2&
       Height          =   315
       ItemData        =   "frmCrearPersonaje.frx":0000
-      Left            =   5925
+      Left            =   1380
       List            =   "frmCrearPersonaje.frx":0037
       Style           =   2  'Dropdown List
       TabIndex        =   31
-      Top             =   2700
-      Width           =   2820
+      Top             =   3960
+      Width           =   2400
    End
    Begin VB.ComboBox lstGenero 
-      BackColor       =   &H00000000&
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "MS Sans Serif"
          Size            =   8.25
@@ -46,18 +46,18 @@ Begin VB.Form frmCrearPersonaje
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00FFFFFF&
+      ForeColor       =   &H00F0D6E2&
       Height          =   315
       ItemData        =   "frmCrearPersonaje.frx":00D1
-      Left            =   5925
+      Left            =   1380
       List            =   "frmCrearPersonaje.frx":00DB
       Style           =   2  'Dropdown List
       TabIndex        =   30
-      Top             =   2250
-      Width           =   2820
+      Top             =   3450
+      Width           =   2400
    End
    Begin VB.ComboBox lstRaza 
-      BackColor       =   &H00000000&
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "MS Sans Serif"
          Size            =   8.25
@@ -67,18 +67,18 @@ Begin VB.Form frmCrearPersonaje
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00FFFFFF&
+      ForeColor       =   &H00F0D6E2&
       Height          =   315
       ItemData        =   "frmCrearPersonaje.frx":00EE
-      Left            =   5925
+      Left            =   1380
       List            =   "frmCrearPersonaje.frx":0107
       Style           =   2  'Dropdown List
       TabIndex        =   29
-      Top             =   1800
-      Width           =   2820
+      Top             =   2940
+      Width           =   2400
    End
    Begin VB.ComboBox lstHogar 
-      BackColor       =   &H00000000&
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "MS Sans Serif"
          Size            =   8.25
@@ -88,22 +88,57 @@ Begin VB.Form frmCrearPersonaje
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00FFFFFF&
+      ForeColor       =   &H00F0D6E2&
       Height          =   315
       ItemData        =   "frmCrearPersonaje.frx":0142
-      Left            =   9015
+      Left            =   4665
       List            =   "frmCrearPersonaje.frx":0152
       Sorted          =   -1  'True
       Style           =   2  'Dropdown List
       TabIndex        =   7
-      Top             =   3510
-      Width           =   2565
+      Top             =   5250
+      Width           =   2520
    End
    Begin VB.TextBox txtNombre 
-      BackColor       =   &H80000012&
-      BorderStyle     =   0  'None
       BeginProperty Font 
-         Name            =   "MS Sans Serif"
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   690
+      TabIndex        =   0
+      Top             =   1890
+      Width           =   3000
+   End
+   Begin VB.Image command1 
+      Height          =   240
+      Index           =   43
+      Left            =   10350
+      MouseIcon       =   "frmCrearPersonaje.frx":017F
+      MousePointer    =   99  'Custom
+      Top             =   7635
+      Width           =   270
+   End
+   Begin VB.Image command1 
+      Height          =   240
+      Index           =   42
+      Left            =   11190
+      MouseIcon       =   "frmCrearPersonaje.frx":02D1
+      MousePointer    =   99  'Custom
+      Top             =   7635
+      Width           =   270
+   End
+   Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
          Size            =   8.25
          Charset         =   0
          Weight          =   700
@@ -111,41 +146,16 @@ Begin VB.Form frmCrearPersonaje
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00FFFFFF&
-      Height          =   225
-      Left            =   3570
-      TabIndex        =   0
-      Top             =   1275
-      Width           =   4815
-   End
-   Begin VB.Image command1 
-      Height          =   135
-      Index           =   43
-      Left            =   7770
-      MouseIcon       =   "frmCrearPersonaje.frx":017F
-      MousePointer    =   99  'Custom
-      Top             =   7800
-      Width           =   135
-   End
-   Begin VB.Image command1 
-      Height          =   135
-      Index           =   42
-      Left            =   8400
-      MouseIcon       =   "frmCrearPersonaje.frx":02D1
-      MousePointer    =   99  'Custom
-      Top             =   7800
-      Width           =   135
-   End
-   Begin VB.Label Skill 
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   21
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   34
-      Top             =   7725
-      Width           =   270
+      Top             =   7650
+      Width           =   420
    End
    Begin VB.Label Label3 
       BackStyle       =   0  'Transparent
@@ -159,675 +169,905 @@ Begin VB.Form frmCrearPersonaje
       Width           =   195
    End
    Begin VB.Image Image1 
-      Height          =   3120
-      Left            =   3270
+      Height          =   3165
+      Left            =   4665
       Stretch         =   -1  'True
-      Top             =   4710
-      Width           =   2475
+      Top             =   1635
+      Width           =   2520
    End
    Begin VB.Label Puntos 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
-      Left            =   7200
+      ForeColor       =   &H0080D0F0&
+      Height          =   225
+      Left            =   10995
       TabIndex        =   32
-      Top             =   8535
-      Width           =   270
+      Top             =   1605
+      Width           =   480
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   3
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":0423
       MousePointer    =   99  'Custom
-      Top             =   3465
-      Width           =   150
+      Top             =   2235
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   5
-      Left            =   7785
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":0575
       MousePointer    =   99  'Custom
-      Top             =   3675
-      Width           =   150
+      Top             =   2505
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   7
-      Left            =   7785
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":06C7
       MousePointer    =   99  'Custom
-      Top             =   3885
-      Width           =   150
+      Top             =   2775
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   9
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":0819
       MousePointer    =   99  'Custom
-      Top             =   4110
-      Width           =   150
+      Top             =   3045
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   11
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":096B
       MousePointer    =   99  'Custom
-      Top             =   4335
-      Width           =   150
+      Top             =   3315
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   13
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":0ABD
       MousePointer    =   99  'Custom
-      Top             =   4545
-      Width           =   150
+      Top             =   3585
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   15
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":0C0F
       MousePointer    =   99  'Custom
-      Top             =   4785
-      Width           =   150
+      Top             =   3855
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   17
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":0D61
       MousePointer    =   99  'Custom
-      Top             =   4965
-      Width           =   150
+      Top             =   4125
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   19
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":0EB3
       MousePointer    =   99  'Custom
-      Top             =   5175
-      Width           =   150
+      Top             =   4395
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   21
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":1005
       MousePointer    =   99  'Custom
-      Top             =   5385
-      Width           =   150
+      Top             =   4665
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   23
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":1157
       MousePointer    =   99  'Custom
-      Top             =   5610
-      Width           =   150
+      Top             =   4935
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   25
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":12A9
       MousePointer    =   99  'Custom
-      Top             =   5820
-      Width           =   150
+      Top             =   5205
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   27
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":13FB
       MousePointer    =   99  'Custom
-      Top             =   6015
-      Width           =   150
+      Top             =   5475
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   1
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":154D
       MousePointer    =   99  'Custom
-      Top             =   3240
-      Width           =   150
+      Top             =   1965
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   0
-      Left            =   8355
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":169F
       MousePointer    =   99  'Custom
-      Top             =   3270
-      Width           =   180
+      Top             =   1965
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   150
+      Height          =   240
       Index           =   2
-      Left            =   8355
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":17F1
       MousePointer    =   99  'Custom
-      Top             =   3495
-      Width           =   195
+      Top             =   2235
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   4
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":1943
       MousePointer    =   99  'Custom
-      Top             =   3720
-      Width           =   195
+      Top             =   2505
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   150
+      Height          =   240
       Index           =   6
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":1A95
       MousePointer    =   99  'Custom
-      Top             =   3945
-      Width           =   180
+      Top             =   2775
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   150
+      Height          =   240
       Index           =   8
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":1BE7
       MousePointer    =   99  'Custom
-      Top             =   4155
-      Width           =   195
+      Top             =   3045
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   10
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":1D39
       MousePointer    =   99  'Custom
-      Top             =   4380
-      Width           =   165
+      Top             =   3315
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   12
-      Left            =   8355
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":1E8B
       MousePointer    =   99  'Custom
-      Top             =   4605
-      Width           =   165
+      Top             =   3585
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   120
+      Height          =   240
       Index           =   14
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":1FDD
       MousePointer    =   99  'Custom
-      Top             =   4800
-      Width           =   135
+      Top             =   3855
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   120
+      Height          =   240
       Index           =   16
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":212F
       MousePointer    =   99  'Custom
-      Top             =   4995
-      Width           =   135
+      Top             =   4125
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   120
+      Height          =   240
       Index           =   18
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":2281
       MousePointer    =   99  'Custom
-      Top             =   5220
-      Width           =   150
+      Top             =   4395
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   20
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":23D3
       MousePointer    =   99  'Custom
-      Top             =   5400
-      Width           =   165
+      Top             =   4665
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   22
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":2525
       MousePointer    =   99  'Custom
-      Top             =   5640
-      Width           =   165
+      Top             =   4935
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   24
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":2677
       MousePointer    =   99  'Custom
-      Top             =   5850
-      Width           =   150
+      Top             =   5205
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   120
+      Height          =   240
       Index           =   26
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":27C9
       MousePointer    =   99  'Custom
-      Top             =   6075
-      Width           =   150
+      Top             =   5475
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   150
+      Height          =   240
       Index           =   28
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":291B
       MousePointer    =   99  'Custom
-      Top             =   6285
-      Width           =   165
+      Top             =   5745
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   150
+      Height          =   240
       Index           =   29
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":2A6D
       MousePointer    =   99  'Custom
-      Top             =   6270
-      Width           =   165
+      Top             =   5745
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   30
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":2BBF
       MousePointer    =   99  'Custom
-      Top             =   6495
-      Width           =   150
+      Top             =   6015
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   150
+      Height          =   240
       Index           =   31
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":2D11
       MousePointer    =   99  'Custom
-      Top             =   6465
-      Width           =   150
+      Top             =   6015
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   32
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":2E63
       MousePointer    =   99  'Custom
-      Top             =   6720
-      Width           =   180
+      Top             =   6285
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   33
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":2FB5
       MousePointer    =   99  'Custom
-      Top             =   6690
-      Width           =   180
+      Top             =   6285
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   34
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":3107
       MousePointer    =   99  'Custom
-      Top             =   6945
-      Width           =   135
+      Top             =   6555
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   150
+      Height          =   240
       Index           =   35
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":3259
       MousePointer    =   99  'Custom
-      Top             =   6915
-      Width           =   165
+      Top             =   6555
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   105
+      Height          =   240
       Index           =   36
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":33AB
       MousePointer    =   99  'Custom
-      Top             =   7170
-      Width           =   150
+      Top             =   6825
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   180
+      Height          =   240
       Index           =   37
-      Left            =   7755
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":34FD
       MousePointer    =   99  'Custom
-      Top             =   7125
-      Width           =   195
+      Top             =   6825
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   120
+      Height          =   240
       Index           =   38
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":364F
       MousePointer    =   99  'Custom
-      Top             =   7395
-      Width           =   135
+      Top             =   7095
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   165
+      Height          =   240
       Index           =   39
-      Left            =   7770
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":37A1
       MousePointer    =   99  'Custom
-      Top             =   7335
-      Width           =   165
+      Top             =   7095
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   40
-      Left            =   8370
+      Left            =   11190
       MouseIcon       =   "frmCrearPersonaje.frx":38F3
       MousePointer    =   99  'Custom
-      Top             =   7590
-      Width           =   165
+      Top             =   7365
+      Width           =   270
    End
    Begin VB.Image command1 
-      Height          =   135
+      Height          =   240
       Index           =   41
-      Left            =   7815
+      Left            =   10350
       MouseIcon       =   "frmCrearPersonaje.frx":3A45
       MousePointer    =   99  'Custom
-      Top             =   7560
-      Width           =   135
+      Top             =   7365
+      Width           =   270
    End
    Begin VB.Image boton 
-      Height          =   645
+      Height          =   450
       Index           =   2
-      Left            =   315
+      Left            =   600
       MouseIcon       =   "frmCrearPersonaje.frx":3B97
       MousePointer    =   99  'Custom
-      Top             =   3015
-      Width           =   660
+      Top             =   7410
+      Width           =   3180
    End
    Begin VB.Image boton 
-      Height          =   255
+      Height          =   510
       Index           =   1
-      Left            =   1905
+      Left            =   540
       MouseIcon       =   "frmCrearPersonaje.frx":3CE9
       MousePointer    =   99  'Custom
-      Top             =   8565
-      Width           =   765
+      Top             =   8280
+      Width           =   2700
    End
    Begin VB.Image boton 
-      Height          =   210
+      Height          =   510
       Index           =   0
-      Left            =   9075
+      Left            =   8760
       MouseIcon       =   "frmCrearPersonaje.frx":3E3B
       MousePointer    =   99  'Custom
-      Top             =   8565
-      Width           =   1200
+      Top             =   8280
+      Width           =   2700
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   20
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   28
-      Top             =   7515
-      Width           =   270
+      Top             =   7380
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   19
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   27
-      Top             =   7306
-      Width           =   270
+      Top             =   7110
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   18
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   26
-      Top             =   7092
-      Width           =   270
+      Top             =   6840
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   17
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   25
-      Top             =   6878
-      Width           =   270
+      Top             =   6570
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   16
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   24
-      Top             =   6664
-      Width           =   270
+      Top             =   6300
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   15
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   23
-      Top             =   6450
-      Width           =   270
+      Top             =   6030
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   14
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   22
-      Top             =   6236
-      Width           =   270
+      Top             =   5760
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   13
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   21
-      Top             =   6022
-      Width           =   270
+      Top             =   5490
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   12
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   20
-      Top             =   5808
-      Width           =   270
+      Top             =   5220
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   11
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   19
-      Top             =   5594
-      Width           =   270
+      Top             =   4950
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   10
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   18
-      Top             =   5380
-      Width           =   270
+      Top             =   4680
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   9
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   17
-      Top             =   5166
-      Width           =   270
+      Top             =   4410
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   8
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   16
-      Top             =   4952
-      Width           =   270
+      Top             =   4140
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   7
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   15
-      Top             =   4738
-      Width           =   270
+      Top             =   3870
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   6
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   14
-      Top             =   4524
-      Width           =   270
+      Top             =   3600
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   5
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   13
-      Top             =   4310
-      Width           =   270
+      Top             =   3330
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   4
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   12
-      Top             =   4096
-      Width           =   270
+      Top             =   3060
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   3
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   11
-      Top             =   3882
-      Width           =   270
+      Top             =   2790
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   2
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   10
-      Top             =   3668
-      Width           =   270
+      Top             =   2520
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   0
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   9
-      Top             =   3240
-      Width           =   270
+      Top             =   1980
+      Width           =   420
    End
    Begin VB.Label Skill 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "0"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   255
+      ForeColor       =   &H00F0D6E2&
+      Height          =   210
       Index           =   1
-      Left            =   7995
+      Left            =   10695
       TabIndex        =   8
-      Top             =   3450
-      Width           =   270
+      Top             =   2250
+      Width           =   420
    End
    Begin VB.Image imgHogar 
-      Height          =   2850
-      Left            =   8775
+      Stretch         =   -1  'True
+      Height          =   2175
+      Left            =   4665
       Picture         =   "frmCrearPersonaje.frx":3F8D
-      Top             =   3900
-      Width           =   2985
+      Top             =   5715
+      Width           =   2520
    End
    Begin VB.Label lbCarisma 
-      Alignment       =   1  'Right Justify
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "11"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   195
-      Left            =   5310
+      ForeColor       =   &H0080D0F0&
+      Height          =   240
+      Left            =   3120
       TabIndex        =   6
-      Top             =   3570
-      Width           =   225
+      Top             =   6435
+      Width           =   630
    End
    Begin VB.Label lbSabiduria 
       BackStyle       =   0  'Transparent
@@ -841,48 +1081,84 @@ Begin VB.Form frmCrearPersonaje
       Width           =   270
    End
    Begin VB.Label lbInteligencia 
-      Alignment       =   1  'Right Justify
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "5"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   195
-      Left            =   5310
+      ForeColor       =   &H0080D0F0&
+      Height          =   240
+      Left            =   3120
       TabIndex        =   4
-      Top             =   3240
-      Width           =   210
+      Top             =   5970
+      Width           =   630
    End
    Begin VB.Label lbConstitucion 
-      Alignment       =   1  'Right Justify
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "8"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   195
-      Left            =   5310
+      ForeColor       =   &H0080D0F0&
+      Height          =   240
+      Left            =   3120
       TabIndex        =   3
-      Top             =   3900
-      Width           =   225
+      Top             =   6900
+      Width           =   630
    End
    Begin VB.Label lbAgilidad 
-      Alignment       =   1  'Right Justify
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "10"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   195
-      Left            =   5310
+      ForeColor       =   &H0080D0F0&
+      Height          =   240
+      Left            =   3120
       TabIndex        =   2
-      Top             =   2910
-      Width           =   225
+      Top             =   5505
+      Width           =   630
    End
    Begin VB.Label lbFuerza 
-      Alignment       =   1  'Right Justify
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "12"
-      ForeColor       =   &H00FFFFFF&
-      Height          =   195
-      Left            =   5310
+      ForeColor       =   &H0080D0F0&
+      Height          =   240
+      Left            =   3120
       TabIndex        =   1
-      Top             =   2580
-      Width           =   210
+      Top             =   5040
+      Width           =   630
    End
 End
 Attribute VB_Name = "frmCrearPersonaje"
@@ -895,7 +1171,7 @@ Attribute VB_Exposed = False
 'Copyright (C) 2002 Marquez Pablo Ignacio
 'Copyright (C) 2002 Otto Perez
 'Copyright (C) 2002 Aaron Perkins
-'Copyright (C) 2002 Matias Fernando Pequeï¿½o
+'Copyright (C) 2002 Matias Fernando Pequeño
 '
 'This program is free software; you can redistribute it and/or modify
 'it under the terms of the GNU General Public License as published by
@@ -927,6 +1203,8 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public SkillPoints As Byte
+Private Const CARPETA As String = "\Graficos\CrearPersonaje\"
+Private Encendido As Integer
 
 Function CheckData() As Boolean
 If UserRaza = "" Then
@@ -1018,7 +1296,7 @@ Select Case Index
                     Unload Me
                 End If
             Else
-                frmPasswd.Show vbModal   ' flujo clÃ¡sico intacto
+                frmPasswd.Show vbModal   ' flujo clásico intacto
             End If
         End If
         
@@ -1086,11 +1364,17 @@ End If
 puntos.Caption = SkillPoints
 End Sub
 
+' pulsando deprisa, VB6 cuenta el segundo clic como doble clic
+Private Sub Command1_DblClick(Index As Integer)
+Call Command1_Click(Index)
+End Sub
+
 Private Sub Form_Load()
 SkillPoints = 10
 puntos.Caption = SkillPoints
-Me.Picture = LoadPicture(App.Path & "\graficos\CP-Interface.jpg")
-imgHogar.Picture = LoadPicture(App.Path & "\graficos\CP-Ullathorpe.jpg")
+Encendido = -1
+Me.Picture = LoadPicture(App.Path & CARPETA & "Fondo.jpg")
+imgHogar.Picture = LoadPicture(App.Path & CARPETA & "Mapa.jpg")
 
 Dim i As Integer
 lstProfesion.Clear
@@ -1103,22 +1387,36 @@ lstGenero.ListIndex = 0
 lstRaza.ListIndex = 0
 lstHogar.ListIndex = 0
 
-Image1.Picture = LoadPicture(App.Path & "\graficos\" & lstProfesion.Text & ".jpg")
 Call TirarDados
+End Sub
+
+' Ilumina el boton que tiene el raton encima; -1 los apaga todos.
+Private Sub Encender(ByVal Cual As Integer)
+If Cual = Encendido Then Exit Sub
+If Encendido >= 0 Then boton(Encendido).Picture = LoadPicture()
+Encendido = Cual
+If Cual >= 0 Then boton(Cual).Picture = LoadPicture(App.Path & CARPETA & "Boton" & Cual & ".jpg")
+End Sub
+
+Private Sub boton_MouseMove(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
+Call Encender(Index)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Call Encender(-1)
 End Sub
 
 
 Private Sub lstProfesion_Click()
-On Error Resume Next
-Image1.Picture = LoadPicture(App.Path & "\graficos\" & lstProfesion.Text & ".jpg")
+Dim Ruta As String
+Ruta = App.Path & CARPETA & lstProfesion.Text & ".jpg"
+' hay clases sin retrato propio
+If Dir$(Ruta) = "" Then Ruta = App.Path & CARPETA & "SinRetrato.jpg"
+Image1.Picture = LoadPicture(Ruta)
 End Sub
 
 Private Sub txtNombre_Change()
 txtNombre.Text = LTrim(txtNombre.Text)
-End Sub
-
-Private Sub txtNombre_GotFocus()
-MsgBox "Sea cuidadoso al seleccionar el nombre de su personaje, Argentum es un juego de rol, un mundo magico y fantastico, si selecciona un nombre obsceno o con connotacion politica los administradores borraran su personaje y no habra ninguna posibilidad de recuperarlo."
 End Sub
 
 Private Sub txtNombre_KeyPress(KeyAscii As Integer)
