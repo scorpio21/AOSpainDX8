@@ -1187,6 +1187,7 @@ AddtoRichTextBox frmCargando.status, "Hecho", , , , 1
     Else
         MsgBox "No se ha logrado iniciar el motor de DirectSound. No habra soporte de audio.", vbCritical, "Advertencia"
     End If
+    Call CargarVolumenes
 
 DirectXInit
 

@@ -499,7 +499,8 @@ Sub HandleData(ByVal Rdata As String)
         Case "TW"          ' >>>>> Play un WAV :: TW
             If Fx = 0 Then
                 Rdata = Right$(Rdata, Len(Rdata) - 2)
-                 Call PlayWaveDS(Rdata & ".wav")
+                ' TW sonido[,x,y]
+                Call PlayWaveDS(Val(ReadField(1, Rdata, 44)) & ".wav", Val(ReadField(2, Rdata, 44)), Val(ReadField(3, Rdata, 44)))
             End If
             Exit Sub
         Case "GL" 'Lista de guilds

@@ -65,6 +65,12 @@ Dim IMPos As IMediaPosition
 '**** AMBIENT ********
 Dim ambient_buffer As DirectSoundSecondaryBuffer8
 Private voz_buffer As DirectSoundSecondaryBuffer8
+
+' Efectos por nombre de fichero: un modelo cargado de cada uno y copias que suenan a la vez
+Private Const CANALES As Integer = 24
+Private Modelos As New Collection
+Private Canal(1 To CANALES) As DirectSoundSecondaryBuffer8
+Private UltimoCanal As Integer
 Dim ambient_rain_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_rain_int_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_fire_buffer As DirectSoundSecondaryBuffer8
@@ -121,8 +127,9 @@ Private EXTERIOR_VOLUME As Long
 Private TimeElapsed As Long
 Private mInvert_Sound As Boolean
 
-Private Const VOLUME_DISTANCE_MOD As Long = 24
-Private Const PAN_MOD As Long = 600
+Private Const VOLUME_DISTANCE_MOD As Long = 180 ' centesimas de dB por casilla
+Private Const PAN_MOD As Long = 250
+Private Const DISTANCIA_MAX As Single = 12
 
 Private lastMid As Boolean
 
@@ -185,6 +192,13 @@ If Not Buffers_Ter Is Nothing Then
     Call Buffers_Ter.BorrarTodo
     Set Buffers_Ter = Nothing
 End If
+
+Dim i As Integer
+Set voz_buffer = Nothing
+For i = 1 To CANALES
+    Set Canal(i) = Nothing
+Next i
+Set Modelos = New Collection
 
 Call Music_Empty
 
@@ -359,9 +373,10 @@ Public Property Let VolumenActual(ByVal vNewValue As Long)
 Dim sglVolume As Single
 
 If vNewValue > 0 Then vNewValue = 0
-If vNewValue < -4000 Then vNewValue = -4000
+If vNewValue < -10000 Then vNewValue = -10000
 
 mEffectsVolumeMax = vNewValue
+If Buffers Is Nothing Then Exit Property
 Buffers.ModificarVolumenTodo (vNewValue)
 Buffers_Sec.ModificarVolumenTodo (vNewValue)
 Buffers_Ter.ModificarVolumenTodo (vNewValue)
@@ -614,7 +629,8 @@ Public Function Music_Load(ByVal file_str As String, Optional ByVal Volume As Lo
     
     If lastMid = False Then
         Set IBA = IMC
-        IBA.Volume = Volume
+        ' los fundidos llegan a -4000; con la musica a cero, silencio completo
+        IBA.Volume = IIf(mMusicVolumeMax <= -4000, -10000, Volume)
         IBA.balance = balance
         
         Set IME = IMC
@@ -744,7 +760,8 @@ Public Function Music_Volume_Set(ByVal sound_volume As Long) As Boolean
     If sound_volume < -4000 Then sound_volume = -4000
     
     If lastMid = False Then
-        IBA.Volume = sound_volume
+        ' los fundidos llegan a -4000; con la musica a cero, silencio completo
+        IBA.Volume = IIf(mMusicVolumeMax <= -4000, -10000, sound_volume)
     Else
         dmPerf.SetMasterVolume (sound_volume)
     End If
@@ -793,7 +810,10 @@ Public Function Ambient_General_Load(ByVal Volume As Long)
     'Lorwik> No hay lluvia de momento.
     'Call Buffers.GetBuffer(SND_LLUVIAIN, ambient_rain_int_buffer)
     'Call Buffers.GetBuffer(SND_LLUVIAOUT, ambient_rain_buffer)
-    Call Buffers.GetBuffer(SND_FUEGO, ambient_fire_buffer, Ambient)
+    ' el fuego: 79.amb no viene con el juego, se usa Fuego.wav
+    Dim d As DSBUFFERDESC
+    d.lFlags = DSBCAPS_CTRLVOLUME Or DSBCAPS_CTRLPAN
+    Set ambient_fire_buffer = DS.CreateSoundBufferFromFile(WavPath & "Fuego.wav", d)
     
     If Volume < -4000 Then Volume = -4000
     'ambient_rain_buffer.SetVolume Volume
@@ -977,12 +997,12 @@ If Engine_Initialized Then
     
         If Map_Item_Grh_In_Current_Area(GRH_FOGATA, X, Y) Then
             If Not play_fire Then
-                ambient_fire_buffer.SetVolume Calculate_Volume(X, Y)
+                ambient_fire_buffer.SetVolume Limitar(Calculate_Volume(X, Y) - mEffectsVolumeMax + Decibelios(VolSonido(vsAmbiente)))
                 ambient_fire_buffer.SetPan Calculate_Pan(X, Y)
                 ambient_fire_buffer.Play DSBPLAY_LOOPING
                 play_fire = True
             ElseIf charlist(UserCharIndex).moved Then
-                ambient_fire_buffer.SetVolume Calculate_Volume(X, Y)
+                ambient_fire_buffer.SetVolume Limitar(Calculate_Volume(X, Y) - mEffectsVolumeMax + Decibelios(VolSonido(vsAmbiente)))
                 ambient_fire_buffer.SetPan Calculate_Pan(X, Y)
             End If
         ElseIf play_fire Then
@@ -1057,65 +1077,27 @@ Public Function Sound_Load(ByVal file_num As Integer) As Boolean
 End Function
 
 Public Function Calculate_Pan(ByVal map_x As Integer, ByVal map_y As Integer) As Long
-'**************************************************************
-'Author: Augusto Jos� Rando
-'Last Modify Date: 7/16/2005
-'**************************************************************
-    
-    Dim total_distance As Integer, position_sgn As Integer, curr_x As Integer, curr_y As Integer
-    
-    If Char_Pos_Get(UserCharIndex, curr_x, curr_y) Then
-        total_distance = General_Distance_Get(map_x, map_y, curr_x, curr_y)
-        
-        If mInvert_Sound = False Then
-            If map_x < curr_x Then
-                position_sgn = -1
-            Else
-                position_sgn = 1
-            End If
-        Else
-            If map_x > curr_x Then
-                position_sgn = -1
-            Else
-                position_sgn = 1
-            End If
-        End If
-        
-        If (total_distance = 0) Or (map_x = curr_x) Then
-            Calculate_Pan = 0
-        ElseIf total_distance < 9 Then
-            Calculate_Pan = position_sgn * (total_distance * PAN_MOD)
-        Else
-            Calculate_Pan = position_sgn * (PAN_MOD * 9)
-        End If
-    End If
+' Lado por el que suena: segun las casillas a izquierda o derecha del jugador
+    Dim curr_x As Integer, curr_y As Integer, Casillas As Long
 
+    If Char_Pos_Get(UserCharIndex, curr_x, curr_y) Then
+        Casillas = map_x - curr_x
+        If Abs(Casillas) > DISTANCIA_MAX Then Casillas = Sgn(Casillas) * DISTANCIA_MAX
+        If mInvert_Sound Then Casillas = -Casillas
+        Calculate_Pan = Casillas * PAN_MOD
+    End If
 End Function
 
 Public Function Calculate_Volume(ByVal map_x As Integer, ByVal map_y As Integer) As Long
-'**************************************************************
-'Author: Augusto Jos� Rando
-'Last Modify Date: 7/16/2005
-'**************************************************************
-    
-    Dim total_distance As Integer, curr_x As Integer, curr_y As Integer
-    
-    If (Opciones.Audio = 0) Or (Engine_Initialized = False) Then Exit Function
-    
+' Volumen de un sonido del mapa: baja con la distancia al jugador
+    Dim curr_x As Integer, curr_y As Integer, Distancia As Single
+
+    Calculate_Volume = mEffectsVolumeMax
     If Char_Pos_Get(UserCharIndex, curr_x, curr_y) Then
-        total_distance = General_Distance_Get(map_x, map_y, curr_x, curr_y)
-        
-        If (total_distance = 0) Then
-            Calculate_Volume = mEffectsVolumeMax
-        ElseIf total_distance < 9 Then
-            Calculate_Volume = mEffectsVolumeMax - (total_distance * VOLUME_DISTANCE_MOD)
-        Else
-            Calculate_Volume = mEffectsVolumeMax - (VOLUME_DISTANCE_MOD * 9)
-        End If
+        Distancia = Sqr((CSng(map_x) - curr_x) ^ 2 + (CSng(map_y) - curr_y) ^ 2)
+        If Distancia > DISTANCIA_MAX Then Distancia = DISTANCIA_MAX
+        Calculate_Volume = Limitar(mEffectsVolumeMax - Distancia * VOLUME_DISTANCE_MOD)
     End If
-
-    If Calculate_Volume < -4000 Then Calculate_Volume = -4000
-
 End Function
 
 Public Sub BorraTimer()
@@ -1156,6 +1138,61 @@ intSound = MapInfo.Ambient
 
 End Function
 
+' Reproduce un efecto sin cortar los demas. Devuelve False si no se ha podido.
+Public Function Wav_Play(ByVal Archivo As String, ByVal Volumen As Long, ByVal Lado As Long) As Boolean
+    Dim d As DSBUFFERDESC, Modelo As DirectSoundSecondaryBuffer8
+    Dim i As Integer, n As Integer
+
+    If Not Engine_Initialized Or DS Is Nothing Then Exit Function
+    Archivo = LCase$(Archivo)
+
+    On Error Resume Next
+    Set Modelo = Modelos(Archivo)
+    On Error GoTo Fallo
+    If Modelo Is Nothing Then
+        ' GLOBALFOCUS: que suene aunque la ventana activa no sea la principal
+        d.lFlags = DSBCAPS_CTRLVOLUME Or DSBCAPS_CTRLPAN Or DSBCAPS_GLOBALFOCUS
+        Set Modelo = DS.CreateSoundBufferFromFile(WavPath & Archivo, d)
+        Modelos.Add Modelo, Archivo
+    End If
+
+    ' un canal libre; si no hay, el que lleva mas tiempo
+    n = (UltimoCanal Mod CANALES) + 1
+    For i = 1 To CANALES
+        If Canal(n) Is Nothing Then Exit For
+        If (Canal(n).GetStatus And DSBSTATUS_PLAYING) = 0 Then Exit For
+        n = (n Mod CANALES) + 1
+    Next i
+    UltimoCanal = n
+    If Not Canal(n) Is Nothing Then Canal(n).Stop
+    Set Canal(n) = DS.DuplicateSoundBuffer(Modelo)
+    Canal(n).SetVolume Volumen
+    Canal(n).SetPan Lado
+    Canal(n).Play DSBPLAY_DEFAULT
+    Wav_Play = True
+Fallo:
+End Function
+
+' Aplica los volumenes elegidos en Opciones (VolSonido, de 0 a 100)
+Public Sub Volumenes_Aplicar()
+    On Error Resume Next
+    VolumenActual = Decibelios(VolSonido(vsEfectos))
+    VolumenActualMusicMax = Decibelios(VolSonido(vsMusica))
+    mMusicVolume = mMusicVolumeMax
+    Call Music_Volume_Set(mMusicVolume)
+    Opciones.AmbientVol = Decibelios(VolSonido(vsAmbiente)) - 500
+    If Not ambient_rain_buffer Is Nothing Then ambient_rain_buffer.SetVolume Limitar(Opciones.AmbientVol - 100)
+    If Not ambient_rain_int_buffer Is Nothing Then ambient_rain_int_buffer.SetVolume Limitar(Opciones.AmbientVol - 400)
+    If Not voz_buffer Is Nothing Then voz_buffer.SetVolume Decibelios(VolSonido(vsVoces))
+    play_fire = False   ' el fuego toma el volumen nuevo al volver a empezar
+End Sub
+
+Private Function Limitar(ByVal Volumen As Long) As Long
+    Limitar = Volumen
+    If Limitar > 0 Then Limitar = 0
+    If Limitar < -10000 Then Limitar = -10000
+End Function
+
 ' Frase al azar de un personaje: Wav\Voces\<Quien>1.wav, <Quien>2.wav... (las que haya).
 ' Tiene su propio canal: no corta los demas sonidos, y una voz nueva calla a la anterior.
 Public Sub Voz_Play(ByVal Quien As String)
@@ -1176,7 +1213,9 @@ Public Sub Voz_Play(ByVal Quien As String)
     Ultima = Cual
 
     If Not voz_buffer Is Nothing Then voz_buffer.Stop
+    d.lFlags = DSBCAPS_CTRLVOLUME Or DSBCAPS_GLOBALFOCUS
     Set voz_buffer = DS.CreateSoundBufferFromFile(WavPath & "Voces\" & Cual & ".wav", d)
+    voz_buffer.SetVolume Decibelios(VolSonido(vsVoces))
     voz_buffer.Play DSBPLAY_DEFAULT
 Fallo:  ' sin voz, la ventana se abre igual
 End Sub
@@ -1189,8 +1228,8 @@ Private Sub Lluvia_Sonar()
     Toca = bRain And (Fx = 0)
     If Toca And UserMap >= LBound(bLluvia) And UserMap <= UBound(bLluvia) Then Toca = (bLluvia(UserMap) <> 0)
 
-    Lluvia_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, -600
-    Lluvia_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, -900
+    Lluvia_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, Limitar(Opciones.AmbientVol - 100)
+    Lluvia_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, Limitar(Opciones.AmbientVol - 400)
 End Sub
 
 Private Sub Lluvia_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo As String, ByVal Sonar As Boolean, ByVal Volumen As Long)

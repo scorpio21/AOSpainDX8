@@ -931,6 +931,15 @@ Dim ret As Long
 ' Mundo continuo: algunos avisos tambien se ven desde el mapa vecino
 Call ReenviarSiSeVe(sndRoute, sndIndex, sndData)
 
+' Los sonidos llevan el sitio donde ocurren: TW sonido,x,y
+If Left$(sndData, 2) = "TW" Then
+    If sndRoute = ToPCArea Then
+        sndData = sndData & "," & UserList(sndIndex).Pos.X & "," & UserList(sndIndex).Pos.Y
+    ElseIf sndRoute = ToNPCArea Then
+        sndData = sndData & "," & Npclist(sndIndex).Pos.X & "," & Npclist(sndIndex).Pos.Y
+    End If
+End If
+
 sndData = sndData & ENDC
 
 

@@ -38,3 +38,4 @@ cli/Graficos/Quest/
 
 # datos locales del cliente
 cli/LIBS/Recordar.dat
+cli/Init/sonido.ini

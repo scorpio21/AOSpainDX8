@@ -26,12 +26,52 @@ Public Enum PlayLoop
     plFogata = 3
 End Enum
 
-' -------------------------------------------------------
-' PlayWaveDS - Reproduce un WAV usando Win32 sndPlaySound
-' Compatible con todas las llamadas existentes del cliente
-' -------------------------------------------------------
-Sub PlayWaveDS(File As String)
+' Volumenes de Opciones, de 0 a 100. Se guardan en Init\sonido.ini
+Public Enum eVolSonido
+    vsMusica = 0
+    vsEfectos = 1
+    vsAmbiente = 2
+    vsVoces = 3
+End Enum
+Public VolSonido(0 To 3) As Integer
+
+Public Sub CargarVolumenes()
+    Dim i As Integer, Texto As String
+    For i = 0 To 3
+        Texto = GetVar(App.Path & "\Init\sonido.ini", "VOLUMEN", "Vol" & i)
+        VolSonido(i) = IIf(Len(Trim$(Texto)) = 0, 100, Val(Texto))
+        If VolSonido(i) < 0 Then VolSonido(i) = 0
+        If VolSonido(i) > 100 Then VolSonido(i) = 100
+    Next i
+    Sound.Volumenes_Aplicar
+End Sub
+
+Public Sub GuardarVolumenes()
+    Dim i As Integer
+    For i = 0 To 3
+        WriteVar App.Path & "\Init\sonido.ini", "VOLUMEN", "Vol" & i, CStr(VolSonido(i))
+    Next i
+End Sub
+
+' De 0-100 a la escala de DirectSound (centesimas de decibelio)
+Public Function Decibelios(ByVal Porcentaje As Integer) As Long
+    If Porcentaje <= 0 Then Decibelios = -10000 Else Decibelios = 2000 * Log(Porcentaje / 100) / Log(10)
+End Function
+
+' Reproduce un efecto mezclado con los demas. Con X e Y, segun la distancia al jugador.
+Public Sub PlayWaveDS(File As String, Optional ByVal X As Integer = 0, Optional ByVal Y As Integer = 0)
+    Dim Volumen As Long, Lado As Long
+
     If Fx = 1 Then Exit Sub
     On Error Resume Next
+    If Not Sound Is Nothing Then
+        Volumen = Sound.VolumenActual
+        If X > 0 And Y > 0 Then
+            Volumen = Sound.Calculate_Volume(X, Y)
+            Lado = Sound.Calculate_Pan(X, Y)
+        End If
+        If Sound.Wav_Play(File, Volumen, Lado) Then Exit Sub
+    End If
+    ' sin DirectSound, como antes: de uno en uno
     sndPlaySound DirSound & File, SND_ASYNC Or SND_NODEFAULT
 End Sub

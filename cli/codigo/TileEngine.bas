@@ -787,9 +787,9 @@ Static TerrenoDePaso As TipoPaso
                     End If
                     
                     If .pie = 0 Then
-                        Call Sound.Sound_Play(SND_PASOS1, , Sound.Calculate_Volume(.Pos.X, .Pos.Y), Sound.Calculate_Pan(.Pos.X, .Pos.Y))
+                        Call Sound.Sound_Play(SND_PASOS1, , Sound.Calculate_Volume(.Pos.X, .Pos.Y) - 500, Sound.Calculate_Pan(.Pos.X, .Pos.Y))
                     Else
-                        Call Sound.Sound_Play(SND_PASOS2, , Sound.Calculate_Volume(.Pos.X, .Pos.Y), Sound.Calculate_Pan(.Pos.X, .Pos.Y))
+                        Call Sound.Sound_Play(SND_PASOS2, , Sound.Calculate_Volume(.Pos.X, .Pos.Y) - 500, Sound.Calculate_Pan(.Pos.X, .Pos.Y))
                     End If
             End If
         Else
