@@ -1301,6 +1301,8 @@ Private Sub Socket1_Disconnect()
             Unload Forms(i)
         End If
     Next i
+    Call Sound.Ambient_Stop
+    Call CortarClima
     On Local Error GoTo 0
     
     frmConnect.Visible = True

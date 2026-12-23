@@ -1285,6 +1285,7 @@ Call SendData(ToIndex, UserIndex, 0, "CM" & UserList(UserIndex).Pos.Map & "," & 
 Call SendData(ToIndex, UserIndex, 0, "TM" & MapInfo(UserList(UserIndex).Pos.Map).Music)
 
 Call SendData(ToIndex, UserIndex, 0, "LLU" & IIf(Lloviendo, 1, 0))
+Call SendData(ToIndex, UserIndex, 0, AvisoHora)
 
 Call UpdateUserMap(UserIndex)
 Call SendUserStatsBox(UserIndex)
@@ -3885,7 +3886,7 @@ End Select
 If UCase$(Left$(rdata, 5)) = "/HORA" Then
     Call LogGM(UserList(UserIndex).Name, "Hora.")
     rdata = Right$(rdata, Len(rdata) - 5)
-    Call SendData(ToAll, 0, 0, "||Hora: " & Time & " " & Date & FONTTYPE_INFO)
+    Call SendData(ToAll, 0, 0, "||Hora: " & Time & " " & Date & ". En el mundo son las " & Format$(MinutoDelMundo \ 60, "00") & ":" & Format$(MinutoDelMundo Mod 60, "00") & FONTTYPE_INFO)
     Exit Sub
 End If
 

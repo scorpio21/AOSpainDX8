@@ -5,6 +5,8 @@ Option Explicit
 ' bRain dice si llueve (lo manda el servidor); FuerzaLluvia, cuanto se nota ahora mismo.
 
 Public FuerzaLluvia As Single       ' de 0 a 1
+Public FuerzaPajaros As Single      ' lo que se oyen, de 0 a 1
+Public FuerzaGrillos As Single
 
 Private Const ENTRADA As Long = 9000    ' milisegundos hasta llover del todo
 Private Const DESTELLO As Single = 0.5  ' brillo maximo del relampago
@@ -29,6 +31,9 @@ Public Sub ActualizarClima()
         If FuerzaLluvia < 0 Then FuerzaLluvia = 0
     End If
 
+    Call Acercar(FuerzaPajaros, PajarosAhora, Paso * 3)
+    Call Acercar(FuerzaGrillos, GrillosAhora, Paso * 3)
+
     If Trueno <> 0 And Ahora - Trueno >= 0 Then
         Trueno = 0
         If LlueveAqui Then Call SonarTrueno
@@ -47,9 +52,60 @@ Public Sub ActualizarClima()
     End If
 End Sub
 
+Private Sub Acercar(ByRef Valor As Single, ByVal Meta As Single, ByVal Paso As Single)
+    If Valor < Meta Then
+        Valor = Valor + Paso
+        If Valor > Meta Then Valor = Meta
+    Else
+        Valor = Valor - Paso
+        If Valor < Meta Then Valor = Meta
+    End If
+End Sub
+
+' Al aire libre, sin lluvia y dentro del mundo
+Private Function CampoTranquilo() As Boolean
+    If Not logged Or UserMap <= 0 Or bTecho Then Exit Function
+    If bRain And LlueveAqui Then Exit Function
+    CampoTranquilo = Not EsMazmorra(UserMap) And Not EsNevado(UserMap)
+End Function
+
+' De seis de la manana a ocho de la tarde, con mas ganas al amanecer
+Private Function PajarosAhora() As Single
+    Dim h As Single
+    If Not CampoTranquilo Then Exit Function
+    If EsDesierto(UserMap) Then Exit Function
+    h = HoraDelMundo
+    If h >= 6 And h < 7 Then
+        PajarosAhora = h - 6
+    ElseIf h >= 7 And h < 10 Then
+        PajarosAhora = 1
+    ElseIf h >= 10 And h < 19 Then
+        PajarosAhora = 0.6
+    ElseIf h >= 19 And h < 20 Then
+        PajarosAhora = 0.6 * (20 - h)
+    End If
+End Function
+
+' De ocho y media de la tarde a cinco y media de la manana
+Private Function GrillosAhora() As Single
+    Dim h As Single
+    If Not CampoTranquilo Then Exit Function
+    h = HoraDelMundo
+    If h >= 20.5 And h < 21.5 Then
+        GrillosAhora = h - 20.5
+    ElseIf h >= 21.5 Or h < 4.5 Then
+        GrillosAhora = 1
+    ElseIf h < 5.5 Then
+        GrillosAhora = 5.5 - h
+    End If
+End Function
+
 ' Al salir del mundo
-Public Sub CortarLluvia()
+Public Sub CortarClima()
+    bRain = False
     FuerzaLluvia = 0
+    FuerzaPajaros = 0
+    FuerzaGrillos = 0
     Rayo = 0
     Trueno = 0
 End Sub

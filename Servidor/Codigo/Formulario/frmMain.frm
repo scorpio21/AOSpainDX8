@@ -1129,6 +1129,14 @@ On Error GoTo ErrorHandler
 
 Static MinutosLloviendo As Long
 Static MinutosSinLluvia As Long
+Static MinutosHora As Long
+
+' la hora del mundo, cada diez minutos por si algun reloj se adelanta
+MinutosHora = MinutosHora + 1
+If MinutosHora >= 10 Then
+    MinutosHora = 0
+    Call SendData(ToAll, 0, 0, AvisoHora)
+End If
 
 If Not Lloviendo Then
     MinutosSinLluvia = MinutosSinLluvia + 1

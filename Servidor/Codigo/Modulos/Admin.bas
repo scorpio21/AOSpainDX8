@@ -69,6 +69,7 @@ Public MAXPASOS As Long
 
 Public BootDelBackUp As Byte
 Public Lloviendo As Boolean
+Public HorasPorDia As Single    ' horas reales que dura un dia del mundo (Server.ini)
 
 Public IpList As New Collection
 Public ClientsCommandsQueue As Byte

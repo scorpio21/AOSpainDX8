@@ -122,8 +122,7 @@ Sub HandleData(ByVal Rdata As String)
             UserNavegando = False
             Call Sound.Sound_Stop_All
             Call Sound.Ambient_Stop
-            bRain = False
-            Call CortarLluvia
+            Call CortarClima
             bFogata = False
             SkillPoints = 0
             frmMain.Label1.Visible = False
@@ -532,6 +531,9 @@ Sub HandleData(ByVal Rdata As String)
             Exit Sub
         Case "BKW"                  ' >>>>> Pausa :: BKW
             pausa = Not pausa
+            Exit Sub
+        Case "DIA"                  ' Hora del mundo :: DIA minuto,minutos reales por dia
+            Call PonerHora(Val(ReadField(1, Mid$(Rdata, 4), 44)), Val(ReadField(2, Mid$(Rdata, 4), 44)))
             Exit Sub
         Case "LLU"                  ' >>>>> Lluvia :: LLU1 llueve, LLU0 no
             bRain = (Val(Mid$(Rdata, 4)) <> 0)

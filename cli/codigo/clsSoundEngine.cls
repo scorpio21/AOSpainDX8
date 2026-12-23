@@ -73,6 +73,8 @@ Private Canal(1 To CANALES) As DirectSoundSecondaryBuffer8
 Private UltimoCanal As Integer
 Dim ambient_rain_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_rain_int_buffer As DirectSoundSecondaryBuffer8
+Dim pajaros_buffer As DirectSoundSecondaryBuffer8
+Dim grillos_buffer As DirectSoundSecondaryBuffer8
 Dim ambient_fire_buffer As DirectSoundSecondaryBuffer8
 
 Private mAmbienteActual As Integer
@@ -896,6 +898,8 @@ Public Function Ambient_Stop() As Boolean
     If Not ambient_buffer Is Nothing Then ambient_buffer.Stop
     If Not ambient_rain_buffer Is Nothing Then ambient_rain_buffer.Stop
     If Not ambient_rain_int_buffer Is Nothing Then ambient_rain_int_buffer.Stop
+    If Not pajaros_buffer Is Nothing Then pajaros_buffer.Stop
+    If Not grillos_buffer Is Nothing Then grillos_buffer.Stop
     'ambient_fire_buffer.Stop
     
     play_fire = False
@@ -954,7 +958,7 @@ If Engine_Initialized Then
 
     If UserMap > 0 Then
         under_roof = bTecho
-        Call Lluvia_Sonar
+        Call Clima_Sonar
         If MapExt Then
             mAmb = Ambient_Calculate
                 
@@ -1218,19 +1222,22 @@ Public Sub Voz_Play(ByVal Quien As String)
 Fallo:  ' sin voz, la ventana se abre igual
 End Sub
 
-' Sonido de la lluvia: uno al aire libre y otro, mas apagado, bajo techo
-Private Sub Lluvia_Sonar()
+' Sonidos del clima. La lluvia tiene uno al aire libre y otro, mas apagado, bajo techo
+Private Sub Clima_Sonar()
     Dim Toca As Boolean, Volumen As Long
 
     On Error Resume Next
     Toca = LlueveAqui And (Fx = 0)
     Volumen = Opciones.AmbientVol + Decibelios(FuerzaLluvia * 100)
 
-    Lluvia_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, Limitar(Volumen - 100)
-    Lluvia_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, Limitar(Volumen - 400)
+    Clima_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, Limitar(Volumen - 100)
+    Clima_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, Limitar(Volumen - 400)
+
+    Clima_Bucle pajaros_buffer, "pajaros.wav", FuerzaPajaros > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaPajaros * 100) - 500)
+    Clima_Bucle grillos_buffer, "grillos.wav", FuerzaGrillos > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaGrillos * 100) - 700)
 End Sub
 
-Private Sub Lluvia_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo As String, ByVal Sonar As Boolean, ByVal Volumen As Long)
+Private Sub Clima_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo As String, ByVal Sonar As Boolean, ByVal Volumen As Long)
     Dim d As DSBUFFERDESC
 
     On Error Resume Next
@@ -1242,7 +1249,7 @@ Private Sub Lluvia_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo
     End If
 
     If Sonar Then
-        Buf.SetVolume Volumen   ' sube y baja con la fuerza de la lluvia
+        Buf.SetVolume Volumen   ' sube y baja poco a poco
         If (Buf.GetStatus And DSBSTATUS_PLAYING) = 0 Then Buf.Play DSBPLAY_LOOPING
     ElseIf (Buf.GetStatus And DSBSTATUS_PLAYING) <> 0 Then
         Buf.Stop

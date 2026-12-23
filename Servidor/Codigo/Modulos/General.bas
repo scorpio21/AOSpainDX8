@@ -795,6 +795,19 @@ End If
 End Sub
 
 
+' Minutos del dia en el mundo, de 0 a 1439. Sale del reloj del equipo, asi que no se
+' pierde al reiniciar el servidor. Con HorasPorDia=24 coincide con la hora real.
+Public Function MinutoDelMundo() As Integer
+    Dim Dias As Double
+    Dias = CDbl(Now) * 24 / HorasPorDia
+    MinutoDelMundo = Int((Dias - Int(Dias)) * 1440)
+End Function
+
+' DIA minuto,minutos reales que dura el dia
+Public Function AvisoHora() As String
+    AvisoHora = "DIA" & MinutoDelMundo & "," & CLng(HorasPorDia * 60)
+End Function
+
 Public Function Intemperie(ByVal UserIndex As Integer) As Boolean
     
     If MapInfo(UserList(UserIndex).Pos.Map).Zona <> "DUNGEON" Then

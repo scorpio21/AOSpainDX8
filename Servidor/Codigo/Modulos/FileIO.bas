@@ -1538,6 +1538,8 @@ puerto = val(GetVar(IniPath & "Server.ini", "INIT", "StartPort"))
 HideMe = val(GetVar(IniPath & "Server.ini", "INIT", "Hide"))
 AllowMultiLogins = val(GetVar(IniPath & "Server.ini", "INIT", "AllowMultiLogins"))
 IdleLimit = val(GetVar(IniPath & "Server.ini", "INIT", "IdleLimit"))
+HorasPorDia = val(GetVar(IniPath & "Server.ini", "INIT", "HorasPorDia"))
+If HorasPorDia <= 0 Or HorasPorDia > 240 Then HorasPorDia = 2
 'Lee la version correcta del cliente
 ULTIMAVERSION = GetVar(IniPath & "Server.ini", "INIT", "Version")
 
