@@ -27,17 +27,19 @@ Begin VB.Form frmCargando
       Width           =   1215
    End
    Begin RichTextLib.RichTextBox Status 
-      Height          =   2400
-      Left            =   2340
+      Height          =   1995
+      Left            =   2085
       TabIndex        =   1
       TabStop         =   0   'False
       ToolTipText     =   "Mensajes del servidor"
-      Top             =   2940
-      Width           =   5160
-      _ExtentX        =   9102
-      _ExtentY        =   4233
+      Top             =   3165
+      Width           =   5505
+      _ExtentX        =   9710
+      _ExtentY        =   3519
       _Version        =   393217
-      BackColor       =   8421376
+      BackColor       =   1969168
+      BorderStyle     =   0
+      Appearance      =   0
       ReadOnly        =   -1  'True
       ScrollBars      =   2
       TextRTF         =   $"frmCargando.frx":0000

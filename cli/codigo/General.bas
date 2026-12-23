@@ -241,6 +241,8 @@ End Sub
             .SelItalic = IIf(Italic, True, False)
             
             If Not red = -1 Then .SelColor = RGB(red, green, blue)
+            ' el cuadro de carga es oscuro: letra clara, y en verde los "Hecho"
+            If .Parent.Name = "frmCargando" Then .SelColor = IIf(Bold, RGB(120, 220, 120), RGB(226, 214, 240))
     
             .SelText = IIf(bCrLf, Text, Text & vbCrLf)
             
