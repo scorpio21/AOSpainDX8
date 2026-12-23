@@ -390,8 +390,7 @@ Sub HandleData(ByVal Rdata As String)
         Case "!!"                ' >>>>> Msgbox :: !!
             If PuedoQuitarFoco Then
                 Rdata = Right$(Rdata, Len(Rdata) - 2)
-                frmMensaje.msg.Caption = Rdata
-                frmMensaje.Show
+                Call Avisar(Rdata)
             End If
             Exit Sub
         Case "IU"                ' >>>>> Indice de Usuario en Server :: IU
@@ -893,8 +892,7 @@ Sub HandleData(ByVal Rdata As String)
             frmCuent.Label3.Caption = ReadField(1, Rdata, 44)
             ' Al crear un personaje, la pantalla de creacion (modal) sigue encima: se cierra
             If frmCrearPersonaje.Visible Then Unload frmCrearPersonaje
-            frmCuent.Show
-            frmCuent.SetFocus
+            frmCuent.Show    ' sin SetFocus: falla si hay un aviso abierto delante
             If frmConnect.Visible Then Unload frmConnect
             Exit Sub
         Case "ADDPJ"

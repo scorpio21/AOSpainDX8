@@ -1280,8 +1280,7 @@ End Sub
 Private Sub EntrarAlMundo()
     ' [CODE] - Centralizacion de logica de conexion para AoSpain
     If PJClickeado = "Nada" Or PJClickeado = "" Then
-        frmMensaje.Show
-        frmMensaje.msg.Caption = "Seleccione un personaje."
+        MsgBox "Seleccione un personaje.", vbExclamation
         Exit Sub
     End If
 

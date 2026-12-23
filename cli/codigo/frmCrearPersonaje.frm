@@ -1291,8 +1291,7 @@ Select Case Index
                 If frmMain.Socket1.Connected Then
                     Call Login(0)  ' NLOGIN formato Ori + nombrecuent field 39
                 Else
-                    frmMensaje.Show
-                    frmMensaje.msg.Caption = "Se ha perdido la conexion con el servidor."
+                    MsgBox "Se ha perdido la conexion con el servidor.", vbCritical
                     Unload Me
                 End If
             Else
