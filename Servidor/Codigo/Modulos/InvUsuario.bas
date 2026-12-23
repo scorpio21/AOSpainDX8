@@ -1178,5 +1178,44 @@ Next i
 
 End Sub
 
+' Arrastrar y soltar: cambia de sitio dos casillas del inventario (o mueve a una vacia).
+Sub IntercambiarSlots(ByVal UserIndex As Integer, ByVal Origen As Integer, ByVal Destino As Integer)
+    Dim Temp As UserOBJ
 
+    If Origen < 1 Or Origen > MAX_INVENTORY_SLOTS Then Exit Sub
+    If Destino < 1 Or Destino > MAX_INVENTORY_SLOTS Then Exit Sub
+    If Origen = Destino Then Exit Sub
+    ' En un comercio la oferta apunta a una casilla: no se puede cambiar a mitad
+    If UserList(UserIndex).Flags.Comerciando Then Exit Sub
+    If UserList(UserIndex).Invent.Object(Origen).ObjIndex = 0 Then Exit Sub
 
+    With UserList(UserIndex).Invent
+        Temp = .Object(Destino)
+        .Object(Destino) = .Object(Origen)
+        .Object(Origen) = Temp
+        ' Lo equipado sigue equipado en su casilla nueva
+        .WeaponEqpSlot = SlotTrasCambio(.WeaponEqpSlot, Origen, Destino)
+        .ArmourEqpSlot = SlotTrasCambio(.ArmourEqpSlot, Origen, Destino)
+        .EscudoEqpSlot = SlotTrasCambio(.EscudoEqpSlot, Origen, Destino)
+        .CascoEqpSlot = SlotTrasCambio(.CascoEqpSlot, Origen, Destino)
+        .MunicionEqpSlot = SlotTrasCambio(.MunicionEqpSlot, Origen, Destino)
+        .HerramientaEqpSlot = SlotTrasCambio(.HerramientaEqpSlot, Origen, Destino)
+        .BarcoSlot = SlotTrasCambio(.BarcoSlot, Origen, Destino)
+        .CaballoSlot = SlotTrasCambio(.CaballoSlot, Origen, Destino)
+    End With
+    ' La casilla del mineral que se esta trabajando
+    UserList(UserIndex).Flags.TargetObjInvSlot = SlotTrasCambio(UserList(UserIndex).Flags.TargetObjInvSlot, Origen, Destino)
+
+    Call UpdateUserInv(False, UserIndex, Origen)
+    Call UpdateUserInv(False, UserIndex, Destino)
+End Sub
+
+Private Function SlotTrasCambio(ByVal Slot As Integer, ByVal A As Integer, ByVal B As Integer) As Integer
+    If Slot = A Then
+        SlotTrasCambio = B
+    ElseIf Slot = B Then
+        SlotTrasCambio = A
+    Else
+        SlotTrasCambio = Slot
+    End If
+End Function

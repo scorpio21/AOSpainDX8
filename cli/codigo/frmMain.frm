@@ -1012,7 +1012,14 @@ Private Sub picInv_DblClick()
     End Select
 End Sub
 
+Private Sub picInv_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    ' Con un comercio o un taller abierto no se arrastra
+    If Comerciando Or frmCarp.Visible Or frmHerrero.Visible Then Exit Sub
+    ArrastrePulsar Button, X, Y
+End Sub
+
 Private Sub picInv_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    ArrastreMover Button, X, Y, picInv
     Dim mx As Integer
     Dim my As Integer
     Dim aux As Integer
@@ -1024,7 +1031,23 @@ Private Sub picInv_MouseMove(Button As Integer, Shift As Integer, X As Single, Y
 End Sub
 
 Private Sub picInv_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Dim Origen As Integer, Destino As Integer
+    Dim FueArrastre As Boolean
+
     Call PlayWaveDS(SND_WAV_CLICK)
+
+    Select Case ArrastreSoltar(X, Y, picInv.hWnd, renderer.hWnd, Origen, Destino, FueArrastre)
+        Case soltarTirar
+            ' Cae a los pies del personaje; si hay varios, TirarItem pregunta cuantos
+            ItemElegido = Origen
+            bInvMod = True
+            Call TirarItem
+        Case soltarMover
+            SendData "IX" & Origen & "," & Destino
+            ItemElegido = Destino
+            bInvMod = True
+    End Select
+    If FueArrastre Then Exit Sub
 
     If (Button = vbRightButton) And (ClicEnItemElegido(CInt(X), CInt(Y))) Then
         PopupMenu mnuObj
