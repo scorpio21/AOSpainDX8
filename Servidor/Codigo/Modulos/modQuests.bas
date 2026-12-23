@@ -18,6 +18,7 @@ Public Type tQuest
     NpcDa As Integer
     NpcEntrega As Integer
     Nivel As Integer
+    Requiere As Integer     ' mision que hay que haber entregado antes
     MatarNpc As Integer
     MatarCant As Integer
     MatarNombre As String
@@ -79,6 +80,7 @@ Public Sub CargarQuests(ByVal Archivo As String)
         Q.NpcEntrega = val(GetVar(Archivo, S, "NpcEntrega"))
         If Q.NpcEntrega = 0 Then Q.NpcEntrega = Q.NpcDa
         Q.Nivel = val(GetVar(Archivo, S, "Nivel"))
+        Q.Requiere = val(GetVar(Archivo, S, "Requiere"))
         Q.MatarNpc = val(ReadField(1, GetVar(Archivo, S, "Matar"), 44))
         Q.MatarCant = val(ReadField(2, GetVar(Archivo, S, "Matar"), 44))
         Q.LlevarObj = val(ReadField(1, GetVar(Archivo, S, "Llevar"), 44))
@@ -97,7 +99,8 @@ Public Sub CargarQuests(ByVal Archivo As String)
             End If
             If Q.LlevarNombre = "" Then Q.Valida = False
         End If
-        If Q.MatarNpc = 0 And Q.LlevarObj = 0 Then Q.Valida = False
+        ' sin objetivo es una mision de ir a hablar: tiene que entregarse a otro
+        If Q.MatarNpc = 0 And Q.LlevarObj = 0 And Q.NpcEntrega = Q.NpcDa Then Q.Valida = False
 
         If Q.Valida Then
             Quests(i) = Q
@@ -106,6 +109,30 @@ Public Sub CargarQuests(ByVal Archivo As String)
             Call LogError("Quests.dat: " & S & " esta mal definida y se ignora")
         End If
     Next i
+    Call ComprobarRequisitos
+End Sub
+
+' Una mision que pide otra que no existe no se podria abrir nunca: se ignora,
+' y con ella las que la piden a ella
+Private Sub ComprobarRequisitos()
+    Dim i As Integer, R As Integer
+    Dim Quitada As Boolean, Mal As Boolean
+
+    Do
+        Quitada = False
+        For i = 1 To NumQuests
+            R = Quests(i).Requiere
+            If Quests(i).Valida And R <> 0 Then
+                Mal = (R < 1 Or R > MAX_QUESTS Or R = i)
+                If Not Mal Then Mal = Not Quests(R).Valida
+                If Mal Then
+                    Quests(i).Valida = False
+                    Quitada = True
+                    Call LogError("Quests.dat: QUEST" & i & " pide una mision que no vale y se ignora")
+                End If
+            End If
+        Next i
+    Loop While Quitada
 End Sub
 
 ' ---------------- ficha del personaje ----------------
@@ -201,6 +228,10 @@ Private Sub EnviarMision(ByVal UserIndex As Integer, ByVal n As Integer)
     If Id = 0 Then Exit Sub
 
     With Quests(Id)
+        If .MatarNpc = 0 And .LlevarObj = 0 Then
+            Objetivos = 1
+            Obj = "^Ve a ver a " & NombreNpcDat(.NpcEntrega) & "^0^1"
+        End If
         If .MatarNpc > 0 Then
             Objetivos = Objetivos + 1
             Obj = Obj & "^Matar: " & .MatarNombre & "^" & UserList(UserIndex).Misiones.Activa(n).Muertes & "^" & .MatarCant
@@ -268,7 +299,18 @@ End Sub
 
 ' ---------------- el NPC ----------------
 
-' 0 = nueva, 1 = en curso, 2 = lista para entregar, -1 = este NPC no tiene nada que decir de ella
+' Lo que impide aceptarla; vacio si nada
+Private Function Falta(ByVal UserIndex As Integer, ByVal Id As Integer) As String
+    With Quests(Id)
+        If .Requiere > 0 Then
+            If Not UserList(UserIndex).Misiones.Hecha(.Requiere) Then Falta = "terminar '" & Quests(.Requiere).Nombre & "'"
+        End If
+        If UserList(UserIndex).Stats.ELV < .Nivel Then Falta = Falta & IIf(Falta = "", "", " y ") & "llegar a nivel " & .Nivel
+    End With
+End Function
+
+' 0 = nueva, 1 = en curso, 2 = lista para entregar, 3 = bloqueada,
+' -1 = este NPC no tiene nada que decir de ella
 Private Function EstadoEnNpc(ByVal UserIndex As Integer, ByVal Id As Integer, ByVal NpcNum As Integer) As Integer
     Dim n As Integer
 
@@ -282,41 +324,49 @@ Private Function EstadoEnNpc(ByVal UserIndex As Integer, ByVal Id As Integer, By
             EstadoEnNpc = 1
         End If
     ElseIf Not UserList(UserIndex).Misiones.Hecha(Id) Then
-        If Quests(Id).NpcDa = NpcNum And UserList(UserIndex).Stats.ELV >= Quests(Id).Nivel Then EstadoEnNpc = 0
+        If Quests(Id).NpcDa = NpcNum Then EstadoEnNpc = IIf(Falta(UserIndex, Id) = "", 0, 3)
     End If
 End Function
 
-Private Function TieneAlgo(ByVal UserIndex As Integer, ByVal NpcNum As Integer) As Boolean
-    Dim i As Integer
+' Con solo misiones bloqueadas, un comerciante abre su tienda como siempre
+Private Function TieneAlgo(ByVal UserIndex As Integer, ByVal NpcNum As Integer, ByVal Comercia As Boolean) As Boolean
+    Dim i As Integer, E As Integer
     For i = 1 To NumQuests
-        If EstadoEnNpc(UserIndex, i, NpcNum) >= 0 Then
+        E = EstadoEnNpc(UserIndex, i, NpcNum)
+        If E >= 0 And Not (E = 3 And Comercia) Then
             TieneAlgo = True
             Exit Function
         End If
     Next i
 End Function
 
-Private Function Detalle(ByVal Id As Integer) As String
+Private Function Detalle(ByVal UserIndex As Integer, ByVal Id As Integer, ByVal Estado As Integer) As String
     Dim O As String, P As String
     With Quests(Id)
         If .MatarNpc > 0 Then O = "Matar " & .MatarCant & " x " & .MatarNombre
         If .LlevarObj > 0 Then O = O & IIf(O = "", "", " y ") & "Llevar " & .LlevarCant & " x " & .LlevarNombre
+        If O = "" Then
+            O = "Ir a hablar con " & NombreNpcDat(.NpcEntrega)
+        ElseIf .NpcEntrega <> .NpcDa Then
+            O = O & " y entregar a " & NombreNpcDat(.NpcEntrega)
+        End If
+        If Estado = 3 Then O = Falta(UserIndex, Id)
         If .Oro > 0 Then P = .Oro & " monedas de oro"
         If .Exp > 0 Then P = P & IIf(P = "", "", " y ") & .Exp & " de experiencia"
         Detalle = .Nombre & "^" & .Texto & "^" & O & "^" & P
     End With
 End Function
 
-' Lista para la ventana: primero las que se pueden entregar, luego las nuevas y las que van en curso
+' Lista para la ventana: las que se pueden entregar, las nuevas, las que van en curso y las bloqueadas
 Private Sub EnviarVentana(ByVal UserIndex As Integer, ByVal NpcIndex As Integer)
     Dim Orden As Variant
     Dim i As Integer
 
     Call SendData(ToIndex, UserIndex, 0, "MISC")
-    For Each Orden In Array(2, 0, 1)
+    For Each Orden In Array(2, 0, 1, 3)
         For i = 1 To NumQuests
             If EstadoEnNpc(UserIndex, i, Npclist(NpcIndex).Numero) = Orden Then _
-                Call SendData(ToIndex, UserIndex, 0, "MISQ" & i & "^" & Orden & "^" & Detalle(i))
+                Call SendData(ToIndex, UserIndex, 0, "MISQ" & i & "^" & Orden & "^" & Detalle(UserIndex, i, Orden))
         Next i
     Next
     Call SendData(ToIndex, UserIndex, 0, "MISV" & IIf(Npclist(NpcIndex).Comercia <> 0, 1, 0))
@@ -331,7 +381,7 @@ Public Function AccionConMision(ByVal UserIndex As Integer, ByVal Map As Integer
         If InMapBounds(Map, X, Y + 1) Then NpcIndex = MapData(Map, X, Y + 1).NpcIndex
     End If
     If NpcIndex = 0 Then Exit Function
-    If Not TieneAlgo(UserIndex, Npclist(NpcIndex).Numero) Then Exit Function
+    If Not TieneAlgo(UserIndex, Npclist(NpcIndex).Numero, Npclist(NpcIndex).Comercia <> 0) Then Exit Function
 
     AccionConMision = True
     UserList(UserIndex).Flags.TargetNpc = NpcIndex

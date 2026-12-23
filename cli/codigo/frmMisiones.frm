@@ -86,7 +86,7 @@ Option Explicit
 Private Const MAX_LISTA As Integer = 20
 
 Private Ids(MAX_LISTA) As Integer
-Private Estados(MAX_LISTA) As Integer       ' 0 nueva, 1 en curso, 2 para entregar
+Private Estados(MAX_LISTA) As Integer       ' 0 nueva, 1 en curso, 2 para entregar, 3 bloqueada
 Private Textos(MAX_LISTA) As String
 Private Objetivos(MAX_LISTA) As String
 Private Premios(MAX_LISTA) As String
@@ -122,7 +122,7 @@ Public Sub Agregar(ByVal Datos As String)
     Textos(n) = p(3)
     Objetivos(n) = p(4)
     Premios(n) = p(5)
-    lstMisiones.AddItem Choose(Estados(n) + 1, "Nueva:  ", "En curso:  ", "Entregar:  ") & p(2)
+    lstMisiones.AddItem Choose(Estados(n) + 1, "Nueva:  ", "En curso:  ", "Entregar:  ", "Bloqueada:  ") & p(2)
 End Sub
 
 Public Sub Mostrar(ByVal Comercia As Boolean)
@@ -143,9 +143,10 @@ Private Sub lstMisiones_Click()
     n = lstMisiones.ListIndex
     If n < 0 Then Exit Sub
     lblTexto.Caption = Textos(n)
-    lblObjetivo.Caption = "Objetivo: " & Objetivos(n)
+    lblTexto.ForeColor = IIf(Estados(n) = 3, &H808080, &HE6E6E6)
+    lblObjetivo.Caption = IIf(Estados(n) = 3, "Falta: ", "Objetivo: ") & Objetivos(n)
     lblPremio.Caption = "Premio: " & Premios(n)
-    imgAccion.Visible = (Estados(n) <> 1)
+    imgAccion.Visible = (Estados(n) = 0 Or Estados(n) = 2)
     If Estados(n) = 0 Then imgAccion.Picture = LoadPicture(Ruta("mis_aceptar"))
     If Estados(n) = 2 Then imgAccion.Picture = LoadPicture(Ruta("mis_entregar"))
 End Sub

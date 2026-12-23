@@ -350,7 +350,7 @@ Public Sub DibujarMarca(ByVal CharIndex As Long, ByVal X As Long, ByVal Y As Lon
 
     If Not ImagenBuscada Then CargarImagenes
     If Not Imagen(MarcaNpc(CharIndex)) Is Nothing Then
-        PintarImagen Imagen(MarcaNpc(CharIndex)), X - 16, Y - 6
+        PintarImagen Imagen(MarcaNpc(CharIndex)), X - 8, Y + 12
         Exit Sub
     End If
 
@@ -393,14 +393,14 @@ Private Sub CargarImagenes()
     Next i
 End Sub
 
-' Al doble de tamano y sin suavizar, para que se vea nitida
+' A su tamano, 16x18
 Private Sub PintarImagen(Textura As Direct3DTexture8, ByVal X As Long, ByVal Y As Long)
     Dim v(3) As TLVERTEX
     Dim i As Long
 
     For i = 0 To 3
-        v(i).X = X - 0.5 + (i And 1) * 32
-        v(i).Y = Y - 0.5 + (i \ 2) * 36
+        v(i).X = X - 0.5 + (i And 1) * 16
+        v(i).Y = Y - 0.5 + (i \ 2) * 18
         v(i).tu = (i And 1) * 0.5
         v(i).tv = (i \ 2) * 18 / 32
         v(i).rhw = 1

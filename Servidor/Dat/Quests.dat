@@ -1,9 +1,11 @@
 ' Misiones. Total = cuantas hay; cada una es [QUESTn].
 ' NpcDa / NpcEntrega: numero de NPC (157 = Organizador Quest, mapas 1 y 34)
 ' Matar = numero de criatura,cantidad      Llevar = numero de objeto,cantidad
+' Requiere = numero de la mision que hay que entregar antes
+' Sin Matar ni Llevar es ir a hablar con NpcEntrega (distinto de NpcDa)
 
 [INIT]
-Total=3
+Total=8
 
 [QUEST1]
 Nombre=Plaga de serpientes
@@ -35,3 +37,57 @@ Matar=504,3
 Llevar=43,2
 Oro=400
 Exp=800
+
+' ---- la historia: cada una abre la siguiente ----
+' 7 = Gobernador (Ullathorpe), 50 = Herrero de Nix, 48 = Herrero de Banderbill
+
+[QUEST4]
+Nombre=Bienvenida
+Texto=Nuevo por aqui? Ve a presentarte al Gobernador de Ullathorpe.
+NpcDa=157
+NpcEntrega=7
+Nivel=1
+Oro=50
+Exp=100
+
+[QUEST5]
+Nombre=El pueblo en peligro
+Texto=Los murcielagos no dejan dormir al pueblo. Espantalos.
+NpcDa=7
+NpcEntrega=7
+Nivel=1
+Requiere=4
+Matar=500,8
+Oro=300
+Exp=600
+
+[QUEST6]
+Nombre=Noticias para Nix
+Texto=Lleva mis noticias al Herrero de Nix. El sabra que hacer.
+NpcDa=7
+NpcEntrega=50
+Nivel=1
+Requiere=5
+Oro=150
+Exp=300
+
+[QUEST7]
+Nombre=El encargo del herrero
+Texto=Necesito agua limpia para templar el acero.
+NpcDa=50
+NpcEntrega=50
+Nivel=1
+Requiere=6
+Llevar=43,3
+Oro=300
+Exp=500
+
+[QUEST8]
+Nombre=Camino a Banderbill
+Texto=Mi colega de Banderbill espera esta carta. No tardes.
+NpcDa=50
+NpcEntrega=48
+Nivel=1
+Requiere=7
+Oro=500
+Exp=1000

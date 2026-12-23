@@ -97,6 +97,11 @@ def mision(n):
     if num(q.get("exp")):
         premio.append(f"{num(q.get('exp'))} de experiencia")
     lineas.append(f"| Premio | {' y '.join(premio)} |")
+    antes = num(q.get("requiere"))
+    if antes:
+        lineas.append(f"| Antes hay que terminar | {antes}. {QUESTS[f'QUEST{antes}']['nombre']} |")
+    if "matar" not in q and "llevar" not in q:
+        lineas.append(f"| Objetivo | Ir a hablar con {nombre_npc(entrega)} |")
 
     pistas = []
     if "matar" in q:
@@ -113,21 +118,24 @@ def mision(n):
                 pistas.append(f"- **{nombre_obj(obj)}** lo vende {nombre_npc(v)}: {sitios(v, 4, False)}.")
         else:
             pistas.append(f"- **{nombre_obj(obj)}**: ningún comerciante lo vende.")
+    if entrega != da:
+        pistas.append(f"- **{nombre_npc(entrega)}**: {sitios(entrega, 4, False)}.")
     if pistas:
-        lineas += ["", "**Dónde conseguirlo**", ""] + pistas
+        lineas += ["", "**Dónde ir**", ""] + pistas
     return lineas
 
 
 def main():
     total = num(QUESTS["INIT"]["total"])
     numeros = [n for n in range(1, total + 1) if f"QUEST{n}" in QUESTS]
-    dadores = sorted({num(QUESTS[f"QUEST{n}"]["npcda"]) for n in numeros})
+    dadores = list(dict.fromkeys(num(QUESTS[f"QUEST{n}"]["npcda"]) for n in numeros))
 
     doc = ["# Misiones de AOSpain", "",
            "<!-- Generado por Herramientas/generar_wiki.py: no editar a mano. -->", "",
            "## Cómo funcionan", "",
            "- Haz **doble clic** sobre un NPC de misiones estando a 3 casillas o menos.",
            "- Sobre su cabeza, **!** es que tiene una misión nueva y **?** que puedes entregarle una.",
+           "- Algunas misiones piden **terminar otra antes**: se ven como **Bloqueada** con lo que falta.",
            "- Puedes llevar **5 misiones** a la vez, y cada una se hace **una vez por personaje**.",
            "- Cumplir el objetivo no basta: hay que **entregarla** en el NPC.",
            "- Cuentan las criaturas que matas tú o tu mascota.",
