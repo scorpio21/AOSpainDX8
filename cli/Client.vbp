@@ -57,6 +57,7 @@ Form=codigo\Cuentas\frmCrearAccount.frm
 Form=codigo\Cuentas\frmCambiarPass.frm
 Form=codigo\Cuentas\frmRecuperarCuenta.frm
 Module=DrawPJenPicture; codigo\Cuentas\DrawPJenPicture.bas
+Module=modChispas; codigo\Cuentas\modChispas.bas
 Form=CODIGO\frmPasswd.frm
 Form=CODIGO\frmEntrenador.frm
 Form=CODIGO\frmSpawnList.frm

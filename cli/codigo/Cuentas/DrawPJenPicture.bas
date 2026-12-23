@@ -109,22 +109,36 @@ Sub RenderizarPJsCuentas()
 
     rColor = RGB(255, 215, 0)
 
+    ' El temporizador va al doble de ritmo para que las chispas se muevan suaves;
+    ' el personaje sigue animandose una de cada dos veces
+    Static Impar As Boolean
+    Dim Elegido As Boolean
+    Impar = Not Impar
+
     ' Reducimos la velocidad de la animación
-    ContadorAnim = ContadorAnim + 1
+    If Impar Then ContadorAnim = ContadorAnim + 1
 
     For i = 0 To 9
 
+        Elegido = (PJs(i).Active And frmCuent.nombre(i).Caption = PJClickeado And PJClickeado <> "")
+        ' sin elegir se repinta solo una de cada dos veces
+        If Impar Or Elegido Then
+
         frmCuent.PJ(i).Cls
+        If Elegido Then Call DibujarAura(frmCuent.PJ(i), False, PJs(i).Clase, PJs(i).GM = 1)
 
             ' Solo avanzamos el frame cada 4 ciclos
-            If ContadorAnim >= 4 Then
+            If Impar And ContadorAnim >= 4 Then
                 PJs(i).FrameIndex = PJs(i).FrameIndex + 2
             End If
             If PJs(i).Active Then
+            ' en la vuelta intermedia se repite el mismo fotograma
+            If Not Impar Then PJs(i).FrameIndex = PJs(i).FrameIndex - 1
             Call ActualizarDibujoPJ(i)
+            If Elegido Then Call DibujarAura(frmCuent.PJ(i), True, PJs(i).Clase, PJs(i).GM = 1)
             
 
-            If frmCuent.nombre(i).Caption = PJClickeado And PJClickeado <> "" Then
+            If Elegido Then
                 frmCuent.PJ(i).Line (0, 0)- _
                     (frmCuent.PJ(i).ScaleWidth - 1, frmCuent.PJ(i).ScaleHeight - 1), _
                     rColor, B
@@ -136,6 +150,8 @@ Sub RenderizarPJsCuentas()
 
         Else
             frmCuent.CP(i).Visible = True
+        End If
+
         End If
 
     Next i

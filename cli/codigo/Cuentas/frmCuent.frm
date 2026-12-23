@@ -25,7 +25,7 @@ Begin VB.Form frmCuent
    ScaleWidth      =   12015
    StartUpPosition =   2  'CenterScreen
    Begin VB.Timer AnimationTimer 
-      Interval        =   100
+      Interval        =   50
       Left            =   120
       Top             =   120
    End
