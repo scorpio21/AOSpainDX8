@@ -7,6 +7,7 @@ Private Declare Function IsWindowEnabled Lib "user32" (ByVal hWnd As Long) As Lo
 Private Declare Function SetWindowPos Lib "user32" (ByVal hWnd As Long, ByVal hWndInsertAfter As Long, _
     ByVal X As Long, ByVal Y As Long, ByVal cx As Long, ByVal cy As Long, ByVal wFlags As Long) As Long
 
+' Si al cortarse la conexion se cierran todas las ventanas, el aviso se vuelve a mostrar.
 Public Function MsgBox(ByVal Prompt As String, Optional ByVal Buttons As VbMsgBoxStyle = vbOKOnly, _
     Optional ByVal Title As String = "") As VbMsgBoxResult
 
@@ -29,6 +30,8 @@ Public Function MsgBox(ByVal Prompt As String, Optional ByVal Buttons As VbMsgBo
             Case Else: Title = "Aviso"
         End Select
     End If
+Otra:
+    On Error GoTo Clasico
     Set f = New frmMensaje
     Call f.Preparar(Prompt, Title, (Buttons And 7) = vbYesNo)
 
@@ -41,6 +44,7 @@ Public Function MsgBox(ByVal Prompt As String, Optional ByVal Buttons As VbMsgBo
         f.Show vbModal
         If Err.Number <> 0 Then GoTo Clasico
         MsgBox = f.Respuesta
+        If prgRun And Not f.Pulsado Then GoTo Otra
         Exit Function
     End If
 
@@ -66,7 +70,7 @@ Public Function MsgBox(ByVal Prompt As String, Optional ByVal Buttons As VbMsgBo
         Call EnableWindow(CLng(Ventana), 1)
     Next Ventana
     MsgBox = f.Respuesta
-    Unload f
+    If prgRun And Not f.Pulsado Then GoTo Otra
     Exit Function
 
 Clasico:

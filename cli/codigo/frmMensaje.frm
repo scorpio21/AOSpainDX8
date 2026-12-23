@@ -80,7 +80,8 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Respuesta As VbMsgBoxResult
-Public Contestado As Boolean
+Public Contestado As Boolean    ' ya no esta en pantalla
+Public Pulsado As Boolean       ' lo ha cerrado el jugador
 
 Private Const CARPETA As String = "\Graficos\Avisos\"
 Private Const ANCHO As Integer = 400
@@ -137,6 +138,7 @@ End Sub
 
 Private Sub Contestar(ByVal Que As VbMsgBoxResult)
     Respuesta = Que
+    Pulsado = True
     Unload Me
 End Sub
 
