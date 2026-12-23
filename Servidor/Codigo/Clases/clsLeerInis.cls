@@ -24,6 +24,7 @@ Public Enum tModoLeeIni
     MODO_API = 2        'Usa el viejo sistema de GetPrivateProfileString
 End Enum
 
+Public ConservarComillas As Boolean   ' como GetVar: solo quita las que rodean el valor
 Private mSecciones As Collection
 Private mArch As String
 Private mModo As tModoLeeIni
@@ -95,7 +96,11 @@ Do While Not EOF(ArchNum)
             
             'Malditos INIS, formato pedorrooooooo
             ClaveValor(LBound(ClaveValor)) = UCase(Trim(ClaveValor(LBound(ClaveValor))))
-            ClaveValor(UBound(ClaveValor)) = Replace(ClaveValor(UBound(ClaveValor)), """", "")
+            If ConservarComillas Then
+                ClaveValor(UBound(ClaveValor)) = SinComillasExteriores(ClaveValor(UBound(ClaveValor)))
+            Else
+                ClaveValor(UBound(ClaveValor)) = Replace(ClaveValor(UBound(ClaveValor)), """", "")
+            End If
             
             On Local Error Resume Next
             ColSeccion.Add ClaveValor(UBound(ClaveValor)), ClaveValor(LBound(ClaveValor))
@@ -115,6 +120,14 @@ Exit Sub
 hayerror:
 
 End Sub
+
+Private Function SinComillasExteriores(ByVal v As String) As String
+v = Trim$(v)
+If Len(v) > 1 Then
+    If Left$(v, 1) = """" And Right$(v, 1) = """" Then v = Mid$(v, 2, Len(v) - 2)
+End If
+SinComillasExteriores = v
+End Function
 
 Private Function DarValorCacheado(ByVal Secc As String, ByVal Clave As String) As String
 Dim Ret As String

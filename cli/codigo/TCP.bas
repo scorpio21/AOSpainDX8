@@ -471,7 +471,11 @@ Sub HandleData(ByVal Rdata As String)
             MapData(Val(ReadField(1, Rdata, 44)), Val(ReadField(2, Rdata, 44))).blocked = Val(ReadField(3, Rdata, 44))
             Exit Sub
         Case "TM"           ' >>>>> Play un MIDI :: TM
-            If Musica = 0 Then
+            If Musica <> 0 Then
+                ' apagada: se recuerda la cancion del mapa para cuando se active
+                If Val(ReadField(1, Right$(Rdata, Len(Rdata) - 2), 45)) <> 0 Then _
+                    CurMidi = Val(ReadField(1, Right$(Rdata, Len(Rdata) - 2), 45)) & ".mid"
+            Else
                 Rdata = Right$(Rdata, Len(Rdata) - 2)
                 If Val(ReadField(1, Rdata, 45)) <> 0 Then
                     'Stop_Midi
@@ -530,7 +534,12 @@ Sub HandleData(ByVal Rdata As String)
         Case "CFX"                  ' >>>>> Mostrar FX sobre Personaje :: CFX
             Rdata = Right$(Rdata, Len(Rdata) - 3)
             CharIndex = Val(ReadField(1, Rdata, 44))
-            Call SetCharacterFx(CharIndex, Val(ReadField(2, Rdata, 44)), Val(ReadField(3, Rdata, 44)))
+            If Not RetenerFx(CharIndex, Val(ReadField(2, Rdata, 44)), Val(ReadField(3, Rdata, 44))) Then _
+                Call SetCharacterFx(CharIndex, Val(ReadField(2, Rdata, 44)), Val(ReadField(3, Rdata, 44)))
+            Exit Sub
+        Case "PRY"                  ' >>>>> Estela de un hechizo :: PRY origen,destino,tipo
+            Rdata = Right$(Rdata, Len(Rdata) - 3)
+            Call LanzarEstela(Val(ReadField(1, Rdata, 44)), Val(ReadField(2, Rdata, 44)), Val(ReadField(3, Rdata, 44)))
             Exit Sub
         Case "AYM"                  ' >>>>> Pone Mensaje en Cola GM :: AYM
             Dim n As String, n2 As String

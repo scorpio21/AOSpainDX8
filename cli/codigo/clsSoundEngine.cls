@@ -873,8 +873,8 @@ Public Function Ambient_Stop() As Boolean
     If (Opciones.Ambient = 0) Or (Engine_Initialized = False) Then Exit Function
     
     If Not ambient_buffer Is Nothing Then ambient_buffer.Stop
-    'ambient_rain_int_buffer.Stop
-    'ambient_rain_buffer.Stop
+    If Not ambient_rain_buffer Is Nothing Then ambient_rain_buffer.Stop
+    If Not ambient_rain_int_buffer Is Nothing Then ambient_rain_int_buffer.Stop
     'ambient_fire_buffer.Stop
     
     play_fire = False
@@ -933,6 +933,7 @@ If Engine_Initialized Then
 
     If UserMap > 0 Then
         under_roof = bTecho
+        Call Lluvia_Sonar
         If MapExt Then
             mAmb = Ambient_Calculate
                 
@@ -1154,4 +1155,33 @@ intSound = MapInfo.Ambient
 
 End Function
 
+' Sonido de la lluvia: uno al aire libre y otro, mas apagado, bajo techo
+Private Sub Lluvia_Sonar()
+    Dim Toca As Boolean
 
+    On Error Resume Next
+    Toca = bRain And (Fx = 0)
+    If Toca And UserMap >= LBound(bLluvia) And UserMap <= UBound(bLluvia) Then Toca = (bLluvia(UserMap) <> 0)
+
+    Lluvia_Bucle ambient_rain_buffer, "lluviaout.wav", Toca And Not bTecho, -600
+    Lluvia_Bucle ambient_rain_int_buffer, "lluviain.wav", Toca And bTecho, -900
+End Sub
+
+Private Sub Lluvia_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo As String, ByVal Sonar As Boolean, ByVal Volumen As Long)
+    Dim d As DSBUFFERDESC
+
+    On Error Resume Next
+    If Buf Is Nothing Then
+        If Not Sonar Then Exit Sub
+        d.lFlags = DSBCAPS_CTRLVOLUME
+        Set Buf = DS.CreateSoundBufferFromFile(WavPath & Archivo, d)
+        If Buf Is Nothing Then Exit Sub
+        Buf.SetVolume Volumen
+    End If
+
+    If Sonar Then
+        If (Buf.GetStatus And DSBSTATUS_PLAYING) = 0 Then Buf.Play DSBPLAY_LOOPING
+    ElseIf (Buf.GetStatus And DSBSTATUS_PLAYING) <> 0 Then
+        Buf.Stop
+    End If
+End Sub

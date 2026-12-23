@@ -59,3 +59,19 @@ Function Sonando() As Boolean
     If Sound Is Nothing Then Sonando = False: Exit Function
     Sonando = Sound.Music_GetLoop
 End Function
+
+' AlternarMusica - Activa o desactiva la musica (tecla M y Opciones)
+Public Sub AlternarMusica()
+    If Musica = 0 Then
+        Stop_Midi   ' antes de deshabilitar: despues el motor ya no la para
+        Musica = 1
+        Opciones.sMusica = CONST_DESHABILITADA
+        Call AddtoRichTextBox(frmMain.RecTxt, "Musica desactivada.", 65, 190, 156, 0, 0)
+    Else
+        Musica = 0
+        Opciones.sMusica = CONST_MP3
+        If Len(CurMidi) = 0 Then CurMidi = MUS_Inicio
+        Call CargarMIDI(CurMidi)
+        Call AddtoRichTextBox(frmMain.RecTxt, "Musica activada.", 65, 190, 156, 0, 0)
+    End If
+End Sub

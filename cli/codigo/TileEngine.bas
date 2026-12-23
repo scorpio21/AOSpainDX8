@@ -1221,20 +1221,9 @@ Public Sub ClimaX()
     If UserEstado = 1 Then ' Or Zona = "DUNGEON" Then 'Esto del dungeon hay que buscar otra forma, no me gusta nada.
         Call CalculateRGB(160, 160, 160, 1)
     Else
-        Select Case DayStatus
-            'Ma�ana
-            Case 0
-                Call CalculateRGB(230, 200, 200, 255)
-            'MedioDia
-            Case 1
-                Call CalculateRGB(255, 255, 255, 255)
-            'Tarde
-            Case 2
-                Call CalculateRGB(200, 200, 200, 255)
-            'Noche
-            Case 3
-                Call CalculateRGB(165, 165, 165, 1)
-        End Select
+        Dim R As Byte, G As Byte, B As Byte
+        Call LuzDelAmbiente(R, G, B)
+        Call CalculateRGB(R, G, B, 255)
     End If
 End Sub
 
@@ -1242,26 +1231,10 @@ Public Sub CalculateRGB(r As Byte, g As Byte, b As Byte, A As Byte)
 Dim i As Byte
 
 With ColorClimax
-    If .r < r Then
-        .r = .r + 1
-    Else
-        .r = .r - 1
-    End If
-    If .b < b Then
-        .b = .b + 1
-    Else
-        .b = .b - 1
-    End If
-    If .g < g Then
-        .g = .g + 1
-    Else
-        .g = .g - 1
-    End If
-    If .A < A Then
-        .A = .A + 1
-    Else
-        .A = .A - 1
-    End If
+    .r = .r + Sgn(CInt(r) - .r)
+    .g = .g + Sgn(CInt(g) - .g)
+    .b = .b + Sgn(CInt(b) - .b)
+    .A = .A + Sgn(CInt(A) - .A)
     base_light = ARGB(.r, .g, .b, .A)
     For i = 0 To 3
         TechoColor(i) = base_light
@@ -1653,6 +1626,10 @@ On Error Resume Next
     End If
     
     
+    'Estelas de los hechizos (por debajo de los techos)
+    Call DibujarEstelas((minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _
+                        (minYOffset - TileBufferSize - minY) * TilePixelHeight + PixelOffsetY)
+
     'Draw blocked tiles and grid
     ScreenY = minYOffset - TileBufferSize
     For Y = minY To maxY
@@ -1671,6 +1648,11 @@ On Error Resume Next
     Next Y
     '*******************************************
         
+    'Lluvia
+    Call DibujarLluvia(frmMain.renderer.ScaleWidth, frmMain.renderer.ScaleHeight, _
+                       (minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _
+                       (minYOffset - TileBufferSize - minY) * TilePixelHeight + PixelOffsetY)
+
     'Clima**************************************
     Call ClimaX
     '*******************************************

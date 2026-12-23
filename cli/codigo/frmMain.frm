@@ -4,7 +4,7 @@ Object = "{33101C00-75C3-11CF-A8A0-444553540000}#1.0#0"; "CSWSK32.OCX"
 Object = "{48E59290-9880-11CF-9754-00AA00C00908}#1.0#0"; "MSINET.OCX"
 Begin VB.Form frmMain 
    BackColor       =   &H00000000&
-   BorderStyle     =   1  'Fixed Single
+   BorderStyle     =   0  'None
    Caption         =   "Argentum Online"
    ClientHeight    =   8625
    ClientLeft      =   390
@@ -113,6 +113,48 @@ Begin VB.Form frmMain
       TabIndex        =   2
       Top             =   -60
       Width           =   3585
+      Begin VB.Label lblMinimizar 
+         Alignment       =   2  'Center
+         BackStyle       =   0  'Transparent
+         Caption         =   "_"
+         BeginProperty Font 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H00E0E0E0&
+         Height          =   225
+         Left            =   2790
+         TabIndex        =   904
+         ToolTipText     =   "Minimizar"
+         Top             =   120
+         Width           =   240
+      End
+      Begin VB.Label lblCerrar 
+         Alignment       =   2  'Center
+         BackStyle       =   0  'Transparent
+         Caption         =   "X"
+         BeginProperty Font 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H00E0E0E0&
+         Height          =   225
+         Left            =   3060
+         TabIndex        =   901
+         ToolTipText     =   "Salir"
+         Top             =   120
+         Width           =   240
+      End
       Begin VB.CommandButton DespInv 
          Caption         =   "+"
          BeginProperty Font 
@@ -567,19 +609,6 @@ Begin VB.Form frmMain
       Top             =   1995
       Width           =   8205
    End
-   Begin VB.Menu mnuObj 
-      Caption         =   "Objeto"
-      Visible         =   0   'False
-      Begin VB.Menu mnuTirar 
-         Caption         =   "Tirar"
-      End
-      Begin VB.Menu mnuUsar 
-         Caption         =   "Usar"
-      End
-      Begin VB.Menu mnuDescripcion 
-         Caption         =   "Descripcion"
-      End
-   End
 End
 Attribute VB_Name = "frmMain"
 Attribute VB_GlobalNameSpace = False
@@ -818,13 +847,7 @@ If (Not SendTxt.Visible) And _
         
             Select Case KeyCode
                 Case vbKeyM:
-                    If Not Sonando() Then
-                        Musica = 0
-                        Play_Midi
-                    Else
-                        Musica = 1
-                        Stop_Midi
-                    End If
+                    Call AlternarMusica
                 Case vbKeyA:
                     Call AgarrarItem
                 Case vbKeyC:
@@ -890,18 +913,45 @@ Private Sub Form_Load()
     Me.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\fondo.jpg")
     PanelDer.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\panel.jpg")
     InvEqu.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\inventario.jpg")
+    lblMinimizar.ZOrder 0   ' por encima del rotulo del nombre
+    lblCerrar.ZOrder 0
     MainViewShp.Visible = False 'el marco del juego ya va dibujado en el fondo
     
-    'Los avisos de los botones los dibuja frmAviso, no Windows
+    'Los avisos los dibuja frmAviso, no Windows
     Dim Boton As Object
     For Each Boton In Image1
-        Boton.Tag = Boton.ToolTipText
-        Boton.ToolTipText = ""
+        GuardarAviso Boton
     Next
+    GuardarAviso lblMinimizar
+    GuardarAviso lblCerrar
+    GuardarAviso RecTxt
+    GuardarAviso SendTxt
 End Sub
 Private Sub renderer_Click()
     Form_Click
 End Sub
+
+' El juego se dibuja en renderer: su doble clic abre puertas, habla, comercia...
+Private Sub renderer_DblClick()
+    Form_DblClick
+End Sub
+' La ventana no tiene marco: se arrastra desde el fondo o desde la parte de arriba del panel
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = vbLeftButton Then Call Auto_Drag(Me.hwnd)
+End Sub
+
+Private Sub PanelDer_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = vbLeftButton And Y < 80 Then Call Auto_Drag(Me.hwnd)
+End Sub
+
+Private Sub lblMinimizar_Click()
+    Me.WindowState = vbMinimized
+End Sub
+
+Private Sub lblCerrar_Click()
+    Unload Me   ' lo mismo que la X de antes (Form_QueryUnload)
+End Sub
+
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
     MouseX = X
     MouseY = Y
@@ -1051,18 +1101,44 @@ Private Sub AvisoDeObjeto(ByVal Button As Integer, ByVal X As Single, ByVal Y As
 End Sub
 
 Private Sub Image1_MouseMove(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = 0 Then AvisoDeControl Image1(Index)
+End Sub
+
+Private Sub lblMinimizar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = 0 Then AvisoDeControl lblMinimizar
+End Sub
+
+Private Sub lblCerrar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = 0 Then AvisoDeControl lblCerrar
+End Sub
+
+Private Sub RecTxt_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = 0 Then AvisoDeControl RecTxt, True
+End Sub
+
+Private Sub SendTxt_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = 0 Then AvisoDeControl SendTxt, True
+End Sub
+
+Private Sub GuardarAviso(ByVal c As Object)
+    c.Tag = c.ToolTipText
+    c.ToolTipText = ""
+End Sub
+
+' El texto del aviso de cada control se guarda en su Tag (ver Form_Load)
+Private Sub AvisoDeControl(ByVal c As Object, Optional ByVal Debajo As Boolean = False)
     Dim Origen As tEsquina
     Dim Caja As Object
     Dim Izq As Long, Arr As Long
 
-    If Button <> 0 Or Len(Image1(Index).Tag) = 0 Then Exit Sub
-    Set Caja = Image1(Index).Container
+    If Len(c.Tag) = 0 Then Exit Sub
+    Set Caja = c.Container
     ClientToScreen Caja.hWnd, Origen
-    Izq = Origen.X + Me.ScaleX(Image1(Index).Left, Caja.ScaleMode, vbPixels)
-    Arr = Origen.Y + Me.ScaleY(Image1(Index).Top, Caja.ScaleMode, vbPixels)
-    frmAviso.Mostrar Me.hWnd, Image1(Index).Tag, Izq, Arr, _
-        Izq + Me.ScaleX(Image1(Index).Width, Caja.ScaleMode, vbPixels), _
-        Arr + Me.ScaleY(Image1(Index).Height, Caja.ScaleMode, vbPixels)
+    Izq = Origen.X + Me.ScaleX(c.Left, Caja.ScaleMode, vbPixels)
+    Arr = Origen.Y + Me.ScaleY(c.Top, Caja.ScaleMode, vbPixels)
+    frmAviso.Mostrar Me.hWnd, c.Tag, Izq, Arr, _
+        Izq + Me.ScaleX(c.Width, Caja.ScaleMode, vbPixels), _
+        Arr + Me.ScaleY(c.Height, Caja.ScaleMode, vbPixels), Debajo
 End Sub
 
 Private Sub picInv_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
@@ -1083,10 +1159,6 @@ Private Sub picInv_MouseUp(Button As Integer, Shift As Integer, X As Single, Y A
             bInvMod = True
     End Select
     If FueArrastre Then Exit Sub
-
-    If (Button = vbRightButton) And (ClicEnItemElegido(CInt(X), CInt(Y))) Then
-        PopupMenu mnuObj
-    End If
 
     Call ItemClick(CInt(X), CInt(Y))
 End Sub
@@ -1136,7 +1208,11 @@ Private Sub SendTxt_KeyUp(KeyCode As Integer, Shift As Integer)
                     j$ = MD5String(Right$(stxtbuffer, Len(stxtbuffer) - 8))
                     stxtbuffer = "/PASSWD " & j$
             End If
-            Call SendData(stxtbuffer)
+            If UCase$(Left$(stxtbuffer, 4)) = "/LUZ" Then
+                Call FijarLuz(Mid$(stxtbuffer, 5))  ' solo en este equipo
+            Else
+                Call SendData(stxtbuffer)
+            End If
     
        'Shout
         ElseIf Left$(stxtbuffer, 1) = "-" Then

@@ -16,6 +16,9 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 
 **Partículas**
 - Al meditar salen partículas según el nivel. Los efectos se definen en `cli/Init/particulas.ini`.
+- Los hechizos viajan hasta el objetivo dejando una estela de color según su tipo.
+- Cuando llueve se ve caer la lluvia, salvo bajo techo.
+- La luz cambia poco a poco según la hora del equipo (`/LUZ 22` para probar). En las mazmorras no cambia; su lista se genera con `Herramientas/generar_mazmorras.py`.
 
 **Inventario**
 - Arrastra un objeto a otra casilla para moverlo, o a la pantalla del juego para tirarlo.

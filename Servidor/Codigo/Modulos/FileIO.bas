@@ -1124,7 +1124,7 @@ For Map = 1 To NumMaps
                 
                 'Si el npc debe hacer respawn en la pos
                 'original la guardamos
-                If val(GetVar(npcfile, "NPC" & MapData(Map, X, Y).NpcIndex, "PosOrig")) = 1 Then
+                If val(DatosNpc(npcfile).DarValor("NPC" & MapData(Map, X, Y).NpcIndex, "PosOrig")) = 1 Then
                     MapData(Map, X, Y).NpcIndex = OpenNPC(MapData(Map, X, Y).NpcIndex)
                     Npclist(MapData(Map, X, Y).NpcIndex).Orig.Map = Map
                     Npclist(MapData(Map, X, Y).NpcIndex).Orig.X = X
@@ -1445,7 +1445,7 @@ For Map = 1 To NumMaps
                 
                 'Si el npc debe hacer respawn en la pos
                 'original la guardamos
-                If val(GetVar(npcfile, "NPC" & MapData(Map, X, Y).NpcIndex, "PosOrig")) = 1 Then
+                If val(DatosNpc(npcfile).DarValor("NPC" & MapData(Map, X, Y).NpcIndex, "PosOrig")) = 1 Then
                     MapData(Map, X, Y).NpcIndex = OpenNPC(MapData(Map, X, Y).NpcIndex)
                     Npclist(MapData(Map, X, Y).NpcIndex).Orig.Map = Map
                     Npclist(MapData(Map, X, Y).NpcIndex).Orig.X = X

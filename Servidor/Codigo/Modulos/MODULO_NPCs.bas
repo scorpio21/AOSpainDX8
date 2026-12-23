@@ -671,10 +671,28 @@ End Sub
 
 
 
+' NPCs.dat y NPCs-HOSTILES.dat se leen una vez y se consultan en memoria: al
+' arrancar se crean miles de criaturas. Si el archivo cambia, se vuelve a leer.
+Public Function DatosNpc(ByVal Archivo As String) As clsLeerInis
+    Static Datos(0 To 1) As clsLeerInis
+    Static Fechas(0 To 1) As Date
+    Dim i As Integer
+
+    If InStr(1, Archivo, "HOSTILES", vbTextCompare) > 0 Then i = 1
+    If Datos(i) Is Nothing Or Fechas(i) <> FileDateTime(Archivo) Then
+        Set Datos(i) = New clsLeerInis
+        Datos(i).ConservarComillas = True
+        Datos(i).Abrir Archivo
+        Fechas(i) = FileDateTime(Archivo)
+    End If
+    Set DatosNpc = Datos(i)
+End Function
+
 Function OpenNPC(ByVal NpcNumber As Integer, Optional ByVal Respawn = True) As Integer
 
 Dim NpcIndex As Integer
 Dim npcfile As String
+Dim Dat As clsLeerInis
 
 If NpcNumber > 499 Then
         npcfile = DatPath & "NPCs-HOSTILES.dat"
@@ -682,6 +700,8 @@ Else
         npcfile = DatPath & "NPCs.dat"
 End If
 
+
+Set Dat = DatosNpc(npcfile)
 
 NpcIndex = NextOpenNPC
 
@@ -691,117 +711,117 @@ If NpcIndex > MAXNPCS Then 'Limite de npcs
 End If
 
 Npclist(NpcIndex).Numero = NpcNumber
-Npclist(NpcIndex).Name = GetVar(npcfile, "NPC" & NpcNumber, "Name")
-Npclist(NpcIndex).Desc = GetVar(npcfile, "NPC" & NpcNumber, "Desc")
+Npclist(NpcIndex).Name = Dat.DarValor("NPC" & NpcNumber, "Name")
+Npclist(NpcIndex).Desc = Dat.DarValor("NPC" & NpcNumber, "Desc")
 
-Npclist(NpcIndex).Movement = val(GetVar(npcfile, "NPC" & NpcNumber, "Movement"))
+Npclist(NpcIndex).Movement = val(Dat.DarValor("NPC" & NpcNumber, "Movement"))
 Npclist(NpcIndex).Flags.OldMovement = Npclist(NpcIndex).Movement
 
-Npclist(NpcIndex).Flags.AguaValida = val(GetVar(npcfile, "NPC" & NpcNumber, "AguaValida"))
-Npclist(NpcIndex).Flags.TierraInvalida = val(GetVar(npcfile, "NPC" & NpcNumber, "TierraInValida"))
-Npclist(NpcIndex).Flags.Faccion = val(GetVar(npcfile, "NPC" & NpcNumber, "Faccion"))
+Npclist(NpcIndex).Flags.AguaValida = val(Dat.DarValor("NPC" & NpcNumber, "AguaValida"))
+Npclist(NpcIndex).Flags.TierraInvalida = val(Dat.DarValor("NPC" & NpcNumber, "TierraInValida"))
+Npclist(NpcIndex).Flags.Faccion = val(Dat.DarValor("NPC" & NpcNumber, "Faccion"))
 
-Npclist(NpcIndex).NPCtype = val(GetVar(npcfile, "NPC" & NpcNumber, "NpcType"))
+Npclist(NpcIndex).NPCtype = val(Dat.DarValor("NPC" & NpcNumber, "NpcType"))
 
-Npclist(NpcIndex).Char.Body = val(GetVar(npcfile, "NPC" & NpcNumber, "Body"))
-Npclist(NpcIndex).Char.Head = val(GetVar(npcfile, "NPC" & NpcNumber, "Head"))
-Npclist(NpcIndex).Char.Heading = val(GetVar(npcfile, "NPC" & NpcNumber, "Heading"))
+Npclist(NpcIndex).Char.Body = val(Dat.DarValor("NPC" & NpcNumber, "Body"))
+Npclist(NpcIndex).Char.Head = val(Dat.DarValor("NPC" & NpcNumber, "Head"))
+Npclist(NpcIndex).Char.Heading = val(Dat.DarValor("NPC" & NpcNumber, "Heading"))
 
-Npclist(NpcIndex).Attackable = val(GetVar(npcfile, "NPC" & NpcNumber, "Attackable"))
-Npclist(NpcIndex).Comercia = val(GetVar(npcfile, "NPC" & NpcNumber, "Comercia"))
-Npclist(NpcIndex).Hostile = val(GetVar(npcfile, "NPC" & NpcNumber, "Hostile"))
+Npclist(NpcIndex).Attackable = val(Dat.DarValor("NPC" & NpcNumber, "Attackable"))
+Npclist(NpcIndex).Comercia = val(Dat.DarValor("NPC" & NpcNumber, "Comercia"))
+Npclist(NpcIndex).Hostile = val(Dat.DarValor("NPC" & NpcNumber, "Hostile"))
 Npclist(NpcIndex).Flags.OldHostil = Npclist(NpcIndex).Hostile
 
-Npclist(NpcIndex).GiveEXP = val(GetVar(npcfile, "NPC" & NpcNumber, "GiveEXP"))
+Npclist(NpcIndex).GiveEXP = val(Dat.DarValor("NPC" & NpcNumber, "GiveEXP"))
 
-Npclist(NpcIndex).Veneno = val(GetVar(npcfile, "NPC" & NpcNumber, "Veneno"))
+Npclist(NpcIndex).Veneno = val(Dat.DarValor("NPC" & NpcNumber, "Veneno"))
 
-Npclist(NpcIndex).Flags.Domable = val(GetVar(npcfile, "NPC" & NpcNumber, "Domable"))
-
-
-Npclist(NpcIndex).GiveGLD = val(GetVar(npcfile, "NPC" & NpcNumber, "GiveGLD"))
-
-Npclist(NpcIndex).PoderAtaque = val(GetVar(npcfile, "NPC" & NpcNumber, "PoderAtaque"))
-Npclist(NpcIndex).PoderEvasion = val(GetVar(npcfile, "NPC" & NpcNumber, "PoderEvasion"))
-
-Npclist(NpcIndex).InvReSpawn = val(GetVar(npcfile, "NPC" & NpcNumber, "InvReSpawn"))
+Npclist(NpcIndex).Flags.Domable = val(Dat.DarValor("NPC" & NpcNumber, "Domable"))
 
 
-Npclist(NpcIndex).Stats.MaxHP = val(GetVar(npcfile, "NPC" & NpcNumber, "MaxHP"))
-Npclist(NpcIndex).Stats.MinHP = val(GetVar(npcfile, "NPC" & NpcNumber, "MinHP"))
-Npclist(NpcIndex).Stats.MaxHIT = val(GetVar(npcfile, "NPC" & NpcNumber, "MaxHIT"))
-Npclist(NpcIndex).Stats.MinHIT = val(GetVar(npcfile, "NPC" & NpcNumber, "MinHIT"))
-Npclist(NpcIndex).Stats.Def = val(GetVar(npcfile, "NPC" & NpcNumber, "DEF"))
-Npclist(NpcIndex).Stats.Alineacion = val(GetVar(npcfile, "NPC" & NpcNumber, "Alineacion"))
-Npclist(NpcIndex).Stats.ImpactRate = val(GetVar(npcfile, "NPC" & NpcNumber, "ImpactRate"))
+Npclist(NpcIndex).GiveGLD = val(Dat.DarValor("NPC" & NpcNumber, "GiveGLD"))
+
+Npclist(NpcIndex).PoderAtaque = val(Dat.DarValor("NPC" & NpcNumber, "PoderAtaque"))
+Npclist(NpcIndex).PoderEvasion = val(Dat.DarValor("NPC" & NpcNumber, "PoderEvasion"))
+
+Npclist(NpcIndex).InvReSpawn = val(Dat.DarValor("NPC" & NpcNumber, "InvReSpawn"))
+
+
+Npclist(NpcIndex).Stats.MaxHP = val(Dat.DarValor("NPC" & NpcNumber, "MaxHP"))
+Npclist(NpcIndex).Stats.MinHP = val(Dat.DarValor("NPC" & NpcNumber, "MinHP"))
+Npclist(NpcIndex).Stats.MaxHIT = val(Dat.DarValor("NPC" & NpcNumber, "MaxHIT"))
+Npclist(NpcIndex).Stats.MinHIT = val(Dat.DarValor("NPC" & NpcNumber, "MinHIT"))
+Npclist(NpcIndex).Stats.Def = val(Dat.DarValor("NPC" & NpcNumber, "DEF"))
+Npclist(NpcIndex).Stats.Alineacion = val(Dat.DarValor("NPC" & NpcNumber, "Alineacion"))
+Npclist(NpcIndex).Stats.ImpactRate = val(Dat.DarValor("NPC" & NpcNumber, "ImpactRate"))
 
 
 Dim LoopC As Integer
 Dim ln As String
-Npclist(NpcIndex).Invent.NroItems = val(GetVar(npcfile, "NPC" & NpcNumber, "NROITEMS"))
+Npclist(NpcIndex).Invent.NroItems = val(Dat.DarValor("NPC" & NpcNumber, "NROITEMS"))
 For LoopC = 1 To Npclist(NpcIndex).Invent.NroItems
-    ln = GetVar(npcfile, "NPC" & NpcNumber, "Obj" & LoopC)
+    ln = Dat.DarValor("NPC" & NpcNumber, "Obj" & LoopC)
     Npclist(NpcIndex).Invent.Object(LoopC).ObjIndex = val(ReadField(1, ln, 45))
     Npclist(NpcIndex).Invent.Object(LoopC).Amount = val(ReadField(2, ln, 45))
 Next LoopC
 
-Npclist(NpcIndex).Flags.LanzaSpells = val(GetVar(npcfile, "NPC" & NpcNumber, "LanzaSpells"))
+Npclist(NpcIndex).Flags.LanzaSpells = val(Dat.DarValor("NPC" & NpcNumber, "LanzaSpells"))
 If Npclist(NpcIndex).Flags.LanzaSpells > 0 Then ReDim Npclist(NpcIndex).Spells(1 To Npclist(NpcIndex).Flags.LanzaSpells)
 For LoopC = 1 To Npclist(NpcIndex).Flags.LanzaSpells
-    Npclist(NpcIndex).Spells(LoopC) = val(GetVar(npcfile, "NPC" & NpcNumber, "Sp" & LoopC))
+    Npclist(NpcIndex).Spells(LoopC) = val(Dat.DarValor("NPC" & NpcNumber, "Sp" & LoopC))
 Next LoopC
 
 
 If Npclist(NpcIndex).NPCtype = NPCTYPE_ENTRENADOR Then
-    Npclist(NpcIndex).NroCriaturas = val(GetVar(npcfile, "NPC" & NpcNumber, "NroCriaturas"))
+    Npclist(NpcIndex).NroCriaturas = val(Dat.DarValor("NPC" & NpcNumber, "NroCriaturas"))
     ReDim Npclist(NpcIndex).Criaturas(1 To Npclist(NpcIndex).NroCriaturas) As tCriaturasEntrenador
     For LoopC = 1 To Npclist(NpcIndex).NroCriaturas
-        Npclist(NpcIndex).Criaturas(LoopC).NpcIndex = GetVar(npcfile, "NPC" & NpcNumber, "CI" & LoopC)
-        Npclist(NpcIndex).Criaturas(LoopC).NpcName = GetVar(npcfile, "NPC" & NpcNumber, "CN" & LoopC)
+        Npclist(NpcIndex).Criaturas(LoopC).NpcIndex = Dat.DarValor("NPC" & NpcNumber, "CI" & LoopC)
+        Npclist(NpcIndex).Criaturas(LoopC).NpcName = Dat.DarValor("NPC" & NpcNumber, "CN" & LoopC)
     Next LoopC
 End If
 
 
-Npclist(NpcIndex).Inflacion = val(GetVar(npcfile, "NPC" & NpcNumber, "Inflacion"))
+Npclist(NpcIndex).Inflacion = val(Dat.DarValor("NPC" & NpcNumber, "Inflacion"))
 
 Npclist(NpcIndex).Flags.NPCActive = True
 Npclist(NpcIndex).Flags.UseAINow = False
 
 If Respawn Then
-    Npclist(NpcIndex).Flags.Respawn = val(GetVar(npcfile, "NPC" & NpcNumber, "ReSpawn"))
+    Npclist(NpcIndex).Flags.Respawn = val(Dat.DarValor("NPC" & NpcNumber, "ReSpawn"))
 Else
     Npclist(NpcIndex).Flags.Respawn = 1
 End If
 
-Npclist(NpcIndex).Flags.BackUp = val(GetVar(npcfile, "NPC" & NpcNumber, "BackUp"))
-Npclist(NpcIndex).Flags.RespawnOrigPos = val(GetVar(npcfile, "NPC" & NpcNumber, "OrigPos"))
-Npclist(NpcIndex).Flags.AfectaParalisis = val(GetVar(npcfile, "NPC" & NpcNumber, "AfectaParalisis"))
-Npclist(NpcIndex).Flags.GolpeExacto = val(GetVar(npcfile, "NPC" & NpcNumber, "GolpeExacto"))
+Npclist(NpcIndex).Flags.BackUp = val(Dat.DarValor("NPC" & NpcNumber, "BackUp"))
+Npclist(NpcIndex).Flags.RespawnOrigPos = val(Dat.DarValor("NPC" & NpcNumber, "OrigPos"))
+Npclist(NpcIndex).Flags.AfectaParalisis = val(Dat.DarValor("NPC" & NpcNumber, "AfectaParalisis"))
+Npclist(NpcIndex).Flags.GolpeExacto = val(Dat.DarValor("NPC" & NpcNumber, "GolpeExacto"))
 
 
-Npclist(NpcIndex).Flags.Snd1 = val(GetVar(npcfile, "NPC" & NpcNumber, "Snd1"))
-Npclist(NpcIndex).Flags.Snd2 = val(GetVar(npcfile, "NPC" & NpcNumber, "Snd2"))
-Npclist(NpcIndex).Flags.Snd3 = val(GetVar(npcfile, "NPC" & NpcNumber, "Snd3"))
-Npclist(NpcIndex).Flags.Snd4 = val(GetVar(npcfile, "NPC" & NpcNumber, "Snd4"))
+Npclist(NpcIndex).Flags.Snd1 = val(Dat.DarValor("NPC" & NpcNumber, "Snd1"))
+Npclist(NpcIndex).Flags.Snd2 = val(Dat.DarValor("NPC" & NpcNumber, "Snd2"))
+Npclist(NpcIndex).Flags.Snd3 = val(Dat.DarValor("NPC" & NpcNumber, "Snd3"))
+Npclist(NpcIndex).Flags.Snd4 = val(Dat.DarValor("NPC" & NpcNumber, "Snd4"))
 
 '<<<<<<<<<<<<<< Expresiones >>>>>>>>>>>>>>>>
 
 Dim aux As String
-aux = GetVar(npcfile, "NPC" & NpcNumber, "NROEXP")
+aux = Dat.DarValor("NPC" & NpcNumber, "NROEXP")
 If aux = "" Then
     Npclist(NpcIndex).NroExpresiones = 0
 Else
     Npclist(NpcIndex).NroExpresiones = val(aux)
     ReDim Npclist(NpcIndex).Expresiones(1 To Npclist(NpcIndex).NroExpresiones) As String
     For LoopC = 1 To Npclist(NpcIndex).NroExpresiones
-        Npclist(NpcIndex).Expresiones(LoopC) = GetVar(npcfile, "NPC" & NpcNumber, "Exp" & LoopC)
+        Npclist(NpcIndex).Expresiones(LoopC) = Dat.DarValor("NPC" & NpcNumber, "Exp" & LoopC)
     Next LoopC
 End If
 
 '<<<<<<<<<<<<<< Expresiones >>>>>>>>>>>>>>>>
 
 'Tipo de items con los que comercia
-Npclist(NpcIndex).TipoItems = val(GetVar(npcfile, "NPC" & NpcNumber, "TipoItems"))
+Npclist(NpcIndex).TipoItems = val(Dat.DarValor("NPC" & NpcNumber, "TipoItems"))
 
 'Update contadores de NPCs
 If NpcIndex > LastNPC Then LastNPC = NpcIndex

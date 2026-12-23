@@ -39,6 +39,7 @@ If Npclist(NpcIndex).CanAttack = 0 Then Exit Sub
 If UserList(UserIndex).Flags.Invisible = 1 Then Exit Sub
 
 Npclist(NpcIndex).CanAttack = 0
+Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "PRY" & Npclist(NpcIndex).Char.CharIndex & "," & UserList(UserIndex).Char.CharIndex & "," & TipoEstela(Spell))
 Dim daño As Integer
 Dim resist As Integer
 
@@ -581,6 +582,17 @@ ElseIf Hechizos(hIndex).SubeHP = 2 Then
 End If
 
 End Sub
+' Color de la estela en el cliente: 1 curacion, 2 dano, 3 paralisis, 4 veneno, 0 otros
+Private Function TipoEstela(ByVal H As Integer) As Integer
+    If Hechizos(H).Paraliza = 1 Then
+        TipoEstela = 3
+    ElseIf Hechizos(H).Envenena = 1 Then
+        TipoEstela = 4
+    ElseIf Hechizos(H).SubeHP = 1 Or Hechizos(H).SubeHP = 2 Then
+        TipoEstela = Hechizos(H).SubeHP
+    End If
+End Function
+
 Sub InfoHechizo(ByVal UserIndex As Integer)
 
 
@@ -590,6 +602,13 @@ Sub InfoHechizo(ByVal UserIndex As Integer)
     
     Call DecirPalabrasMagicas(Hechizos(H).PalabrasMagicas, UserIndex)
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & Hechizos(H).WAV)
+    
+    'La estela va antes que el CFX: el cliente muestra el efecto cuando llega
+    If UserList(UserIndex).Flags.TargetUser > 0 Then
+        Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "PRY" & UserList(UserIndex).Char.CharIndex & "," & UserList(UserList(UserIndex).Flags.TargetUser).Char.CharIndex & "," & TipoEstela(H))
+    ElseIf UserList(UserIndex).Flags.TargetNpc > 0 Then
+        Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "PRY" & UserList(UserIndex).Char.CharIndex & "," & Npclist(UserList(UserIndex).Flags.TargetNpc).Char.CharIndex & "," & TipoEstela(H))
+    End If
     
     If UserList(UserIndex).Flags.TargetUser > 0 Then
         Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "CFX" & UserList(UserList(UserIndex).Flags.TargetUser).Char.CharIndex & "," & Hechizos(H).FXgrh & "," & Hechizos(H).loops)

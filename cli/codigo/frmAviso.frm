@@ -59,7 +59,7 @@ Private Dueno As Long
 Private Actual As String
 
 ' Texto: lineas separadas por vbLf; la primera es el titulo. La zona va en pixeles de pantalla.
-Public Sub Mostrar(ByVal hWndDueno As Long, ByVal Texto As String, ByVal Izq As Long, ByVal Arr As Long, ByVal Der As Long, ByVal Aba As Long)
+Public Sub Mostrar(ByVal hWndDueno As Long, ByVal Texto As String, ByVal Izq As Long, ByVal Arr As Long, ByVal Der As Long, ByVal Aba As Long, Optional ByVal Debajo As Boolean = False)
     Dim Lineas() As String
     Dim i As Long, Ancho As Long, Alto As Long, Fila As Long
     Dim X As Long, Y As Long, p As Long
@@ -119,6 +119,10 @@ Public Sub Mostrar(ByVal hWndDueno As Long, ByVal Texto As String, ByVal Izq As 
     X = Izq - Ancho - 6
     If X < 0 Then X = Der + 6
     Y = Arr
+    If Debajo Then   ' para las cajas anchas, como la de mensajes
+        X = Izq + 8
+        Y = Aba + 4
+    End If
     If Y + Alto > Screen.Height \ Screen.TwipsPerPixelY Then Y = Screen.Height \ Screen.TwipsPerPixelY - Alto
     SetWindowLong Me.hWnd, GWL_HWNDPARENT, Dueno
     SetWindowPos Me.hWnd, 0, X, Y, Ancho, Alto, SWP_NOACTIVATE Or SWP_SHOWWINDOW

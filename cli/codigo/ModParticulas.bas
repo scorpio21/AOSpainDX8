@@ -3,6 +3,12 @@ Attribute VB_Name = "ModParticulas"
 ' El motor que los mueve y dibuja esta en TileEngine.bas.
 Option Explicit
 
+' Lluvia: gotas sueltas por toda la pantalla (un grupo de particulas solo cubre una casilla)
+Private Const GOTAS As Long = 90
+Private Const GRH_GOTA As Long = 32029   ' trazo vertical (particulas.ini)
+Private GotaX(1 To GOTAS) As Single, GotaY(1 To GOTAS) As Single, GotaV(1 To GOTAS) As Single
+Private LluviaAntes As Long
+
 Private Type tEfecto
     Cantidad As Long
     Graficos() As Long
@@ -150,3 +156,55 @@ Public Sub ParticulasSegunFx(ByVal CharIndex As Integer, ByVal Fx As Long, ByVal
     ' Las particulas sustituyen al dibujo antiguo; si no se cargaron, se deja
     If Efecto <= TotalEfectos Then charlist(CharIndex).FxIndex = 0
 End Sub
+
+' Se llama en cada cuadro, por encima del mapa. En mapas sin lluvia no dibuja; estando bajo
+' techo llueve fuera, pero no sobre las casillas cubiertas.
+' BaseX/BaseY: lo que hay que sumar a un pixel del mapa para tener el de pantalla
+Public Sub DibujarLluvia(ByVal Ancho As Long, ByVal Alto As Long, ByVal BaseX As Long, ByVal BaseY As Long)
+    Dim i As Long, Ahora As Long, Paso As Long
+    Dim c(0 To 3) As Long
+
+    If Not bRain Or GrhCount < GRH_GOTA Then Exit Sub
+    If UserMap >= LBound(bLluvia) And UserMap <= UBound(bLluvia) Then
+        If bLluvia(UserMap) = 0 Then Exit Sub
+    End If
+
+    Ahora = GetTickCount
+    Paso = Ahora - LluviaAntes
+    LluviaAntes = Ahora
+    If Paso < 0 Or Paso > 200 Then   ' acaba de empezar: repartir por toda la pantalla
+        For i = 1 To GOTAS
+            GotaX(i) = Rnd * (Ancho + 120)
+            GotaY(i) = Rnd * Alto
+            GotaV(i) = 0.25 + Rnd * 0.15   ' pixeles por milisegundo
+        Next i
+        Paso = 0
+    End If
+
+    For i = 0 To 3
+        c(i) = D3DColorARGB(255, 150, 175, 235)
+    Next i
+
+    For i = 1 To GOTAS
+        GotaY(i) = GotaY(i) + GotaV(i) * Paso
+        GotaX(i) = GotaX(i) - GotaV(i) * Paso * 0.18   ' un poco de viento
+        If GotaY(i) > Alto Then
+            GotaY(i) = -30
+            GotaX(i) = Rnd * (Ancho + 120)
+        End If
+        If Not bTecho Then
+            Call DDrawTransGrhIndextoSurface(GRH_GOTA, GotaX(i), GotaY(i), 0, c(), True)
+        ElseIf Not Cubierta(Int((GotaX(i) + 6 - BaseX) / 32), Int((GotaY(i) + 25 - BaseY) / 32)) Then
+            Call DDrawTransGrhIndextoSurface(GRH_GOTA, GotaX(i), GotaY(i), 0, c(), True)
+        End If
+    Next i
+End Sub
+
+' Casilla bajo techo (los mismos triggers que ponen bTecho)
+Private Function Cubierta(ByVal X As Long, ByVal Y As Long) As Boolean
+    If X < LBound(MapData, 1) Or X > UBound(MapData, 1) Then Exit Function
+    If Y < LBound(MapData, 2) Or Y > UBound(MapData, 2) Then Exit Function
+    Select Case MapData(X, Y).trigger
+        Case 1, 2, 4: Cubierta = True
+    End Select
+End Function

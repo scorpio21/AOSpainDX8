@@ -1176,6 +1176,7 @@ AddtoRichTextBox frmCargando.status, "Hecho", , , , 1
     Opciones.Ambient = 1
     Opciones.AmbientVol = -500
     Opciones.InvertirSonido = 0
+    Opciones.BaseTecho = 255    ' opacidad del techo estando fuera (0 = invisible)
     
     Set Sound = New clsSoundEngine  ' Inicializar motor audio DX8
     

@@ -124,19 +124,8 @@ Call PlayWaveDS(SND_WAV_CLICK)
 
 Select Case Index
     Case 0
-        If Musica = 0 Then
-            Musica = 1
-            Opciones.sMusica = CONST_DESHABILITADA
-            command1(0).Caption = "Musica Desactivada"
-            Stop_Midi
-        Else
-            Musica = 0
-            Opciones.sMusica = CONST_MP3
-            command1(0).Caption = "Musica Activada"
-            Call CargarMIDI(DirMidi & "2.mid")
-            Play_Midi
-            
-        End If
+        Call AlternarMusica
+        command1(0).Caption = IIf(Musica = 0, "Musica Activada", "Musica Desactivada")
     Case 1
     
         If Fx = 0 Then
