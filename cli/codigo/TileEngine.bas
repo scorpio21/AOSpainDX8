@@ -771,26 +771,12 @@ Private Function EstaPCarea(ByVal CharIndex As Integer) As Boolean
 End Function
 
 Sub DoPasosFx(ByVal CharIndex As Integer)
-Static TerrenoDePaso As TipoPaso
-
     With charlist(CharIndex)
         If Not UserNavegando Then
             If Not .Muerto And EstaPCarea(CharIndex) And (.priv = 0 Or .priv > 5) Then
                 .pie = Not .pie
                     
-                    If Not Char_Big_Get(CharIndex) Then
-                        TerrenoDePaso = GetTerrenoDePaso(.Pos.X, .Pos.Y)
-                    ElseIf UserMontando = True Then
-                        TerrenoDePaso = GetTerrenoDePaso(.Pos.X, .Pos.Y)
-                    Else
-                        TerrenoDePaso = CONST_PESADO
-                    End If
-                    
-                    If .pie = 0 Then
-                        Call Sound.Sound_Play(SND_PASOS1, , Sound.Calculate_Volume(.Pos.X, .Pos.Y) - 500, Sound.Calculate_Pan(.Pos.X, .Pos.Y))
-                    Else
-                        Call Sound.Sound_Play(SND_PASOS2, , Sound.Calculate_Volume(.Pos.X, .Pos.Y) - 500, Sound.Calculate_Pan(.Pos.X, .Pos.Y))
-                    End If
+                    Call SonarPaso(.Pos.X, .Pos.Y, Char_Big_Get(CharIndex), .pie)
             End If
         Else
     ' TODO : Actually we would have to check if the CharIndex char is in the water or not....
@@ -799,22 +785,6 @@ Static TerrenoDePaso As TipoPaso
     End With
 End Sub
 
-Private Function GetTerrenoDePaso(ByVal X As Byte, ByVal Y As Byte) As TipoPaso
-    With MapData(X, Y).Graphic(1)
-        If .GrhIndex >= 6000 And .GrhIndex <= 6307 Then
-            GetTerrenoDePaso = CONST_BOSQUE
-            Exit Function
-        ElseIf .GrhIndex >= 7501 And .GrhIndex <= 7507 Or .GrhIndex >= 7508 And .GrhIndex <= 2508 Then
-            GetTerrenoDePaso = CONST_DUNGEON
-            Exit Function
-        'ElseIf (TerrainFileNum >= 5000 And TerrainFileNum <= 5004) Then
-        '    GetTerrenoDePaso = CONST_NIEVE
-        '    Exit Function
-        Else
-            GetTerrenoDePaso = CONST_PISO
-        End If
-    End With
-End Function
 
 Public Function Char_Big_Get(ByVal CharIndex As Integer) As Boolean
 '*****************************************************************
@@ -2373,6 +2343,7 @@ On Error GoTo 0
     frmCargando.Refresh
     Call frmCargando.progresoConDelay(25)
     Call CargarParticulas
+    Call CargarTerrenos
     frmCargando.status.Text = "Cargando Minimapa...."
     frmCargando.Refresh
     Call frmCargando.progresoConDelay(30)

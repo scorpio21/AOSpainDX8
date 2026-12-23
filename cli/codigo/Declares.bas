@@ -382,16 +382,6 @@ Public Enum E_Heading
     EAST = 2
 End Enum
 
-Public Enum TipoPaso
-    CONST_BOSQUE = 1
-    CONST_NIEVE = 2
-    CONST_CABALLO = 3
-    CONST_DUNGEON = 4
-    CONST_PISO = 5
-    CONST_DESIERTO = 6
-    CONST_PESADO = 7
-End Enum
-
 Public Type tPaso
     CantPasos As Byte
     Wav() As Integer
