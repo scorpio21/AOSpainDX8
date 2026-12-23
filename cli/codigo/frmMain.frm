@@ -996,7 +996,18 @@ End Sub
 Private Sub picInv_DblClick()
     If frmCarp.Visible Or frmHerrero.Visible Then Exit Sub
     
-    If ItemElegido <> 0 Then SendData "USA" & ItemElegido
+    If ItemElegido < 1 Or ItemElegido > MAX_INVENTORY_SLOTS Then Exit Sub
+
+    ' Doble clic: equipa o desequipa armas (2), ropa/casco/escudo (3) y flechas (32).
+    ' Las herramientas (18) se equipan la primera vez y despues se usan.
+    Select Case UserInventory(ItemElegido).OBJType
+        Case 2, 3, 32
+            Call EquiparItem
+        Case 18
+            If UserInventory(ItemElegido).Equipped Then Call UsarItem Else Call EquiparItem
+        Case Else
+            Call UsarItem
+    End Select
 End Sub
 
 Private Sub picInv_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)

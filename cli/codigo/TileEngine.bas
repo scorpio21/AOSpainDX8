@@ -17,9 +17,12 @@ Private MinimapMaxY As Byte
 Private MinimapMaxX As Byte
 
 'Map sizes in tiles
-Public Const XMaxMapSize As Byte = 200
+' Map files contain 100 x 100 cells, matching the server.
+' Reading 200 x 200 cells goes past EOF; SwitchMap ignores
+' that read error and leaves the rest with GrhIndex = 0.
+Public Const XMaxMapSize As Byte = 100
 Public Const XMinMapSize As Byte = 1
-Public Const YMaxMapSize As Byte = 200
+Public Const YMaxMapSize As Byte = 100
 Public Const YMinMapSize As Byte = 1
 
 Public movSpeed As Single
@@ -159,7 +162,7 @@ Public Type char
     
     Criminal As Byte
     
-    nombre As String
+    Nombre As String
     ClanName As String
     PartyId As Integer
     NPCtype As Integer
@@ -526,6 +529,7 @@ Public MinYBorder As Byte
 Public MaxYBorder As Byte
 
 'Status del user
+Private PasoOffX As Single, PasoOffY As Single, PasoGuardado As Boolean
 Public CurMap As Integer 'Mapa actual
 Public UserIndex As Integer
 Public UserMoving As Byte
@@ -616,7 +620,7 @@ Sub ResetCharInfo(ByVal CharIndex As Integer)
         .invisible = False
         .Moving = 0
         .Muerto = False
-        .nombre = ""
+        .Nombre = ""
         .PartyId = 0
         .pie = False
         .Pos.X = 0
@@ -631,8 +635,6 @@ Sub MakeChar(ByVal CharIndex As Integer, ByVal Body As Integer, ByVal Head As In
 On Error GoTo ErrorHandler
     'Apuntamos al ultimo Char
     If CharIndex > LastChar Then LastChar = CharIndex
-    
-    If charlist(CharIndex).Active Then Exit Sub
     
     With charlist(CharIndex)
         'If the char wasn't allready active (we are rewritting it) don't increase char count
@@ -783,9 +785,9 @@ Static TerrenoDePaso As TipoPaso
                     End If
                     
                     If .pie = 0 Then
-                        Call Sound.Sound_Play(Pasos(TerrenoDePaso).Wav(1), , Sound.Calculate_Volume(.Pos.X, .Pos.Y), Sound.Calculate_Pan(.Pos.X, .Pos.Y))
+                        Call Sound.Sound_Play(SND_PASOS1, , Sound.Calculate_Volume(.Pos.X, .Pos.Y), Sound.Calculate_Pan(.Pos.X, .Pos.Y))
                     Else
-                        Call Sound.Sound_Play(Pasos(TerrenoDePaso).Wav(2), , Sound.Calculate_Volume(.Pos.X, .Pos.Y), Sound.Calculate_Pan(.Pos.X, .Pos.Y))
+                        Call Sound.Sound_Play(SND_PASOS2, , Sound.Calculate_Volume(.Pos.X, .Pos.Y), Sound.Calculate_Pan(.Pos.X, .Pos.Y))
                     End If
             End If
         Else
@@ -999,6 +1001,9 @@ Function MoveToLegalPos(ByVal X As Integer, ByVal Y As Integer) As Boolean
     End If
     
     CharIndex = MapData(X, Y).CharIndex
+    ' Mundo continuo: quien se ve en el margen esta en el otro mapa y no bloquea;
+    ' el servidor decide donde se cae al cruzar
+    If MargenDeVecino(X, Y) Then CharIndex = 0
     'ï¿½Hay un personaje?
     If CharIndex > 0 Then
     
@@ -1320,7 +1325,7 @@ Sub ShowNextFrame(ByVal DisplayFormTop As Integer, ByVal DisplayFormLeft As Inte
         Speed = charlist(UserCharIndex).Speed
         '****** Move screen Left and Right if needed ******
         If AddtoUserPos.X <> 0 Then
-            OffsetCounterX = OffsetCounterX - (ScrollPixelsPerFrameX + Speed) * AddtoUserPos.X * timerTicksPerFrame
+            OffsetCounterX = OffsetCounterX - ScrollPixelsPerFrameX * AddtoUserPos.X * timerTicksPerFrame
             If Abs(OffsetCounterX) >= Abs(TilePixelWidth * AddtoUserPos.X) Then
                 OffsetCounterX = 0
                 AddtoUserPos.X = 0
@@ -1330,7 +1335,7 @@ Sub ShowNextFrame(ByVal DisplayFormTop As Integer, ByVal DisplayFormLeft As Inte
             
         '****** Move screen Up and Down if needed ******
         If AddtoUserPos.Y <> 0 Then
-            OffsetCounterY = OffsetCounterY - (ScrollPixelsPerFrameY + Speed) * AddtoUserPos.Y * timerTicksPerFrame
+            OffsetCounterY = OffsetCounterY - ScrollPixelsPerFrameY * AddtoUserPos.Y * timerTicksPerFrame
             If Abs(OffsetCounterY) >= Abs(TilePixelHeight * AddtoUserPos.Y) Then
                 OffsetCounterY = 0
                 AddtoUserPos.Y = 0
@@ -1394,6 +1399,33 @@ Sub ShowNextFrame(ByVal DisplayFormTop As Integer, ByVal DisplayFormLeft As Inte
     DirectDevice.Present re, ByVal 0, 0, ByVal 0
 End Sub
 
+' Mundo continuo: al cambiar de mapa a mitad de un paso el servidor borra y vuelve
+' a crear el personaje. Se guarda lo que le quedaba por andar para que no salte.
+Public Sub GuardarPasoEnCurso()
+    PasoGuardado = False
+    If UserMoving = 0 Or UserCharIndex <= 0 Then Exit Sub
+    PasoOffX = charlist(UserCharIndex).MoveOffsetX
+    PasoOffY = charlist(UserCharIndex).MoveOffsetY
+    PasoGuardado = True
+End Sub
+
+Public Sub SeguirPasoEnCurso()
+    If Not PasoGuardado Then Exit Sub
+    PasoGuardado = False
+    With charlist(UserCharIndex)
+        .MoveOffsetX = PasoOffX
+        .MoveOffsetY = PasoOffY
+        .scrollDirectionX = AddtoUserPos.X
+        .scrollDirectionY = AddtoUserPos.Y
+        .Moving = 1
+    End With
+End Sub
+
+' El tiempo gastado en cargar el mapa no debe contar como movimiento
+Public Sub DescartarTiempoCarga()
+    Call GetElapsedTime
+End Sub
+
 Sub RenderScreen(ByVal tilex As Integer, ByVal tiley As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
 '**************************************************************
 'Dibuja todo el decorado, PJ, Bichos y lo que le metamos...
@@ -1413,7 +1445,6 @@ Sub RenderScreen(ByVal tilex As Integer, ByVal tiley As Integer, ByVal PixelOffs
     Dim minXOffset          As Integer
     Dim minYOffset          As Integer
     Dim PixelOffsetXTemp    As Integer 'For centering grhs
-    Debug.Print "RenderScreen: UserPos.X=" & UserPos.X & " UserPos.Y=" & UserPos.Y & " GrhCount=" & GrhCount
     Dim PixelOffsetYTemp    As Integer 'For centering grhs
     Dim CurrentGrhIndex     As Integer
     Dim offx                As Integer
@@ -1453,7 +1484,7 @@ On Error Resume Next
     maxX = screenmaxX + TileBufferSize
     
     'Make sure mins and maxs are allways in map bounds
-    If minY < XMinMapSize Then
+    If minY < YMinMapSize Then
         minYOffset = YMinMapSize - minY
         minY = YMinMapSize
     End If
@@ -1490,18 +1521,7 @@ On Error Resume Next
     If screenmaxX > XMaxMapSize Then screenmaxX = XMaxMapSize
     If screenmaxY > YMaxMapSize Then screenmaxY = YMaxMapSize
     If screenminX < XMinMapSize Then screenminX = XMinMapSize
-    Debug.Print "Bounds: minXY=" & screenminX & "," & screenminY & " maxXY=" & screenmaxX & "," & screenmaxY
     If screenminY < YMinMapSize Then screenminY = YMinMapSize
-    ' LOG DE BOUNDS
-    If LogsEnabled And Log_RenderScreen Then
-        LogLevel "Render_Bounds.log", "INFO", _
-            "tile=" & tilex & "," & tiley & _
-            " Half=" & HalfWindowTileWidth & "," & HalfWindowTileHeight & _
-            " screenMin=" & screenminX & "," & screenminY & _
-            " screenMax=" & screenmaxX & "," & screenmaxY & _
-            " renderer=" & frmMain.renderer.Width & "x" & frmMain.renderer.Height
-    End If
-    
     '=============================================================================================================
     'Comenzamos a dibujar las capas. Aquellas capas que esten por debajo de las demas, se van a mostrar arriba.
     'Ejemplo: La capa 2 se mostrara por debajo de la 3 y la 4 se mostrara por encima de la 3.
@@ -1705,7 +1725,7 @@ Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, B
         If .Moving Then
             'If needed, move left and right
             If .scrollDirectionX <> 0 Then
-                .MoveOffsetX = .MoveOffsetX + (ScrollPixelsPerFrameX + .Speed) * Sgn(.scrollDirectionX) * timerTicksPerFrame
+                .MoveOffsetX = .MoveOffsetX + ScrollPixelsPerFrameX * Sgn(.scrollDirectionX) * timerTicksPerFrame
                 
                 'Inicia la animacion
                 If .Body.Walk(.Heading).Speed > 0 Then _
@@ -1727,7 +1747,7 @@ Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, B
             
             'If needed, move up and down
             If .scrollDirectionY <> 0 Then
-                .MoveOffsetY = .MoveOffsetY + (ScrollPixelsPerFrameY + .Speed) * Sgn(.scrollDirectionY) * timerTicksPerFrame
+                .MoveOffsetY = .MoveOffsetY + ScrollPixelsPerFrameY * Sgn(.scrollDirectionY) * timerTicksPerFrame
                 
                 'Inicia la animacion
                 'TODO : Este parche es para evita los uncornos exploten al moverse!! REVER!!! <<<-- Lorwik> Esto no lo entiendo
@@ -1830,9 +1850,9 @@ Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, B
         If .invisible = False Then
             'Dibujamos el nombre debajo de la cabeza.
             If Opciones.NamePlayers Then
-                If Len(.nombre) > 0 Then
-                    Pos = InStr(.nombre, "<")
-                    If Pos = 0 Then Pos = Len(.nombre) + 2
+                If Len(.Nombre) > 0 Then
+                    Pos = InStr(.Nombre, "<")
+                    If Pos = 0 Then Pos = Len(.Nombre) + 2
                             
                     If .priv = 0 Then
                         Select Case .Criminal
@@ -1852,7 +1872,7 @@ Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, B
                     End If
                             
                     'Nick
-                    line = .nombre
+                    line = .Nombre
                     Call Texto.Engine_Text_Draw(PixelOffsetX + 15, PixelOffsetY + 30, line, Color, , True)
                             
                     If Not .ClanName = "" Then
@@ -1894,7 +1914,7 @@ Private Sub CharRender(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, B
         End If
         
         'Actualizamos los dialogos
-        Call Dialogos.Update_Dialog_Pos(PixelOffsetX + .Body.HeadOffset.X, PixelOffsetY + .Body.HeadOffset.Y + OFFSET_HEAD, CharIndex)   '34 son los pixeles del grh de la cabeza que quedan superpuestos al cuerpo
+        Call Dialogos.Update_Dialog_Pos(PixelOffsetX + .Body.HeadOffset.X + 15, PixelOffsetY + .Body.HeadOffset.Y + 2, CharIndex)   ' encima de la cabeza, centrado como el nombre
         movSpeed = 1
         
         '************Particulas************
@@ -2298,8 +2318,8 @@ movSpeed = 1
     End If
     iniPath = App.Path & "\Init\"
     
-    HalfWindowTileHeight = (frmMain.renderer.Height / 32) \ 2
-    HalfWindowTileWidth = (frmMain.renderer.Width / 32) \ 2
+    HalfWindowTileHeight = (frmMain.renderer.ScaleHeight / 32) \ 2
+    HalfWindowTileWidth = (frmMain.renderer.ScaleWidth / 32) \ 2
     
     'Compute offset in pixels when rendering tile buffer.
     'We diminish by one to get the top-left corner of the tile for rendering.
@@ -2311,10 +2331,10 @@ movSpeed = 1
     '***********************************
     'Tamaño del mapa
     '***********************************
-    MinXBorder = XMinMapSize + (Round(frmMain.renderer.Width / 32) \ 2)
-    MaxXBorder = XMaxMapSize - (Round(frmMain.renderer.Width / 32) \ 2)
-    MinYBorder = YMinMapSize + (Round(frmMain.renderer.Height / 32) \ 2)
-    MaxYBorder = YMaxMapSize - (Round(frmMain.renderer.Height / 32) \ 2)
+    MinXBorder = XMinMapSize + (Round(frmMain.renderer.ScaleWidth / 32) \ 2)
+    MaxXBorder = XMaxMapSize - (Round(frmMain.renderer.ScaleWidth / 32) \ 2)
+    MinYBorder = YMinMapSize + (Round(frmMain.renderer.ScaleHeight / 32) \ 2)
+    MaxYBorder = YMaxMapSize - (Round(frmMain.renderer.ScaleHeight / 32) \ 2)
     '***********************************
     
     MainViewWidth = TilePixelWidth * WindowTileWidth
@@ -2509,6 +2529,16 @@ Public Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, ByRef dest As RECT, By
         y_Cor = y_center - Sin(-left_point - Angle) * radius
     End If
     
+    If LogsEnabled And Log_Inventario Then
+    LogLimited "Inventario_Vertex2.log", _
+        "SRC=" & src.Left & "," & src.Top & _
+        " - " & src.Right & "," & src.Bottom & _
+        " TEX=" & Textures_Width & "x" & Textures_Height & _
+        " TU_L=" & (src.Left / Textures_Width) & _
+        " TU_R=" & (src.Right / Textures_Width) & _
+        " TV_T=" & (src.Top / Textures_Height) & _
+        " TV_B=" & (src.Bottom / Textures_Height), 100
+    End If
     
     '0 - Bottom left vertex
     If Textures_Width Or Textures_Height Then
@@ -2612,58 +2642,20 @@ Public Sub Device_Textured_Render(ByVal X As Integer, ByVal Y As Integer, ByVal 
     Texture.GetLevelDesc 0, srdesc
     texwidth = srdesc.Width
     texheight = srdesc.Height
-    
-    If LogsEnabled And Log_Inventario Then
-        LogLimited "Inventario_Texture.log", _
-            "TEXTURE: X=" & X & _
-            " Y=" & Y & _
-            " SRC=" & src_rect.Left & "," & src_rect.Top & _
-            " -> " & src_rect.Right & "," & src_rect.Bottom & _
-            " SIZE=" & (src_rect.Right - src_rect.Left) & "x" & _
-                  (src_rect.Bottom - src_rect.Top) & _
-            " TEX=" & texwidth & "x" & texheight, 100
-    End If
-    If LogsEnabled And Log_Inventario Then
-    
-    LogLimited "Inventario_Texture.log", _
-        "X=" & X & _
-        " Y=" & Y & _
-        " Src=" & src_rect.Left & "," & src_rect.Top & _
-        " - " & src_rect.Right & "," & src_rect.Bottom & _
-        " TexW=" & texwidth & _
-        " TexH=" & texheight, 100
-    End If
-    
+
     Geometry_Create_Box temp_verts(), dest_rect, src_rect, light_value(), texwidth, texheight, Angle
-    If LogsEnabled And Log_Inventario Then
-    LogLimited "Inventario_Vertex.log", _
-        "V0 X=" & temp_verts(0).X & _
-        " Y=" & temp_verts(0).Y & _
-        " TU=" & temp_verts(0).tu & _
-        " TV=" & temp_verts(0).tv & _
-        " COLOR=" & temp_verts(0).Color, 100
+    If src_rect.Left = 512 And src_rect.Top = 192 And _
+   src_rect.Right = 544 And src_rect.Bottom = 224 Then
 
-    LogLimited "Inventario_Vertex.log", _
-        "V1 X=" & temp_verts(1).X & _
-        " Y=" & temp_verts(1).Y & _
-        " TU=" & temp_verts(1).tu & _
-        " TV=" & temp_verts(1).tv & _
-        " COLOR=" & temp_verts(1).Color, 100
+    LogLimited "Inventario_Texture.log", _
+        "OBJETO 542 -> TEX=" & texwidth & "x" & texheight & _
+        " SRC=" & src_rect.Left & "," & src_rect.Top & _
+        "-" & src_rect.Right & "," & src_rect.Bottom & _
+        " DEST=" & dest_rect.Left & "," & dest_rect.Top & _
+        "-" & dest_rect.Right & "," & dest_rect.Bottom, 20
 
-    LogLimited "Inventario_Vertex.log", _
-        "V2 X=" & temp_verts(2).X & _
-        " Y=" & temp_verts(2).Y & _
-        " TU=" & temp_verts(2).tu & _
-        " TV=" & temp_verts(2).tv & _
-        " COLOR=" & temp_verts(2).Color, 100
-
-    LogLimited "Inventario_Vertex.log", _
-        "V3 X=" & temp_verts(3).X & _
-        " Y=" & temp_verts(3).Y & _
-        " TU=" & temp_verts(3).tu & _
-        " TV=" & temp_verts(3).tv & _
-        " COLOR=" & temp_verts(3).Color, 100
 End If
+
     DirectDevice.SetTexture 0, Texture
     
     If Alpha Then

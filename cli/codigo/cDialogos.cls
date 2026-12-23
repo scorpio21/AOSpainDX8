@@ -200,10 +200,10 @@ Dim MiUserIndex As Integer
 If BuscarUserIndex(Index, MiUserIndex) Then
   If Dialogos(MiUserIndex).Vida > 0 Then
         If Dialogos(MiUserIndex).Formateado Then
-            Dialogos(MiUserIndex).X = X - (MAXLONG \ 2) * 3
+            Dialogos(MiUserIndex).X = X
             Dialogos(MiUserIndex).Y = Y - (UBound(Dialogos(MiUserIndex).Formato) * 3)
         Else
-            Dialogos(MiUserIndex).X = X - (Len(Dialogos(MiUserIndex).Texto) \ 2) * 3
+            Dialogos(MiUserIndex).X = X   ' DrawText lo centra
             Dialogos(MiUserIndex).Y = Y
         End If
         If Dialogos(MiUserIndex).Vida > 0 Then
@@ -232,8 +232,8 @@ Public Sub DrawText(lngXPos As Integer, lngYPos As Integer, strText As String, l
 On Error Resume Next
 
    If strText <> "" Then
-        Call Texto.Engine_Text_Draw(lngXPos - 1, lngYPos - 1, strText, vbBlack)
-        Call Texto.Engine_Text_Draw(lngXPos, lngYPos, strText, lngColor)
+        Call Texto.Engine_Text_Draw(lngXPos - 1, lngYPos - 1, strText, vbBlack, , True)
+        Call Texto.Engine_Text_Draw(lngXPos, lngYPos, strText, lngColor, , True)
    End If
    
 End Sub

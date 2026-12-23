@@ -335,6 +335,9 @@ Else
 End If
 
 
+' Un NPC no entra en un margen que se ve desde el vecino: atacaria sin verse
+If LegalPosNPC Then LegalPosNPC = Not EnMargenCubierto(Map, X, Y)
+
 End Function
 
 Sub SendHelp(ByVal Index As Integer)

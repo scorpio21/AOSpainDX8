@@ -280,7 +280,9 @@ Sub HandleData(ByVal Rdata As String)
                 Close #1
                 If tempint = Val(ReadField(2, Rdata, 44)) Then
                     'Si es la vers correcta cambiamos el mapa
+                    Call GuardarPasoEnCurso
                     Call SwitchMap(UserMap)
+                    Call DescartarTiempoCarga
                     If bLluvia(UserMap) = 0 Then
                         If bRain Then
                             'DX8: la lluvia la gestiona Sound_Render; reiniciamos el ambient
@@ -399,6 +401,7 @@ Sub HandleData(ByVal Rdata As String)
             Rdata = Right$(Rdata, Len(Rdata) - 2)
             UserCharIndex = Val(Rdata)
             UserPos = charlist(UserCharIndex).Pos
+            Call SeguirPasoEnCurso
             Exit Sub
         Case "CC"              ' >>>>> Crear un Personaje :: CC
             Rdata = Right$(Rdata, Len(Rdata) - 2)
@@ -846,6 +849,8 @@ Sub HandleData(ByVal Rdata As String)
             Rdata = Right$(Rdata, Len(Rdata) - 5)
             Call LimpiarPJsCuentas
             frmCuent.Label3.Caption = ReadField(1, Rdata, 44)
+            ' Al crear un personaje, la pantalla de creacion (modal) sigue encima: se cierra
+            If frmCrearPersonaje.Visible Then Unload frmCrearPersonaje
             frmCuent.Show
             frmCuent.SetFocus
             If frmConnect.Visible Then Unload frmConnect

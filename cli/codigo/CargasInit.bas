@@ -306,7 +306,7 @@ Public Sub DrawGrhtoHdc(ByVal hwnd As Long, ByVal Hdc As Long, ByVal grhIdx As I
                 dstW, _
                 dstH, _
                 sx, _
-                sy, _
+                BiHeight - sy - ph, _
                 pw, _
                 ph, _
                 ByVal VarPtr(Buffer(PixelDataOffset)), _

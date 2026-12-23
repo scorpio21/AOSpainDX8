@@ -1071,7 +1071,7 @@ If Not haciendoBK Then
                 'Usamos AI si hay algun user en el mapa
                 mapa = Npclist(NpcIndex).Pos.Map
                 If mapa > 0 Then
-                     If MapInfo(mapa).NumUsers > 0 Then
+                     If MapInfo(mapa).NumUsers > 0 Or VecinosConUsuarios(mapa) Then
                              If Npclist(NpcIndex).Movement <> ESTATICO Then
                                    Call NPCAI(NpcIndex)
                              End If

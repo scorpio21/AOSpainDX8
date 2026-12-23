@@ -1234,7 +1234,6 @@ End If
     EstadoLogin = Dados
     frmCrearPersonaje.Show vbModal
     'Audio.StopWave
-    Me.MousePointer = 11
     Exit Sub
 End If
 End Sub
@@ -1399,7 +1398,6 @@ Private Sub PJ_Click(Index As Integer)
 
         EstadoLogin = Dados
         frmCrearPersonaje.Show vbModal
-        Me.MousePointer = 11
         Exit Sub
     End If
     

@@ -67,6 +67,7 @@ Private Type CustomFont
 End Type
  
 'public Const Font_Default_TextureNum As Long = -1   'The texture number used to represent this font - only used for AlternateRendering - keep negative to prevent interfering with game textures
+Private Const FONT_SCALE As Single = 0.75
 Private cfonts(1 To 3) As CustomFont  ' _Default2 As CustomFont
  
 Sub Engine_Text_Draw(ByVal Left As Long, _
@@ -136,7 +137,7 @@ Private Sub Engine_Render_Text(ByRef UseFont As CustomFont, _
            For i = 0 To UBound(tempstr)
     
                    If Len(tempstr(i)) > 0 Then
-                           YOffset = i * UseFont.CharHeight
+                           YOffset = i * UseFont.CharHeight * FONT_SCALE
                            count = 0
           
                            'Convert the characters to the ascii value
@@ -152,11 +153,11 @@ Private Sub Engine_Render_Text(ByRef UseFont As CustomFont, _
                                    TempVA(0).X = X + count
                                    TempVA(0).Y = Y + YOffset
                           
-                                   TempVA(1).X = TempVA(1).X + X + count
+                                   TempVA(1).X = (TempVA(1).X * FONT_SCALE) + X + count
                                    TempVA(1).Y = TempVA(0).Y
     
                                    TempVA(2).X = TempVA(0).X
-                                   TempVA(2).Y = TempVA(2).Y + TempVA(0).Y
+                                   TempVA(2).Y = (TempVA(2).Y * FONT_SCALE) + TempVA(0).Y
     
                                    TempVA(3).X = TempVA(1).X
                                    TempVA(3).Y = TempVA(2).Y
@@ -172,7 +173,7 @@ Private Sub Engine_Render_Text(ByRef UseFont As CustomFont, _
                                    .DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, TempVA(0), Len(TempVA(0))
                                    
                                    'Shift over the the position to render the next character
-                                   count = count + UseFont.HeaderInfo.CharWidth(ascii(j - 1))
+                                   count = count + (UseFont.HeaderInfo.CharWidth(ascii(j - 1)) * FONT_SCALE)
     
                                    'Check to reset the color
                                    If ResetColor Then
@@ -200,7 +201,7 @@ Private Function Engine_GetTextWidth(ByRef UseFont As CustomFont, _
         For i = 1 To Len(Text)
        
                 'Add up the stored character widths
-                Engine_GetTextWidth = Engine_GetTextWidth + UseFont.HeaderInfo.CharWidth(Asc(mid$(Text, i, 1)))
+                Engine_GetTextWidth = Engine_GetTextWidth + (UseFont.HeaderInfo.CharWidth(Asc(mid$(Text, i, 1))) * FONT_SCALE)
        
         Next i
  

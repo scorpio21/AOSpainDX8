@@ -60,6 +60,17 @@ Public sHKeys() As String
 
 Public Declare Function sndPlaySound Lib "winmm.dll" Alias "sndPlaySoundA" (ByVal lpszSoundName As String, ByVal uFlags As Long) As Long
 
+' Casillas del margen que muestran un mapa vecino (lo que se ve ahi esta en el otro mapa)
+Public MargenDeVecino(1 To 100, 1 To 100) As Boolean
+
+' Una casilla tal como esta en el .map (13 bytes)
+Private Type CasillaMapa
+    Blocked As Byte
+    Capa(1 To 4) As Integer
+    Trigger As Integer
+    Relleno As Integer
+End Type
+
 Public Function DirGraficos() As String
 DirGraficos = App.Path & "\" & Config_Inicio.DirGraficos & "\"
 End Function
@@ -253,16 +264,24 @@ TextBox.SelText = Chr(13) & Chr(10) & Text
 
 End Sub
 Sub RefreshAllChars()
-'*****************************************************************
-'Goes through the charlist and replots all the characters on the map
-'Used to make sure everyone is visible
-'*****************************************************************
 
 Dim loopc As Integer
+Dim X As Integer
+Dim Y As Integer
+
+' Limpia referencias antiguas antes de volver a colocar los personajes.
+' Sin esto, un movimiento puede dejar el mismo CharIndex en dos casillas.
+For Y = YMinMapSize To YMaxMapSize
+    For X = XMinMapSize To XMaxMapSize
+        MapData(X, Y).CharIndex = 0
+    Next X
+Next Y
 
 For loopc = 1 To LastChar
     If charlist(loopc).Active = 1 Then
-        MapData(charlist(loopc).Pos.X, charlist(loopc).Pos.Y).CharIndex = loopc
+        If InMapBounds(charlist(loopc).Pos.X, charlist(loopc).Pos.Y) Then
+            MapData(charlist(loopc).Pos.X, charlist(loopc).Pos.Y).CharIndex = loopc
+        End If
     End If
 Next loopc
 
@@ -708,14 +727,17 @@ Get #1, , tempint
 Get #1, , tempint
 Get #1, , tempint
         
-'Load arrays
+'Load arrays: todo el mapa de una sola lectura (casilla a casilla tardaba el triple)
+Dim Casillas() As CasillaMapa
+ReDim Casillas(XMinMapSize To XMaxMapSize, YMinMapSize To YMaxMapSize)
+Get #1, , Casillas
+
 For Y = YMinMapSize To YMaxMapSize
     For X = XMinMapSize To XMaxMapSize
 
-        '.dat file
-        Get #1, , MapData(X, Y).blocked
+        MapData(X, Y).blocked = Casillas(X, Y).Blocked
         For loopc = 1 To 4
-            Get #1, , gIdx
+            gIdx = Casillas(X, Y).Capa(loopc)
             MapData(X, Y).Graphic(loopc).GrhIndex = gIdx
             
             'Set up GRH
@@ -726,9 +748,7 @@ For Y = YMinMapSize To YMaxMapSize
         Next loopc
         
         
-        Get #1, , MapData(X, Y).trigger
-        
-        Get #1, , tempint
+        MapData(X, Y).trigger = Casillas(X, Y).Trigger
         
         'Erase NPCs
         If MapData(X, Y).CharIndex > 0 Then
@@ -743,6 +763,8 @@ Next Y
 
 Close #1
 
+CargarMargenVecinos Map
+
 MapInfo.Name = ""
 MapInfo.Music = ""
 
@@ -754,6 +776,94 @@ LogError "Tile(1,1): L1=" & MapData(1, 1).Graphic(1).GrhIndex & " L2=" & MapData
 LogError "Tile(50,50): L1=" & MapData(50, 50).Graphic(1).GrhIndex & " L2=" & MapData(50, 50).Graphic(2).GrhIndex & " L3=" & MapData(50, 50).Graphic(3).GrhIndex & " L4=" & MapData(50, 50).Graphic(4).GrhIndex
 LogError "Tile(100,100): L1=" & MapData(100, 100).Graphic(1).GrhIndex & " L2=" & MapData(100, 100).Graphic(2).GrhIndex & " L3=" & MapData(100, 100).Graphic(3).GrhIndex & " L4=" & MapData(100, 100).Graphic(4).GrhIndex
 
+End Sub
+
+' Mundo continuo: cada mapa aporta al mundo su zona central. El margen se ve pero no
+' se pisa, asi que se rellena con los graficos de los vecinos. Los bloqueos, triggers,
+' personajes y objetos siguen siendo los del mapa actual.
+' Paso = casillas entre un mapa y su vecino (78 u 82 en horizontal, 80 u 86 en vertical).
+Private Function Vecino(ByVal Map As Integer, ByVal Lado As String, Paso As Integer) As Integer
+    Dim Ruta As String
+    Paso = IIf(Lado = "N" Or Lado = "S", 80, 78)
+    If Map <= 0 Then Exit Function
+    Ruta = App.Path & "\Init\vecinos.ini"
+    Vecino = Val(GetVar(Ruta, "Mapa" & Map, Lado))
+    If Vecino > 0 Then Paso = Val(GetVar(Ruta, "Mapa" & Map, "Paso" & Lado))
+End Function
+
+Private Sub CargarMargenVecinos(ByVal Map As Integer)
+    Dim N As Integer, S As Integer, E As Integer, O As Integer
+    Dim pN As Integer, pS As Integer, pE As Integer, pO As Integer
+    Dim W1 As Integer, E1 As Integer, N1 As Integer, S1 As Integer
+
+    Erase MargenDeVecino
+
+    N = Vecino(Map, "N", pN)
+    S = Vecino(Map, "S", pS)
+    E = Vecino(Map, "E", pE)
+    O = Vecino(Map, "O", pO)
+
+    ' Ultima casilla del margen oeste/norte y primera del margen este/sur
+    W1 = (100 - pO) \ 2
+    E1 = (100 - pE) \ 2 + pE + 1
+    N1 = (100 - pN) \ 2
+    S1 = (100 - pS) \ 2 + pS + 1
+
+    CopiarZona O, 1, W1, N1 + 1, S1 - 1, pO, 0
+    CopiarZona E, E1, 100, N1 + 1, S1 - 1, -pE, 0
+    CopiarZona N, W1 + 1, E1 - 1, 1, N1, 0, pN
+    CopiarZona S, W1 + 1, E1 - 1, S1, 100, 0, -pS
+
+    CopiarEsquina N, "O", pN, O, "N", pO, 1, W1, 1, N1, 1, 1
+    CopiarEsquina N, "E", pN, E, "N", pE, E1, 100, 1, N1, -1, 1
+    CopiarEsquina S, "O", pS, O, "S", pO, 1, W1, S1, 100, 1, -1
+    CopiarEsquina S, "E", pS, E, "S", pE, E1, 100, S1, 100, -1, -1
+End Sub
+
+' El mapa en diagonal: por el vecino de arriba/abajo (V) y, si no, por el del lado (L).
+Private Sub CopiarEsquina(ByVal V As Integer, ByVal LadoH As String, ByVal PasoV As Integer, _
+                          ByVal L As Integer, ByVal LadoV As String, ByVal PasoL As Integer, _
+                          ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1 As Integer, ByVal Y2 As Integer, _
+                          ByVal SignoX As Integer, ByVal SignoY As Integer)
+    Dim Diagonal As Integer, Paso As Integer
+
+    Diagonal = Vecino(V, LadoH, Paso)
+    If Diagonal > 0 Then
+        CopiarZona Diagonal, X1, X2, Y1, Y2, SignoX * Paso, SignoY * PasoV
+    Else
+        Diagonal = Vecino(L, LadoV, Paso)
+        CopiarZona Diagonal, X1, X2, Y1, Y2, SignoX * PasoL, SignoY * Paso
+    End If
+End Sub
+
+' Copia las 4 capas graficas de la zona (X1..X2, Y1..Y2) desde el mapa Origen,
+' leyendo la casilla desplazada (DX, DY).
+Private Sub CopiarZona(ByVal Origen As Integer, ByVal X1 As Integer, ByVal X2 As Integer, _
+                       ByVal Y1 As Integer, ByVal Y2 As Integer, ByVal DX As Integer, ByVal DY As Integer)
+    Dim X As Integer, Y As Integer, Capa As Integer, gIdx As Integer
+    Dim F As Integer
+    Dim Ruta As String
+
+    If Origen <= 0 Then Exit Sub
+    Ruta = DirMapas & "Mapa" & Origen & ".map"
+    If Not FileExist(Ruta, vbNormal) Then Exit Sub
+
+    F = FreeFile
+    Open Ruta For Binary Access Read As #F
+    ' Solo las casillas de la zona: leer el vecino entero era mucho mas lento
+    For Y = Y1 To Y2
+        For X = X1 To X2
+            ' Cabecera de 273 bytes, 13 por casilla; el primero es el bloqueo
+            Seek #F, 275& + ((Y + DY - 1) * 100& + (X + DX - 1)) * 13&
+            MargenDeVecino(X, Y) = True
+            For Capa = 1 To 4
+                Get #F, , gIdx
+                MapData(X, Y).Graphic(Capa).GrhIndex = gIdx
+                If gIdx > 0 Then InitGrh MapData(X, Y).Graphic(Capa), gIdx
+            Next Capa
+        Next X
+    Next Y
+    Close #F
 End Sub
 
 Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) As String
@@ -1090,9 +1200,9 @@ ENDC = Chr(1)
 'Call InitTileEngine(frmMain.hwnd, 152, 7, 32, 32, 13, 17, 9)
                                    
      If bNoResChange = False Then 'GS
-        Call InitTileEngine(frmMain.renderer.hwnd, 149, 13, 32, 32, 13, 17, 11, 8, 8, 0.009)
+        Call InitTileEngine(frmMain.renderer.hwnd, 149, 13, 32, 32, 13, 17, 11, 8, 8, 0.018)
     Else
-        Call InitTileEngine(frmMain.renderer.hwnd, 149, 13, 32, 32, 13, 17, 11, 8, 8, 0.009)
+        Call InitTileEngine(frmMain.renderer.hwnd, 149, 13, 32, 32, 13, 17, 11, 8, 8, 0.018)
 
     End If
 'Call AddtoRichTextBox(frmCargando.Status, "Creando animaciones extras.", 2, 51, 223, 1, 1)

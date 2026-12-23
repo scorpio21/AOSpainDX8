@@ -160,3 +160,164 @@ Comenzar desde `K:\Proyectos\Aospain\cli\`, ejecutar el DX7 sin cambios y confir
 - El menú `Indexar Superficies` y el botón `Capas` alternan el modo, muestran/ocultan sus controles y sincronizan GRH, alto, ancho y referencias.
 - La generación valida nombre/alto, confirma sobrescritura, actualiza `Indices.ini` y conserva el contador `INIT/Referencias`.
 - Versión preparada: `0.0.69-beta`. Build Release y pruebas WinForms: 0 advertencias, 0 errores.
+
+## WorldEditor .NET — migración progresiva (2026-10-30)
+
+- Repositorio .NET: `K:\AO_Aospain\utilidades\WorldEditor\WorldEditorNet`; remoto `https://github.com/scorpio21/world_editor`.
+- `modDeclaraciones.bas` migrado estructuralmente a `Core\LegacyDeclarations.vb`; compatibilidad estimada documentada: 55 %, con DirectX/sonido/ADO pendientes.
+- `clsIniReader.cls` migrado a `Core\clsIniReader.vb`; compatibilidad estimada documentada: 92 %, incluyendo ordenación, búsqueda binaria, normalización y codificación ANSI.
+- `modGameIni.bas` migrado parcialmente a `Core\GameIni.vb`; compatibilidad estimada: 45 %. Estructuras, estado global e `IniciarCabecera` portados.
+- `LeerGameIni` y `EscribirGameIni` quedan bloqueados explícitamente: `tGameIni` contiene `String` variables y el formato real de `Inicio.con` escrito por `Get/Put` de VB6 aún no está especificado. No se inventó un codec incompatible.
+- Verificado: `dotnet build K:\AO_Aospain\utilidades\WorldEditor\WorldEditorNet\WorldEditorNet.vbproj --configuration Release` terminó con 0 advertencias y 0 errores.
+- Siguiente archivo: `modGeneral.bas`, después de analizar sus consumidores y la integración con `clsIniReader`/rutas.
+- `modGeneral.bas` analizado completo y dividido por dependencias. Se portó la parte independiente a `Core\GeneralUtilities.vb`: `MinInt`, `MaxInt`, `ReadField`, rutas, INI Win32 y `RandomNumber`.
+- Compatibilidad estimada de la parte portada: 90 %; compatibilidad global provisional del módulo: 25 % por quedar pendientes arranque, DirectDraw, teclado, mapas, radar y configuración visual.
+- Verificado: `dotnet build K:\AO_Aospain\utilidades\WorldEditor\WorldEditorNet\WorldEditorNet.vbproj --configuration Release` terminó con 0 advertencias y 0 errores.
+- Siguiente etapa: documentar y portar `CargarMapIni`/configuración, cuando exista la superficie WinForms equivalente; no portar todavía el bucle `Main` ni DirectDraw.
+- `CargarMapIni` aislado en `Core\WorldEditorSettings.vb` como `WorldEditorSettingsLoader`; conserva secciones, defaults, rutas, validaciones, posiciones, límites y opciones de visualización sin acoplarse a formularios.
+- Diferencia controlada: las rutas inválidas lanzan `DirectoryNotFoundException` en vez de `MsgBox + End`; la futura UI decidirá cómo mostrar el error.
+- Verificado: las cuatro rutas del `Datos\WorldEditor.ini` actual existen y el build Release terminó con 0 advertencias y 0 errores.
+- Siguiente etapa: aplicar `WorldEditorSettings` a una `MainForm` real; después continuar con `modMapIO` y el formato de mapas antes de portar el bucle DirectDraw.
+- `modMapIO.bas` analizado completo. Se portó la parte textual `.dat` a `Core\MapInfoFile.vb`: `FileSize`, existencia de archivos/directorios, `MapInfo_Guardar` y `MapInfo_Cargar`.
+- Se conserva documentadamente la incoherencia original: escribe `SeCaenItems` pero lee `SeCaeItems`.
+- Compatibilidad estimada: 85 % para la parte textual, 20 % global del módulo; el binario `.map/.inf` queda pendiente de verificación byte a byte.
+- Verificado: build Release `WorldEditorNet.vbproj` con 0 advertencias y 0 errores.
+- Siguiente etapa: analizar el layout real de `.map/.inf` y portar un codec aislado antes de conectarlo al editor o a DirectDraw.
+- Verificación del layout V1: `Mapa1.map` = 130273 bytes (`273 + 10000*13`), `Mapa1.inf` = 160010 bytes (`10 + 10000*16`); la cabecera empieza en byte 2 y la primera celda en byte 273.
+- `MapV1Codec.vb` añadido para carga/guardado aislado de V1 y build Release correcto (0 advertencias, 0 errores). El round-trip dinámico no se ejecutó porque el terminal bloqueó la carga temporal del ensamblado mediante `Add-Type`; no se modificaron mapas originales.
+- Siguiente etapa: añadir una prueba .NET controlada para el round-trip V1 y después conectar el documento a una superficie de edición.
+- Añadido `WorldEditorNet.Tests` con round-trip V1 temporal: comprueba tamaños exactos, cabecera y datos de una celda; resultado `MapV1Codec smoke test: OK`.
+- Build de la prueba y del proyecto principal: 0 advertencias, 0 errores. La prueba no modifica mapas originales.
+- Siguiente etapa: integrar `MapV1Document` con una superficie de edición WinForms y mantener V2/V3 aislados hasta analizarlos.
+- La prueba V1 quedó ubicada dentro del repositorio .NET (`WorldEditorNet.Tests`) tras corregir una primera ubicación fuera del repo.
+- Commit publicado: `99ccdee` (`test: verify v1 map codec round trip`); build y `MapV1Codec smoke test: OK` verificados.
+- Siguiente etapa: integrar `MapV1Document` con una superficie WinForms; el codec ya tiene prueba reproducible y no modifica mapas reales.
+## WorldEditor .NET - integración inicial de MainForm
+
+- Añadida una superficie WinForms inicial en `WorldEditorNet/MapSurfaceControl.vb`.
+- `MainForm` ya permite crear, abrir, guardar y cerrar mapas V1 mediante el menú `Archivo`.
+- La superficie muestra una cuadrícula 100x100, el GRH de la capa 1, celdas bloqueadas y selección con coordenadas.
+- Verificado con `dotnet build` del proyecto principal y del proyecto de pruebas: 0 errores y 0 advertencias.
+- Verificado `MapV1Codec smoke test: OK`.
+- Compatibilidad estimada de esta primera superficie: 20 %. Faltan BMP/Graficos.ind, capas 2-4, NPC, objetos, triggers, translados, radar, edición y renderer equivalente a DirectDraw.
+- Documentación añadida en `WorldEditorNet/Documentacion/MainForm_Integracion.md`.
+- `MainForm` ahora carga `Datos/WorldEditor.ini` al arrancar mediante
+  `WorldEditorSettingsLoader`; si falta usa valores predeterminados y si hay
+  rutas históricas inválidas lo informa en la barra de estado sin cerrar.
+- Las opciones todavía no están conectadas a menús ni al renderer.
+- El menú `Ver` de `MainForm` ya aplica Capa 1-4, bloqueos y cuadrícula a la
+  superficie inicial; las capas se muestran como índices GRH hasta integrar
+  `Graficos.ind` y los BMP.
+- Añadido `Core/GraficosIndReader.vb`: lee el formato Integer real de
+  `Graficos.ind`, admite Long como formato explícito, resuelve animaciones al
+  primer frame y carga/cacha el BMP recortado en `MapSurfaceControl`.
+- Prueba sintética añadida para registros simples y animaciones; compilación y
+  prueba siguen correctas.
+- `MapSurfaceControl` incorpora animación por celda/capa con temporizador de
+  16 ms, `SpeedCounter` y `FrameNumber`, siguiendo la lógica observada en
+  `modRenderer.bas`. Falta validación visual de fluidez contra el VB6.
+- Añadidos al menú `Ver` los estados NPCs, objetos, translados y triggers; la
+  superficie los muestra como marcadores diagnósticos (`N`, `O`, `E`, `T`).
+  Sus sprites y paneles de edición todavía no están migrados.
+- Añadido guardado de configuración al cerrar mediante `WorldEditorSettingsSaver`;
+  se persisten rutas, opciones de vista, última posición y último mapa.
+- Corregido `clsIniReader` para registrar CodePages y leer INI ANSI/CP1252 en
+  .NET 8. La prueba de persistencia ya pasa.
+
+### WorldEditor .NET — edición básica de celdas (2026-10-30)
+
+- Añadido `MapV1Document.Changed`, equivalente al estado `MapInfo.Changed` del
+  original para el documento V1.
+- Añadido `Edición > Alternar bloqueo de la celda`: modifica la celda
+  seleccionada, actualiza `Blocked`, refresca la superficie y marca el mapa
+  como modificado.
+- El estado `Changed` se limpia al cargar o guardar y la prueba de round-trip
+  lo verifica.
+- Build Release del proyecto y de las pruebas: 0 advertencias y 0 errores.
+- Pendiente: resto de herramientas de edición VB6, confirmación de cambios al
+  abrir/crear/cerrar, deshacer/rehacer y edición de capas/NPC/objetos.
+
+### WorldEditor .NET — confirmación de cambios sin guardar (2026-10-30)
+
+- Añadida la confirmación equivalente al uso de `MapInfo.Changed` antes de
+  crear un mapa, abrir otro o cerrar el editor.
+- `Sí` guarda mediante el flujo actual; `No` continúa sin guardar; `Cancelar`
+  mantiene la operación detenida.
+- Verificado con build Release y prueba `MapV1Codec smoke test: OK`.
+- Pendiente: resto de herramientas de edición, deshacer/rehacer y ediciones
+  de capas, NPC y objetos.
+
+### WorldEditor .NET — deshacer básico (2026-10-31)
+
+- Añadido `Edición > Deshacer` para revertir la última alternancia de bloqueo.
+- El menú se habilita solo después de una edición y se limpia al cargar o crear
+  otro documento.
+- Es una adaptación de un nivel; la pila completa de `Deshacer_Add` y
+  `Deshacer_Recover` del VB6 queda pendiente.
+- Build Release y pruebas verificados sin errores ni advertencias.
+
+### WorldEditor .NET — edición manual de capas (2026-10-31)
+
+- Añadidos comandos de edición para establecer el GRH de las capas 1, 2, 3 y
+  4 de la celda seleccionada.
+- La entrada se valida entre `0` y `32767`, se marca `Changed` y se integra con
+  el deshacer de un nivel.
+- La adaptación corresponde al bloque de asignación de
+  `MapData(tX, tY).Graphic(capa).GrhIndex` de `ClickEdit`.
+- Pendiente: mosaicos/autocompletado, borrado de capas, NPC, objetos,
+  translados, triggers y la pila completa de deshacer.
+
+### WorldEditor .NET — borrado completo de capas (2026-10-31)
+
+- Añadidos comandos para borrar completamente las capas 1–4.
+- Se mantiene el comportamiento de `Quitar_Capa`: capa 1 queda en GRH `1` y
+  capas 2–4 en `0`, recorriendo las 10.000 celdas.
+- Se solicita confirmación antes de aplicar la operación y se marca el mapa
+  como modificado.
+- La operación invalida el deshacer de un nivel porque la pila completa del
+  VB6 todavía no está migrada.
+
+### WorldEditor .NET — bloqueos globales (2026-10-31)
+
+- Añadidos `Bloquear todo el mapa` y `Quitar todos los bloqueos`, equivalentes
+  a `Bloqueo_Todo(1)` y `Bloqueo_Todo(0)` del VB6.
+- Ambas operaciones solicitan confirmación, recorren las 10.000 celdas,
+  actualizan `Changed` y refrescan la superficie.
+- Al ser operaciones globales, limpian el deshacer de un nivel hasta migrar la
+  pila completa.
+
+### WorldEditor .NET — rellenado completo de capas (2026-10-31)
+
+- Añadidos comandos para aplicar un GRH a todas las celdas de las capas 1–4,
+  equivalentes a la rama no mosaico de `Superficie_Todo`.
+- Se valida el GRH, se solicita confirmación, se actualiza `Changed` y se
+  refresca la superficie.
+- El modo mosaico/autocompletado queda pendiente hasta migrar `frmConfigSup`,
+  `mLargo`, `mAncho` y el desplazamiento del mosaico.
+
+### WorldEditor .NET — configuración avanzada de superficies (2026-10-31)
+
+- Añadido `SurfaceConfigForm` con diseñador WinForms, equivalente a
+  `frmConfigSup`.
+- Incluye mosaico, ancho/largo, desplazamiento X/Y y validación de valores.
+- `Opciones > Configuración avanzada de superficie...` actualiza la fórmula
+  usada por el rellenado completo de capas.
+- Añadida prueba para la fórmula con y sin mosaico.
+- Pendiente: vista previa avanzada y autocompletado por selección.
+
+### WorldEditor .NET — pintura individual con mosaico (2026-10-31)
+
+- Añadido `Edición > Pintar celda seleccionada...`.
+- Solicita capa y GRH base, calcula el GRH final con la configuración de
+  `SurfaceConfigForm` y las coordenadas de la celda, y marca `Changed`.
+- La operación utiliza el deshacer de un nivel.
+- Pendiente: vista previa avanzada y autocompletado por selección.
+
+### WorldEditor .NET — pincel continuo (2026-10-31)
+
+- Añadido `Edición > Activar pincel...` con configuración de capa y GRH base.
+- El control pinta mientras se arrastra el botón izquierdo, aplicando también
+  el patrón de mosaico y marcando `Changed`.
+- El pincel se desactiva automáticamente al crear o abrir otro mapa.
+- Pendiente: vista previa avanzada, autocompletado por selección y una pila de
+  deshacer que agrupe todo el trazo como una sola operación.

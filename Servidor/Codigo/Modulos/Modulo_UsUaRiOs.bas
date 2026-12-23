@@ -115,6 +115,9 @@ UserList(UserIndex).Char.CascoAnim = Casco
 
 Call SendData(sndRoute, sndIndex, sndMap, "CP" & UserList(UserIndex).Char.CharIndex & "," & Body & "," & Head & "," & Heading & "," & Arma & "," & Escudo & "," & UserList(UserIndex).Char.FX & "," & UserList(UserIndex).Char.loops & "," & Casco)
 
+If sndRoute = ToMap Then AvisarFrontera UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y, _
+    "CP" & UserList(UserIndex).Char.CharIndex & "," & Body & "," & Head & "," & Heading & "," & Arma & "," & Escudo & "," & UserList(UserIndex).Char.FX & "," & UserList(UserIndex).Char.loops & "," & Casco
+
 End Sub
 
 
@@ -180,6 +183,8 @@ On Error GoTo ErrorHandler
         Loop
     End If
     
+    AvisarFrontera UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y, "BP" & UserList(UserIndex).Char.CharIndex
+    
     MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).UserIndex = 0
     
     'Le mandamos el mensaje para que borre el personaje a los clientes que este en el mismo mapa
@@ -195,6 +200,17 @@ ErrorHandler:
         Call LogError("Error en EraseUserchar")
 
 End Sub
+
+' Mensaje que crea en el cliente a este jugador en la casilla (X, Y)
+Public Function MensajeCCUsuario(ByVal UserIndex As Integer, ByVal X As Integer, ByVal Y As Integer) As String
+    Dim Nombre As String
+
+    With UserList(UserIndex)
+        Nombre = .Name
+        If .GuildInfo.GuildName <> "" Then Nombre = Nombre & " <" & .GuildInfo.GuildName & ">"
+        MensajeCCUsuario = "CC" & .Char.Body & "," & .Char.Head & "," & .Char.Heading & "," & .Char.CharIndex & "," & X & "," & Y & "," & .Char.WeaponAnim & "," & .Char.ShieldAnim & "," & .Char.FX & "," & 999 & "," & .Char.CascoAnim & "," & Nombre & "," & CByte(Criminal(UserIndex))
+    End With
+End Function
 
 Sub MakeUserChar(sndRoute As Byte, sndIndex As Integer, sndMap As Integer, UserIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer)
 On Error Resume Next
@@ -214,15 +230,8 @@ If InMapBounds(Map, X, Y) Then
        MapData(Map, X, Y).UserIndex = UserIndex
        
        'Send make character command to clients
-       Dim klan$
-       klan$ = UserList(UserIndex).GuildInfo.GuildName
-       Dim bCr As Byte
-       bCr = Criminal(UserIndex)
-       If klan$ <> "" Then
-            Call SendData(sndRoute, sndIndex, sndMap, "CC" & UserList(UserIndex).Char.Body & "," & UserList(UserIndex).Char.Head & "," & UserList(UserIndex).Char.Heading & "," & UserList(UserIndex).Char.CharIndex & "," & X & "," & Y & "," & UserList(UserIndex).Char.WeaponAnim & "," & UserList(UserIndex).Char.ShieldAnim & "," & UserList(UserIndex).Char.FX & "," & 999 & "," & UserList(UserIndex).Char.CascoAnim & "," & UserList(UserIndex).Name & " <" & klan$ & ">" & "," & bCr)
-       Else
-            Call SendData(sndRoute, sndIndex, sndMap, "CC" & UserList(UserIndex).Char.Body & "," & UserList(UserIndex).Char.Head & "," & UserList(UserIndex).Char.Heading & "," & UserList(UserIndex).Char.CharIndex & "," & X & "," & Y & "," & UserList(UserIndex).Char.WeaponAnim & "," & UserList(UserIndex).Char.ShieldAnim & "," & UserList(UserIndex).Char.FX & "," & 999 & "," & UserList(UserIndex).Char.CascoAnim & "," & UserList(UserIndex).Name & "," & bCr)
-       End If
+       Call SendData(sndRoute, sndIndex, sndMap, MensajeCCUsuario(UserIndex, X, Y))
+       If sndRoute = ToMap Then AparecePersonaje Map, X, Y, False, UserIndex
 
 End If
 
@@ -619,6 +628,8 @@ If LegalPos(UserList(UserIndex).Pos.Map, nPos.X, nPos.Y, PuedeAtravesarAgua(User
     
     Call SendData(ToMapButIndex, UserIndex, UserList(UserIndex).Pos.Map, "MP" & UserList(UserIndex).Char.CharIndex & "," & nPos.X & "," & nPos.Y & "," & "1")
 
+    MuevePersonaje UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y, nPos.X, nPos.Y, False, UserIndex
+
     'Update map and user pos
     MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).UserIndex = 0
     UserList(UserIndex).Pos = nPos
@@ -773,11 +784,12 @@ For Y = YMinMapSize To YMaxMapSize
             If UserList(MapData(Map, X, Y).UserIndex).Flags.Invisible = 1 Then Call SendData(ToIndex, UserIndex, 0, "NOVER" & UserList(MapData(Map, X, Y).UserIndex).Char.CharIndex & ",1")
         End If
 
-        If MapData(Map, X, Y).NpcIndex > 0 Then
+        ' Lo propio en un margen cubierto no se ve: ahi se ve lo del vecino
+        If MapData(Map, X, Y).NpcIndex > 0 And Not EnMargenCubierto(Map, X, Y) Then
             Call MakeNPCChar(ToIndex, UserIndex, 0, MapData(Map, X, Y).NpcIndex, Map, X, Y)
         End If
 
-        If MapData(Map, X, Y).OBJInfo.ObjIndex > 0 Then
+        If MapData(Map, X, Y).OBJInfo.ObjIndex > 0 And Not EnMargenCubierto(Map, X, Y) Then
             Call MakeObj(ToIndex, UserIndex, 0, MapData(Map, X, Y).OBJInfo, Map, X, Y)
             
             If ObjData(MapData(Map, X, Y).OBJInfo.ObjIndex).ObjType = OBJTYPE_PUERTAS Then
@@ -788,6 +800,8 @@ For Y = YMinMapSize To YMaxMapSize
         
     Next X
 Next Y
+
+Call EnviarFranjas(UserIndex)
 
 End Sub
 

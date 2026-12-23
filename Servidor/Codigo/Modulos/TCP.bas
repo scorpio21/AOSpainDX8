@@ -819,6 +819,9 @@ Dim dec$
 Dim nfile As Integer
 Dim ret As Long
 
+' Mundo continuo: algunos avisos tambien se ven desde el mapa vecino
+Call ReenviarSiSeVe(sndRoute, sndIndex, sndData)
+
 sndData = sndData & ENDC
 
 

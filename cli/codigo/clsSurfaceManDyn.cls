@@ -168,7 +168,6 @@ On Error GoTo errhandler
  
     Dim newSurface As SURFACE_ENTRY_DYN
     Dim surface_desc As D3DSURFACE_DESC
-    Dim texture_info As D3DXIMAGE_INFO
     Dim InfoHead As INFOHEADER
     Dim Buffer() As Byte
    
@@ -187,15 +186,15 @@ On Error GoTo errhandler
                 If FileSize > 0 Then
                     ReDim Buffer(0 To FileSize - 1)
                     Get #FileNum, , Buffer
+                    ' No pedir D3DXIMAGE_INFO: DirectX escribe fuera de la estructura y el .exe se cierra
                     Set .Surface = DirectD3D.CreateTextureFromFileInMemoryEx(DirectDevice, Buffer(0), FileSize, _
                             D3DX_DEFAULT, D3DX_DEFAULT, 3, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_FILTER_NONE, _
-                            D3DX_FILTER_NONE, &HFF000000, texture_info, ByVal 0)
+                            D3DX_FILTER_NONE, &HFF000000, ByVal 0, ByVal 0)
                     If LogsEnabled And Log_Inventario Then
                             LogLimited "Inventario_Texture.log", _
                             "LOAD TEXTURE FileIndex=" & fileIndex & _
                             " BMP=" & App.Path & "\Graficos\" & fileIndex & ".bmp" & _
-                            " Size=" & FileSize & _
-                            " DX8=" & texture_info.Width & "x" & texture_info.Height, 100
+                            " Size=" & FileSize, 100
                     End If
                     Erase Buffer
                 End If

@@ -385,7 +385,7 @@ Private Sub Conectar_Click(Index As Integer)
 
     ' Validaciï¿½n de campos
     If NameTxt.Text = "" Or PasswordTxt.Text = "" Then
-        MsgBox "Ingrese Nombre de Cuenta y Contraseï¿½a.", vbExclamation
+        MsgBox "Ingrese Nombre de Cuenta y Contraseña.", vbExclamation
         Exit Sub
     End If
 
@@ -454,7 +454,7 @@ Private Sub EliminarCuenta_Click()
     If sAccount = "" Then Exit Sub
     
     Dim sPass As String
-    sPass = InputBox("Para borrar la cuenta " & sAccount & " escriba su CONTRASEï¿½A:", "VALIDACION DE SEGURIDAD")
+    sPass = InputBox("Para borrar la cuenta " & sAccount & " escriba su CONTRASEÑA:", "VALIDACION DE SEGURIDAD")
     If sPass = "" Then Exit Sub
     
     Dim sMail As String

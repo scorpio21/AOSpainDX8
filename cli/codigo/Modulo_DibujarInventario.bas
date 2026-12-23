@@ -139,6 +139,9 @@ End If
         End If
     End If
 
+    ' Marco rojo en el objeto seleccionado
+    If iX = ItemElegido Then frmMain.picInv.Line (rDest.Left, rDest.Top)-(rDest.Right - 1, rDest.Bottom - 1), vbRed, B
+
     rDest.Left = rDest.Left + 32
     rDest.Right = rDest.Right + 32
     If rDest.Left >= 160 Then

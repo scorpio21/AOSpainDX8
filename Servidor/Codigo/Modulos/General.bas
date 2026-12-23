@@ -376,6 +376,9 @@ Else
     Call LoadMapData
 End If
 
+' Mundo continuo: que mapa hay al otro lado de cada borde (sin el archivo, como siempre)
+Call CargarVecinos(DatPath & "vecinos.ini", NumMaps)
+
 '�?�?�?�?�?�?�?�?�?�?�?�?�?�?��?�?�?�?�?�?�?�?�?�?�?�?�?�?�
 
 Dim LoopC As Integer

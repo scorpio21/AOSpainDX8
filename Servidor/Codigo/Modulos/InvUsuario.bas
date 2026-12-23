@@ -283,6 +283,7 @@ If MapData(Map, X, Y).OBJInfo.Amount <= 0 Then
     MapData(Map, X, Y).OBJInfo.ObjIndex = 0
     MapData(Map, X, Y).OBJInfo.Amount = 0
     Call SendData(sndRoute, sndIndex, sndMap, "BO" & X & "," & Y)
+    If sndRoute = ToMap Then QuitaObjeto Map, X, Y
 End If
 
 End Sub
@@ -293,7 +294,10 @@ Sub MakeObj(ByVal sndRoute As Byte, ByVal sndIndex As Integer, ByVal sndMap As I
 MapData(Map, X, Y).OBJInfo = Obj
 If (Obj.ObjIndex > 964) Then Obj.ObjIndex = Obj.ObjIndex - 1
 
-Call SendData(sndRoute, sndIndex, sndMap, "HO" & ObjData(Obj.ObjIndex).GrhIndex & "," & X & "," & Y)
+If Not (sndRoute = ToMap And EnMargenCubierto(Map, X, Y)) Then
+    Call SendData(sndRoute, sndIndex, sndMap, "HO" & ObjData(Obj.ObjIndex).GrhIndex & "," & X & "," & Y)
+End If
+If sndRoute = ToMap Then ApareceObjeto Map, X, Y, ObjData(Obj.ObjIndex).GrhIndex
 
 'UlISES:Hay que diseñar limites para Obj.ObjIndex
 End Sub

@@ -403,6 +403,12 @@ errhandler:
     Call LogError("Error en CrearNPC")
 End Sub
 
+Public Function MensajeCCNPC(ByVal NpcIndex As Integer, ByVal X As Integer, ByVal Y As Integer) As String
+    With Npclist(NpcIndex).Char
+        MensajeCCNPC = "CC" & .Body & "," & .Head & "," & .Heading & "," & .CharIndex & "," & X & "," & Y
+    End With
+End Function
+
 Sub MakeNPCChar(sndRoute As Byte, sndIndex As Integer, sndMap As Integer, NpcIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer)
 
 
@@ -417,7 +423,10 @@ End If
 
 MapData(Map, X, Y).NpcIndex = NpcIndex
 
-Call SendData(sndRoute, sndIndex, sndMap, "CC" & Npclist(NpcIndex).Char.Body & "," & Npclist(NpcIndex).Char.Head & "," & Npclist(NpcIndex).Char.Heading & "," & Npclist(NpcIndex).Char.CharIndex & "," & X & "," & Y)
+If Not (sndRoute = ToMap And EnMargenCubierto(Map, X, Y)) Then
+    Call SendData(sndRoute, sndIndex, sndMap, MensajeCCNPC(NpcIndex, X, Y))
+End If
+If sndRoute = ToMap Then AparecePersonaje Map, X, Y, True, NpcIndex
 
 End Sub
 
@@ -428,6 +437,8 @@ If NpcIndex > 0 Then
     Npclist(NpcIndex).Char.Head = Head
     Npclist(NpcIndex).Char.Heading = Heading
     Call SendData(sndRoute, sndIndex, sndMap, "CP" & Npclist(NpcIndex).Char.CharIndex & "," & Body & "," & Head & "," & Heading)
+    If sndRoute = ToMap Then AvisarFrontera Npclist(NpcIndex).Pos.Map, Npclist(NpcIndex).Pos.X, Npclist(NpcIndex).Pos.Y, _
+        "CP" & Npclist(NpcIndex).Char.CharIndex & "," & Body & "," & Head & "," & Heading
 End If
 
 End Sub
@@ -442,6 +453,8 @@ If Npclist(NpcIndex).Char.CharIndex = LastChar Then
         If LastChar < 1 Then Exit Do
     Loop
 End If
+
+AvisarFrontera Npclist(NpcIndex).Pos.Map, Npclist(NpcIndex).Pos.X, Npclist(NpcIndex).Pos.Y, "BP" & Npclist(NpcIndex).Char.CharIndex
 
 'Quitamos del mapa
 MapData(Npclist(NpcIndex).Pos.Map, Npclist(NpcIndex).Pos.X, Npclist(NpcIndex).Pos.Y).NpcIndex = 0
@@ -474,7 +487,7 @@ On Error GoTo errh
                 If Npclist(NpcIndex).Flags.AguaValida = 0 And HayAgua(Npclist(NpcIndex).Pos.Map, nPos.X, nPos.Y) Then Exit Sub
                 If Npclist(NpcIndex).Flags.TierraInvalida = 1 And Not HayAgua(Npclist(NpcIndex).Pos.Map, nPos.X, nPos.Y) Then Exit Sub
                 
-                Call SendData(ToMap, 0, Npclist(NpcIndex).Pos.Map, "MP" & Npclist(NpcIndex).Char.CharIndex & "," & nPos.X & "," & nPos.Y)
+                Call MueveNPC(NpcIndex, nPos.X, nPos.Y)
             
                 'Update map and user pos
                 MapData(Npclist(NpcIndex).Pos.Map, Npclist(NpcIndex).Pos.X, Npclist(NpcIndex).Pos.Y).NpcIndex = 0
@@ -490,7 +503,7 @@ On Error GoTo errh
                 If Npclist(NpcIndex).Flags.AguaValida = 0 And HayAgua(Npclist(NpcIndex).Pos.Map, nPos.X, nPos.Y) Then Exit Sub
                 If Npclist(NpcIndex).Flags.TierraInvalida = 1 And Not HayAgua(Npclist(NpcIndex).Pos.Map, nPos.X, nPos.Y) Then Exit Sub
                 
-                Call SendData(ToMap, 0, Npclist(NpcIndex).Pos.Map, "MP" & Npclist(NpcIndex).Char.CharIndex & "," & nPos.X & "," & nPos.Y)
+                Call MueveNPC(NpcIndex, nPos.X, nPos.Y)
                 'Update map and user pos
                 MapData(Npclist(NpcIndex).Pos.Map, Npclist(NpcIndex).Pos.X, Npclist(NpcIndex).Pos.Y).NpcIndex = 0
                 Npclist(NpcIndex).Pos = nPos
