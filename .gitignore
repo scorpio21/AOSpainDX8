@@ -26,3 +26,5 @@ Aodrag9/
 # Graficos apartados porque el juego no los usa
 cli/Graficos/noseusa/
 cli/Init/panel_misiones.ini
+# imagenes de otro juego, solo para uso local
+cli/Graficos/Quest/

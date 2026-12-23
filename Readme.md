@@ -115,6 +115,8 @@ python Herramientas/generar_interfaz.py
 
 ## Documentación
 
+- [Wiki de misiones](docs/wiki/Misiones.md) (se regenera con `python Herramientas/generar_wiki.py`)
+- [Diseño: misiones y panel](docs/superpowers/specs/2026-12-23-misiones-panel-design.md)
 - [Estudio del mundo continuo](docs/estudio-mundo-continuo.md)
 - [Diseño: terreno de los mapas vecinos](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-a-design.md)
 - [Diseño: visibilidad entre mapas](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-b-design.md)

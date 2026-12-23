@@ -34,6 +34,9 @@ Private DestinoY As Integer
 Private ProximaPregunta As Long
 Private MarcaNpc(1 To 10000) As Byte    ' por CharIndex: 1 = !, 2 = ?
 Private ProximaMarca As Long
+' Imagenes de Graficos\Quest (1 = !, 2 = ?). Si faltan, la marca se dibuja a cuadros
+Private Imagen(1 To 2) As Direct3DTexture8
+Private ImagenBuscada As Boolean
 
 Private Arrastrando As Boolean
 Private AgarreX As Long
@@ -343,6 +346,14 @@ Public Sub DibujarMarca(ByVal CharIndex As Long, ByVal X As Long, ByVal Y As Lon
     Dim Color As Long
 
     If MarcaNpc(CharIndex) = 0 Then Exit Sub
+    Y = Y + Abs((GetTickCount \ 90) Mod 8 - 4)   ' sube y baja un poco
+
+    If Not ImagenBuscada Then CargarImagenes
+    If Not Imagen(MarcaNpc(CharIndex)) Is Nothing Then
+        PintarImagen Imagen(MarcaNpc(CharIndex)), X - 16, Y - 6
+        Exit Sub
+    End If
+
     If MarcaNpc(CharIndex) = 1 Then
         Dibujo = Array(".##.", ".##.", ".##.", ".##.", ".##.", "....", ".##.", ".##.")
         Color = D3DColorARGB(255, 255, 205, 40)
@@ -351,12 +362,56 @@ Public Sub DibujarMarca(ByVal CharIndex As Long, ByVal X As Long, ByVal Y As Lon
         Color = D3DColorARGB(255, 110, 230, 90)
     End If
     X = X - Len(Dibujo(0)) * 3 \ 2
-    Y = Y + Abs((GetTickCount \ 90) Mod 8 - 4)   ' sube y baja un poco
 
     SinTextura True
     Pintar Dibujo, X, Y, 1, D3DColorARGB(255, 20, 12, 0)     ' borde
     Pintar Dibujo, X, Y, 0, Color
     SinTextura False
+End Sub
+
+' Las imagenes miden 16x18: caben arriba a la izquierda de una textura de 32x32
+Private Sub CargarImagenes()
+    Dim Nombres As Variant
+    Dim Datos() As Byte
+    Dim Fichero As String
+    Dim i As Integer, F As Integer
+
+    ImagenBuscada = True
+    Nombres = Array("exclamation-gold", "question-gold")
+    For i = 1 To 2
+        Fichero = App.Path & "\Graficos\Quest\" & Nombres(i - 1) & ".png"
+        If Dir$(Fichero) <> "" Then
+            F = FreeFile
+            Open Fichero For Binary Access Read As #F
+                ReDim Datos(0 To LOF(F) - 1)
+                Get #F, , Datos
+            Close #F
+            Set Imagen(i) = DirectD3D8.CreateTextureFromFileInMemoryEx(DirectDevice, Datos(0), UBound(Datos) + 1, _
+                32, 32, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_FILTER_NONE, _
+                D3DX_FILTER_NONE, ByVal 0, ByVal 0, ByVal 0)
+        End If
+    Next i
+End Sub
+
+' Al doble de tamano y sin suavizar, para que se vea nitida
+Private Sub PintarImagen(Textura As Direct3DTexture8, ByVal X As Long, ByVal Y As Long)
+    Dim v(3) As TLVERTEX
+    Dim i As Long
+
+    For i = 0 To 3
+        v(i).X = X - 0.5 + (i And 1) * 32
+        v(i).Y = Y - 0.5 + (i \ 2) * 36
+        v(i).tu = (i And 1) * 0.5
+        v(i).tv = (i \ 2) * 18 / 32
+        v(i).rhw = 1
+        v(i).Color = -1
+    Next i
+    With DirectDevice
+        .SetTexture 0, Textura
+        .SetTextureStageState 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE
+        .DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, v(0), Len(v(0))
+        .SetTextureStageState 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR
+    End With
 End Sub
 
 Private Sub Pintar(Dibujo As Variant, ByVal X As Long, ByVal Y As Long, ByVal Borde As Long, ByVal Color As Long)
