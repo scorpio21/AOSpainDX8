@@ -18,7 +18,7 @@
 | Moverlo | Arrastra la barra «Misiones» |
 | Plegarlo | Pulsa la flecha de la derecha |
 | Cerrarlo y abrirlo | La X y **F3** |
-| Seguir una misión | Clic sobre ella: las flechas te llevan |
+| Seguir una misión | Clic sobre ella. Las flechas te llevan al NPC cuando toca ir a verlo; las criaturas y los objetos los buscas tú |
 | Abandonarla | Dos clics derechos en menos de 3 segundos |
 
 ## Quién da misiones

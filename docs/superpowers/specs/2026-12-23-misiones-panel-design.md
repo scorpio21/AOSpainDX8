@@ -122,3 +122,9 @@ Se adelantan las flechas al mismo mapa y entre mapas. Las marcas `!`/`?` se aña
 - Destino: la criatura viva más cercana; si está en otro mapa, la salida más cercana del camino más corto; con la misión cumplida, quien la recibe.
 - Los objetos que hay que llevar no tienen flecha: no hay un sitio fijo donde conseguirlos.
 - Con el panel cerrado no hay flechas. `ZQG` no cuenta como actividad del jugador.
+
+## Flechas por el camino
+
+Solo apuntan al NPC que recibe la mision (cumplida o de ir a hablar), nunca a las criaturas.
+
+Las flechas no van en recto al destino: el servidor busca el camino a pie en el mapa actual y apunta al punto mas lejano al que se puede ir en linea recta. Si no se llega (mostrador, puerta cerrada), va a la casilla mas cercana.

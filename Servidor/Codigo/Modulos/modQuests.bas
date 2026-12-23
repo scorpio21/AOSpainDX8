@@ -556,19 +556,16 @@ Public Function QuestDestino(ByVal UserIndex As Integer, ByVal Id As Integer, By
     Dim cx As Integer, cy As Integer
     Dim Mejor As Long, D As Long
     Dim Destino() As Boolean
+    Dim Meta(1 To 100, 1 To 100) As Boolean     ' casillas de este mapa a las que ir
 
     If Id < 1 Or Id > MAX_QUESTS Then Exit Function
     n = Ranura(UserIndex, Id)
     If n = 0 Then Exit Function
 
-    ' cumplida: a quien la entrega. Si no, a la criatura; los objetos no tienen un sitio fijo
-    If Cumplida(UserIndex, n) Then
-        Npc = Quests(Id).NpcEntrega
-    ElseIf Quests(Id).MatarNpc > 0 And UserList(UserIndex).Misiones.Activa(n).Muertes < Quests(Id).MatarCant Then
-        Npc = Quests(Id).MatarNpc
-    Else
-        Exit Function
-    End If
+    ' solo hacia quien la recibe, cumplida o de ir a hablar. Las criaturas y los objetos
+    ' que pide los busca el jugador
+    If Not Cumplida(UserIndex, n) Then Exit Function
+    Npc = Quests(Id).NpcEntrega
 
     Aqui = UserList(UserIndex).Pos.Map
     ReDim Destino(1 To UBound(MapData, 1))
@@ -577,6 +574,7 @@ Public Function QuestDestino(ByVal UserIndex As Integer, ByVal Id As Integer, By
         If Npclist(i).Flags.NPCActive And Npclist(i).Numero = Npc Then
             With Npclist(i).Pos
                 If .Map = Aqui Then
+                    Meta(.X, .Y) = True
                     D = Abs(.X - UserList(UserIndex).Pos.X) + Abs(.Y - UserList(UserIndex).Pos.Y)
                     If D < Mejor Then
                         Mejor = D: X = .X: Y = .Y
@@ -588,7 +586,10 @@ Public Function QuestDestino(ByVal UserIndex As Integer, ByVal Id As Integer, By
             End With
         End If
     Next i
-    If QuestDestino Then Exit Function
+    If QuestDestino Then
+        Call SeguirCamino(UserIndex, Meta, X, Y)
+        Exit Function
+    End If
 
     ' no hay ninguna aqui: a la salida mas cercana del camino
     On Error Resume Next
@@ -604,6 +605,7 @@ Public Function QuestDestino(ByVal UserIndex As Integer, ByVal Id As Integer, By
     For cy = 1 To 100
         For cx = 1 To 100
             If MapData(Aqui, cx, cy).TileExit.Map = Paso Then
+                Meta(cx, cy) = True
                 D = Abs(cx - UserList(UserIndex).Pos.X) + Abs(cy - UserList(UserIndex).Pos.Y)
                 If D < Mejor Then
                     Mejor = D: X = cx: Y = cy
@@ -612,7 +614,97 @@ Public Function QuestDestino(ByVal UserIndex As Integer, ByVal Id As Integer, By
             End If
         Next cx
     Next cy
+    If QuestDestino Then Call SeguirCamino(UserIndex, Meta, X, Y)
 End Function
+
+' Por donde se puede andar; las salidas a otro mapa no, que te sacarian del camino
+Private Function Pisable(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer, ByVal Navega As Boolean) As Boolean
+    If X < 1 Or X > 100 Or Y < 1 Or Y > 100 Then Exit Function
+    If MapData(Map, X, Y).Blocked = 1 Then Exit Function
+    If MapData(Map, X, Y).TileExit.Map > 0 Then Exit Function
+    Pisable = (HayAgua(Map, X, Y) = Navega)
+End Function
+
+' Se puede ir en linea recta del jugador a la casilla sin chocar
+Private Function ALaVista(ByVal Map As Integer, ByVal X0 As Integer, ByVal Y0 As Integer, ByVal X1 As Integer, ByVal Y1 As Integer, ByVal Navega As Boolean) As Boolean
+    Dim i As Integer, n As Integer
+
+    n = 2 * (Abs(X1 - X0) + Abs(Y1 - Y0))
+    For i = 1 To n - 1
+        If Not Pisable(Map, Int(X0 + (X1 - X0) * i / n + 0.5), Int(Y0 + (Y1 - Y0) * i / n + 0.5), Navega) Then Exit Function
+    Next i
+    ALaVista = True
+End Function
+
+' Cambia X,Y (el destino) por el punto del camino a pie al que se puede ir en recto,
+' para que las flechas no atraviesen paredes. Si no se llega (mostrador, puerta
+' cerrada), el camino va hasta la casilla mas cercana al destino
+Private Sub SeguirCamino(ByVal UserIndex As Integer, Meta() As Boolean, ByRef X As Integer, ByRef Y As Integer)
+    Dim Antes(1 To 10000) As Integer, Cola(1 To 10000) As Integer, Ruta(1 To 10000) As Integer
+    Dim Ini As Integer, Fin As Integer, C As Integer, V As Integer, Ultima As Integer
+    Dim n As Integer, i As Integer, k As Integer
+    Dim cx As Integer, cy As Integer, vx As Integer, vy As Integer
+    Dim Map As Integer, X0 As Integer, Y0 As Integer
+    Dim Cerca As Long, D As Long
+    Dim Navega As Boolean, Llega As Boolean
+
+    Map = UserList(UserIndex).Pos.Map
+    X0 = UserList(UserIndex).Pos.X
+    Y0 = UserList(UserIndex).Pos.Y
+    Navega = (UserList(UserIndex).Flags.Navegando = 1)
+
+    ' una casilla es el numero (y - 1) * 100 + x
+    Cola(1) = (Y0 - 1) * 100 + X0: Ini = 1: Fin = 1
+    Antes(Cola(1)) = -1
+    Ultima = Cola(1)
+    Cerca = Abs(X - X0) + Abs(Y - Y0)
+
+    Do While Ini <= Fin And Not Llega
+        C = Cola(Ini): Ini = Ini + 1
+        cx = (C - 1) Mod 100 + 1: cy = (C - 1) \ 100 + 1
+        For k = 0 To 3
+            vx = cx + Choose(k + 1, -1, 1, 0, 0)
+            vy = cy + Choose(k + 1, 0, 0, -1, 1)
+            If vx >= 1 And vx <= 100 And vy >= 1 And vy <= 100 Then
+                V = (vy - 1) * 100 + vx
+                If Antes(V) = 0 Then
+                    If Meta(vx, vy) Then
+                        Antes(V) = C: Ultima = V: X = vx: Y = vy
+                        Llega = True
+                        Exit For
+                    ElseIf Pisable(Map, vx, vy, Navega) Then
+                        Antes(V) = C
+                        Fin = Fin + 1: Cola(Fin) = V
+                        D = Abs(X - vx) + Abs(Y - vy)
+                        If D < Cerca Then Cerca = D: Ultima = V
+                    End If
+                End If
+            End If
+        Next k
+    Loop
+
+    ' el camino, del destino hacia el jugador (sin contar su casilla)
+    C = Ultima
+    Do While Antes(C) > 0
+        n = n + 1: Ruta(n) = C
+        C = Antes(C)
+    Loop
+    If n = 0 Then Exit Sub
+
+    ' el punto mas lejano que se ve; Ruta(1) es el final
+    For i = 1 To n
+        If ALaVista(Map, X0, Y0, (Ruta(i) - 1) Mod 100 + 1, (Ruta(i) - 1) \ 100 + 1, Navega) Then Exit For
+    Next i
+    ' a menos de tres casillas el cliente no dibuja flechas: en las esquinas, un poco mas alla
+    If n - i + 1 < 4 Then i = n - 3
+    If i < 1 Then i = 1
+    If i > n Then i = n
+
+    vx = (Ruta(i) - 1) Mod 100 + 1: vy = (Ruta(i) - 1) \ 100 + 1
+    ' se ve el final y queda junto al destino: se apunta al destino mismo
+    If i = 1 And Abs(X - vx) + Abs(Y - vy) <= 3 Then Exit Sub
+    X = vx: Y = vy
+End Sub
 
 Public Sub QuestEnviarDestino(ByVal UserIndex As Integer, ByVal Id As Integer)
     Dim X As Integer, Y As Integer
