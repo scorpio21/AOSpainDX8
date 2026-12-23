@@ -155,8 +155,85 @@ def fondo():
     return img
 
 
+def comercio(titulo="COMERCIO", izquierda="EN VENTA", precio=True):
+    """Fondo de frmComerciar y, sin precio, de frmBancoObj (462 x 486)."""
+    w, h = 462, 486
+    img = escena(w, h, (0, 0, 800, 600), 0.42, 2.0)
+    d = ImageDraw.Draw(img)
+    filete(d, 0, 0, w - 1, h - 1)
+    texto(d, (w // 2, 19), titulo, F("georgiab.ttf", 17))
+    for x0, x1 in ((60, 150), (312, 402)):
+        d.line((x0, 19, x1, 19), fill=PLATA); d.line((x0, 20, x1, 20), fill=(14, 14, 22))
+        gema(d, x0, 19, 3); gema(d, x1, 19, 3)
+    caja(img, 10, 36, 451, 108)
+    hundido(img, 17, 43, 444, 101)
+    d = ImageDraw.Draw(img)
+    filete(d, 19, 48, 64, 93)
+    d.rectangle((24, 53, 59, 88), fill=(0, 0, 0))                       # aqui va el dibujo del objeto
+    d.line((268, 50, 268, 94), fill=(92, 94, 120))
+    pequena = F("georgiab.ttf", 10)
+    if precio:
+        texto(d, (74, 70), "PRECIO", pequena, (250, 214, 90), "lm")
+    texto(d, (74, 89), "CANTIDAD", pequena, ROTULO, "lm")
+    texto(d, (356, 53), "ATRIBUTOS", pequena)
+    for x0, rotulo in ((14, izquierda), (238, "TU INVENTARIO")):
+        caja(img, x0, 130, x0 + 209, 404)
+        hundido(img, x0 + 8, 138, x0 + 201, 402)
+        d = ImageDraw.Draw(img)
+        texto(d, (x0 + 105, 121), rotulo, F("georgiab.ttf", 12))
+    texto(d, (196, 463), "CANTIDAD", F("georgiab.ttf", 11), ancla="rm")
+    hundido(img, 204, 453, 278, 473)
+    d = ImageDraw.Draw(img)
+    for x, y in ((8, 8), (w - 9, 8), (8, h - 9), (w - 9, h - 9)):
+        gema(d, x, y, 4, (30, 80, 160))
+    return img
+
+
+def intercambio():
+    """Fondo de frmComerciarUsu (420 x 448)."""
+    w, h = 420, 448
+    img = escena(w, h, (0, 0, 800, 600), 0.42, 2.0)
+    d = ImageDraw.Draw(img)
+    filete(d, 0, 0, w - 1, h - 1)
+    texto(d, (w // 2, 19), "INTERCAMBIO", F("georgiab.ttf", 16))
+    for x0, x1 in ((40, 130), (290, 380)):
+        d.line((x0, 19, x1, 19), fill=PLATA); d.line((x0, 20, x1, 20), fill=(14, 14, 22))
+        gema(d, x0, 19, 3); gema(d, x1, 19, 3)
+    caja(img, 10, 36, 409, 94)
+    hundido(img, 17, 43, 402, 87)
+    d = ImageDraw.Draw(img)
+    filete(d, 17, 43, 61, 87)
+    d.rectangle((22, 48, 56, 82), fill=(0, 0, 0))                       # aqui va el dibujo del objeto
+    for x0, rotulo in ((10, "TE OFRECEN"), (214, "TU OFERTA")):
+        caja(img, x0, 100, x0 + 195, 439)
+        hundido(img, x0 + 7, 122, x0 + 188, 432)
+        texto(ImageDraw.Draw(img), (x0 + 98, 111), rotulo, F("georgiab.ttf", 11))
+    return img
+
+
+def boton(w, h, s, tam, encendido=False, activo=True):
+    img = Image.new("RGB", (w, h))
+    placa(img, 0, 0, w - 1, h - 1, s, F("georgiab.ttf", tam), activo)
+    return ImageEnhance.Brightness(img).enhance(1.45) if encendido else img
+
+
 if __name__ == "__main__":
     SALIDA.mkdir(parents=True, exist_ok=True)
     for nombre, img in (("panel", panel()), ("inventario", centro(False)), ("hechizos", centro(True)), ("fondo", fondo())):
         img.save(SALIDA / f"{nombre}.jpg", quality=95)
         print(nombre, img.size)
+    for nombre, img in (("comercio", comercio()),
+                        ("comprar", boton(190, 28, "COMPRAR", 13)), ("comprar_on", boton(190, 28, "COMPRAR", 13, True)),
+                        ("vender", boton(190, 28, "VENDER", 13)), ("vender_on", boton(190, 28, "VENDER", 13, True)),
+                        ("salir", boton(80, 26, "SALIR", 11)), ("salir_on", boton(80, 26, "SALIR", 11, True))):
+        img.save(SALIDA / f"{nombre}.jpg", quality=95)
+        print(nombre, img.size)
+    img = comercio("BÓVEDA", "EN LA BÓVEDA", False); img.save(SALIDA / "banco.jpg", quality=95)
+    intercambio().save(SALIDA / "intercambio.jpg", quality=95)
+    for nombre, w, h, s, tam in (("retirar", 190, 28, "RETIRAR", 13), ("depositar", 190, 28, "DEPOSITAR", 13),
+                                 ("ofrecer", 176, 26, "OFRECER", 12), ("aceptar", 86, 26, "ACEPTAR", 10),
+                                 ("rechazar", 86, 26, "RECHAZAR", 10), ("cerrar", 84, 26, "CERRAR", 11)):
+        boton(w, h, s, tam).save(SALIDA / f"{nombre}.jpg", quality=95)
+        boton(w, h, s, tam, True).save(SALIDA / f"{nombre}_on.jpg", quality=95)
+        if nombre in ("aceptar", "rechazar"):
+            boton(w, h, s, tam, activo=False).save(SALIDA / f"{nombre}_off.jpg", quality=95)

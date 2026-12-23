@@ -139,18 +139,18 @@ Public Sub DrawGrhtoHdc(ByVal hwnd As Long, ByVal Hdc As Long, ByVal grhIdx As I
 '             " Bits=" & BiBitCount
 
     '--------------------------------------------------
-    ' Datos del GRH - Usar SourceRect en lugar de recalcular
+    ' Casilla del objeto dentro de la hoja: sale del propio GRH.
+    ' (SourceRect se ignora: comercio y boveda mandaban siempre la esquina 0,0)
     '--------------------------------------------------
     Dim sx As Long
     Dim sy As Long
     Dim pw As Long
     Dim ph As Long
 
-    ' Usar las coordenadas que nos pasaron en SourceRect
-    sx = SourceRect.Left
-    sy = SourceRect.Top
-    pw = SourceRect.Right - SourceRect.Left
-    ph = SourceRect.Bottom - SourceRect.Top
+    sx = GrhData(GrhIndex).sx
+    sy = GrhData(GrhIndex).sy
+    pw = GrhData(GrhIndex).pixelWidth
+    ph = GrhData(GrhIndex).pixelHeight
 
 '    LogError "BMP GRH: sx=" & sx & _
 '             " sy=" & sy & _

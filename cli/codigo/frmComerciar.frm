@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin VB.Form frmComerciar 
    BackColor       =   &H00000000&
-   BorderStyle     =   3  'Fixed Dialog
+   BorderStyle     =   0  'None
    ClientHeight    =   7290
    ClientLeft      =   45
    ClientTop       =   45
@@ -25,24 +25,31 @@ Begin VB.Form frmComerciar
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   285
-      Left            =   3105
+      Height          =   255
+      Left            =   3090
       TabIndex        =   9
       Text            =   "1"
-      Top             =   6690
-      Width           =   1080
+      Top             =   6825
+      Width           =   1065
+      Appearance      =   0  'Flat
+      BackColor       =   &H000D0909&
+      ForeColor       =   &H00F0E6E2&
+      BorderStyle     =   0  'None
+      Alignment       =   2  'Center
    End
    Begin VB.PictureBox Picture1 
       AutoRedraw      =   -1  'True
       BackColor       =   &H00000000&
       FillStyle       =   0  'Solid
-      Height          =   600
-      Left            =   435
+      Height          =   480
+      Left            =   390
       ScaleHeight     =   540
       ScaleWidth      =   495
       TabIndex        =   3
-      Top             =   750
-      Width           =   555
+      Top             =   825
+      Width           =   480
+      Appearance      =   0  'Flat
+      BorderStyle     =   0  'None
    End
    Begin VB.CommandButton Command2 
       Caption         =   "OK"
@@ -63,22 +70,12 @@ Begin VB.Form frmComerciar
       Top             =   6780
       Width           =   465
    End
-   Begin VB.ListBox List1 
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   3960
-      Index           =   1
-      Left            =   3855
-      TabIndex        =   1
-      Top             =   1800
-      Width           =   2490
+   Begin VB.Image imgSalir 
+      Height          =   390
+      Left            =   5430
+      MousePointer    =   99  'Custom
+      Top             =   6750
+      Width           =   1200
    End
    Begin VB.ListBox List1 
       BeginProperty Font 
@@ -90,12 +87,35 @@ Begin VB.Form frmComerciar
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   3960
+      Height          =   3900
+      Index           =   1
+      Left            =   3720
+      TabIndex        =   1
+      Top             =   2100
+      Width           =   2850
+      Appearance      =   0  'Flat
+      BackColor       =   &H000D0909&
+      ForeColor       =   &H00F0E6E2&
+   End
+   Begin VB.ListBox List1 
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   3900
       Index           =   0
-      Left            =   615
+      Left            =   360
       TabIndex        =   0
-      Top             =   1800
-      Width           =   2490
+      Top             =   2100
+      Width           =   2850
+      Appearance      =   0  'Flat
+      BackColor       =   &H000D0909&
+      ForeColor       =   &H00F0E6E2&
    End
    Begin VB.Label Label2 
       AutoSize        =   -1  'True
@@ -118,24 +138,24 @@ Begin VB.Form frmComerciar
       Width           =   645
    End
    Begin VB.Image Image1 
-      Height          =   330
+      Height          =   420
       Index           =   1
-      Left            =   3855
+      Left            =   3720
       MouseIcon       =   "frmComerciar.frx":0152
       MousePointer    =   99  'Custom
       Tag             =   "1"
-      Top             =   6165
-      Width           =   2460
+      Top             =   6180
+      Width           =   2850
    End
    Begin VB.Image Image1 
-      Height          =   330
+      Height          =   420
       Index           =   0
-      Left            =   615
+      Left            =   360
       MouseIcon       =   "frmComerciar.frx":02A4
       MousePointer    =   99  'Custom
       Tag             =   "1"
-      Top             =   6150
-      Width           =   2460
+      Top             =   6180
+      Width           =   2850
    End
    Begin VB.Label Label1 
       AutoSize        =   -1  'True
@@ -143,9 +163,9 @@ Begin VB.Form frmComerciar
       ForeColor       =   &H000000FF&
       Height          =   195
       Index           =   3
-      Left            =   3990
+      Left            =   4200
       TabIndex        =   8
-      Top             =   975
+      Top             =   1230
       Visible         =   0   'False
       Width           =   45
    End
@@ -155,9 +175,9 @@ Begin VB.Form frmComerciar
       ForeColor       =   &H000000FF&
       Height          =   195
       Index           =   4
-      Left            =   3990
+      Left            =   4200
       TabIndex        =   7
-      Top             =   630
+      Top             =   960
       Visible         =   0   'False
       Width           =   45
    End
@@ -167,9 +187,9 @@ Begin VB.Form frmComerciar
       ForeColor       =   &H000000FF&
       Height          =   195
       Index           =   2
-      Left            =   2730
+      Left            =   2280
       TabIndex        =   6
-      Top             =   1170
+      Top             =   1230
       Width           =   45
    End
    Begin VB.Label Label1 
@@ -178,9 +198,9 @@ Begin VB.Form frmComerciar
       ForeColor       =   &H000000FF&
       Height          =   195
       Index           =   1
-      Left            =   1800
+      Left            =   1950
       TabIndex        =   5
-      Top             =   750
+      Top             =   945
       Width           =   45
    End
    Begin VB.Label Label1 
@@ -189,9 +209,9 @@ Begin VB.Form frmComerciar
       ForeColor       =   &H000000FF&
       Height          =   195
       Index           =   0
-      Left            =   1125
+      Left            =   1110
       TabIndex        =   4
-      Top             =   450
+      Top             =   690
       Width           =   45
    End
 End
@@ -285,23 +305,58 @@ End Sub
 
 
 Private Sub Form_Load()
-'Cargamos la interfase
-Me.Picture = LoadPicture(App.Path & "\Graficos\comerciar.jpg")
-Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónComprar.jpg")
-Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botónvender.jpg")
+    Dim i As Integer
+    'Cargamos la interfase
+    Me.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\comercio.jpg")
+    Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\comprar.jpg")
+    Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\vender.jpg")
+    imgSalir.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\salir.jpg")
+    imgSalir.MouseIcon = Image1(0).MouseIcon
+    Command2.Visible = False
+    Label2.Visible = False
+    For i = 0 To 4
+        Label1(i).Font.Name = "Tahoma"
+        Label1(i).Font.Bold = True
+        Label1(i).ForeColor = Choose(i + 1, RGB(255, 225, 130), RGB(255, 215, 80), RGB(230, 234, 245), RGB(170, 205, 255), RGB(170, 205, 255))
+    Next i
 
 End Sub
 
 
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If Button = vbLeftButton And Y < 36 Then Call Auto_Drag(Me.hwnd)   ' se arrastra por el titulo
+End Sub
+
 Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
-If Image1(0).Tag = 0 Then
-    Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónComprar.jpg")
-    Image1(0).Tag = 1
-End If
-If Image1(1).Tag = 0 Then
-    Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botónvender.jpg")
-    Image1(1).Tag = 1
-End If
+    Call ApagarBotones
+End Sub
+
+Private Sub imgSalir_Click()
+    Call PlayWaveDS(SND_WAV_CLICK)
+    Call Command2_Click
+End Sub
+
+Private Sub imgSalir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    If imgSalir.Tag <> "on" Then
+        Call ApagarBotones
+        imgSalir.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\salir_on.jpg")
+        imgSalir.Tag = "on"
+    End If
+End Sub
+
+Private Sub ApagarBotones()
+    If Image1(0).Tag = 0 Then
+        Image1(0).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\comprar.jpg")
+        Image1(0).Tag = 1
+    End If
+    If Image1(1).Tag = 0 Then
+        Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\vender.jpg")
+        Image1(1).Tag = 1
+    End If
+    If imgSalir.Tag = "on" Then
+        imgSalir.Picture = LoadPicture(App.Path & "\Graficos\Interfaz\salir.jpg")
+        imgSalir.Tag = ""
+    End If
 End Sub
 
 Private Sub Image1_Click(Index As Integer)
@@ -340,24 +395,11 @@ NPCInvDim = 0
 End Sub
 
 Private Sub Image1_MouseMove(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
-Select Case Index
-    Case 0
-        If Image1(0).Tag = 1 Then
-                Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónComprarApretado.jpg")
-                Image1(0).Tag = 0
-                Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botónvender.jpg")
-                Image1(1).Tag = 1
-        End If
-        
-    Case 1
-        If Image1(1).Tag = 1 Then
-                Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botónvenderapretado.jpg")
-                Image1(1).Tag = 0
-                Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónComprar.jpg")
-                Image1(0).Tag = 1
-        End If
-        
-End Select
+    If Image1(Index).Tag = 1 Then
+        Call ApagarBotones
+        Image1(Index).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\" & IIf(Index = 0, "comprar", "vender") & "_on.jpg")
+        Image1(Index).Tag = 0
+    End If
 End Sub
 
 Private Sub list1_Click(Index As Integer)
@@ -372,6 +414,9 @@ DR.Left = 0
 DR.Top = 0
 DR.Right = 32
 DR.bottom = 32
+
+Label1(3).Visible = False
+Label1(4).Visible = False
 
 Select Case Index
     Case 0
@@ -414,12 +459,5 @@ End Sub
 '<-------------------------NUEVO-------------------------->
 '<-------------------------NUEVO-------------------------->
 Private Sub List1_MouseMove(Index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
-If Image1(0).Tag = 0 Then
-    Image1(0).Picture = LoadPicture(App.Path & "\Graficos\BotónComprar.jpg")
-    Image1(0).Tag = 1
-End If
-If Image1(1).Tag = 0 Then
-    Image1(1).Picture = LoadPicture(App.Path & "\Graficos\Botónvender.jpg")
-    Image1(1).Tag = 1
-End If
+    Call ApagarBotones
 End Sub
