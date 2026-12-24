@@ -1,65 +1,73 @@
 VERSION 5.00
 Begin VB.Form frmMSG 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "GM MESSENGER"
-   ClientHeight    =   3270
-   ClientLeft      =   150
-   ClientTop       =   435
-   ClientWidth     =   2445
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Mensajes a los GM"
+   ClientHeight    =   6000
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   5700
    ControlBox      =   0   'False
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmMSG"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   3270
-   ScaleWidth      =   2445
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command1 
-      Caption         =   "Ok"
+   ScaleHeight     =   400
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   380
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.ListBox List1 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   405
-      Left            =   180
-      MouseIcon       =   "frmMSG.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   2685
-      Width           =   1935
-   End
-   Begin VB.ListBox List1 
-      Height          =   2010
-      Left            =   180
-      TabIndex        =   1
-      Top             =   450
-      Width           =   1980
-   End
-   Begin VB.Label Label1 
-      AutoSize        =   -1  'True
-      Caption         =   "Usuarios"
-      Height          =   195
-      Left            =   840
+      ForeColor       =   &H00F0D6E2&
+      Height          =   2970
+      Left            =   495
       TabIndex        =   0
-      Top             =   120
-      Width           =   615
+      Top             =   1275
+      Width           =   4710
    End
-   Begin VB.Menu menU_usuario 
-      Caption         =   "Usuario"
-      Visible         =   0   'False
-      Begin VB.Menu mnuIR 
-         Caption         =   "Ir donde esta el usuario"
-      End
-      Begin VB.Menu mnutraer 
-         Caption         =   "Traer usuario"
-      End
-      Begin VB.Menu mnuBorrar 
-         Caption         =   "Borrar mensaje"
-      End
+   Begin VB.Image mnuIR 
+      Height          =   480
+      Left            =   450
+      MousePointer    =   1
+      Tag             =   "b_ir-con-el_100"
+      Top             =   4440
+      Width           =   1500
+   End
+   Begin VB.Image mnutraer 
+      Height          =   480
+      Left            =   2100
+      MousePointer    =   1
+      Tag             =   "b_traerlo_100"
+      Top             =   4440
+      Width           =   1500
+   End
+   Begin VB.Image mnuBorrar 
+      Height          =   480
+      Left            =   3750
+      MousePointer    =   1
+      Tag             =   "b_borrar_100"
+      Top             =   4440
+      Width           =   1500
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   1725
+      MousePointer    =   1
+      Tag             =   "b_cerrar_150"
+      Top             =   5250
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmMSG"
@@ -124,22 +132,12 @@ Me.Visible = False
 List1.Clear
 End Sub
 
-Private Sub Form_Load()
-List1.Clear
-
-End Sub
 
 Private Sub list1_Click()
 Dim ind As Integer
 ind = Val(ReadField(2, List1.List(List1.ListIndex), Asc("-")))
 End Sub
 
-Private Sub List1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
-If Button = vbRightButton Then
-    PopupMenu menU_usuario
-End If
-
-End Sub
 
 Private Sub mnuBorrar_Click()
 If List1.ListIndex < 0 Then Exit Sub
@@ -150,9 +148,63 @@ List1.RemoveItem List1.ListIndex
 End Sub
 
 Private Sub mnuIR_Click()
+If List1.ListIndex < 0 Then Exit Sub
 SendData ("/IRA " & ReadField(1, List1.List(List1.ListIndex), Asc("-")))
 End Sub
 
 Private Sub mnutraer_Click()
+If List1.ListIndex < 0 Then Exit Sub
 SendData ("/SUM " & ReadField(1, List1.List(List1.ListIndex), Asc("-")))
+End Sub
+
+Private Sub Form_Load()
+    Call Vestir(Me)
+    List1.Clear
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub mnuIR_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub mnuIR_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, mnuIR)
+End Sub
+
+Private Sub mnutraer_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub mnutraer_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, mnutraer)
+End Sub
+
+Private Sub mnuBorrar_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub mnuBorrar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, mnuBorrar)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
 End Sub

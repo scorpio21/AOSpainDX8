@@ -1,77 +1,79 @@
 VERSION 5.00
 Begin VB.Form frmCarp 
-   Caption         =   "Carpintero"
-   ClientHeight    =   3420
-   ClientLeft      =   60
-   ClientTop       =   345
-   ClientWidth     =   4680
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Carpintería"
+   ClientHeight    =   5850
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   5700
    ControlBox      =   0   'False
-   LinkTopic       =   "Form1"
-   ScaleHeight     =   3420
-   ScaleWidth      =   4680
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.TextBox Text1 
-      Height          =   285
-      Left            =   3360
-      MaxLength       =   4
-      TabIndex        =   3
-      Text            =   "1"
-      Top             =   2520
-      Width           =   975
-   End
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmCarp"
+   MaxButton       =   0   'False
+   MinButton       =   0   'False
+   ScaleHeight     =   390
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   380
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox lstArmas 
-      Height          =   2205
-      Left            =   270
-      TabIndex        =   2
-      Top             =   240
-      Width           =   4080
-   End
-   Begin VB.CommandButton Command3 
-      Caption         =   "Construir"
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   435
-      Left            =   2640
-      MouseIcon       =   "frmCarp.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   1
-      Top             =   2910
-      Width           =   1710
-   End
-   Begin VB.CommandButton Command4 
-      Caption         =   "Salir"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   435
-      Left            =   255
-      MouseIcon       =   "frmCarp.frx":0152
-      MousePointer    =   99  'Custom
+      ForeColor       =   &H00F0D6E2&
+      Height          =   3390
+      Left            =   495
       TabIndex        =   0
-      Top             =   2910
-      Width           =   1710
+      Top             =   945
+      Width           =   4710
    End
-   Begin VB.Label Label1 
-      AutoSize        =   -1  'True
-      Caption         =   "Cantidad:"
-      Height          =   195
-      Left            =   2640
-      TabIndex        =   4
-      Top             =   2520
-      Width           =   675
+   Begin VB.TextBox Text1 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   4020
+      MaxLength       =   4
+      TabIndex        =   1
+      Text            =   "1"
+      Top             =   4575
+      Width           =   1110
+   End
+   Begin VB.Image Command4 
+      Height          =   480
+      Left            =   525
+      MousePointer    =   1
+      Tag             =   "b_salir_150"
+      Top             =   5100
+      Width           =   2250
+   End
+   Begin VB.Image Command3 
+      Height          =   480
+      Left            =   2925
+      MousePointer    =   1
+      Tag             =   "b_construir_150"
+      Top             =   5100
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmCarp"
@@ -158,6 +160,44 @@ Unload Me
 End Sub
 
 Private Sub Form_Deactivate()
+On Error Resume Next     ' puede haber un aviso delante
 Me.SetFocus
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command4_Click
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command3_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command4_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command4_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command4)
+End Sub
+
+Private Sub Command3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command3)
+End Sub

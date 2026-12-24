@@ -57,7 +57,7 @@ def centrado(d, w, h, s, tam, color):
     d.text((x, y), s, font=f, anchor="ls", fill=color)
 
 
-def boton(s, w, h, vivo):
+def boton(s, w, h, vivo, tam=15):
     img = Image.new("RGB", (w, h))
     d = ImageDraw.Draw(img)
     a, b = ((150, 96, 214), (92, 52, 150)) if vivo else ((112, 66, 170), (62, 34, 108))
@@ -65,7 +65,7 @@ def boton(s, w, h, vivo):
         d.line((0, y, w, y), fill=tuple(int(p + (q - p) * y / h) for p, q in zip(a, b)))
     d.rectangle((0, 0, w - 1, h - 1), outline=ORO, width=2)
     d.rectangle((3, 3, w - 4, h - 4), outline=(150, 116, 200))
-    centrado(d, w, h, s, 15, (255, 244, 214) if vivo else (240, 224, 190))
+    centrado(d, w, h, s, tam, (255, 244, 214) if vivo else (240, 224, 190))
     return img
 
 

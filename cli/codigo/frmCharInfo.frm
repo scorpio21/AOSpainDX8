@@ -1,264 +1,402 @@
 VERSION 5.00
 Begin VB.Form frmCharInfo 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Info"
-   ClientHeight    =   6195
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   5325
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Información del personaje"
+   ClientHeight    =   7650
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   7200
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmCharInfo"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   6195
-   ScaleWidth      =   5325
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton desc 
-      Caption         =   "Peticion"
-      Height          =   495
-      Left            =   2100
-      MouseIcon       =   "frmCharInfo.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   24
-      Top             =   5640
-      Width           =   855
-   End
-   Begin VB.CommandButton Echar 
-      Caption         =   "Echar"
-      Height          =   495
-      Left            =   1080
-      MouseIcon       =   "frmCharInfo.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   23
-      Top             =   5640
-      Width           =   855
-   End
-   Begin VB.CommandButton Aceptar 
-      Caption         =   "Aceptar"
-      Height          =   495
-      Left            =   4200
-      MouseIcon       =   "frmCharInfo.frx":02A4
-      MousePointer    =   99  'Custom
-      TabIndex        =   22
-      Top             =   5640
-      Width           =   975
-   End
-   Begin VB.CommandButton Rechazar 
-      Caption         =   "Rechazar"
-      Height          =   495
-      Left            =   3120
-      MouseIcon       =   "frmCharInfo.frx":03F6
-      MousePointer    =   99  'Custom
-      TabIndex        =   21
-      Top             =   5640
-      Width           =   855
-   End
-   Begin VB.CommandButton Command1 
-      Cancel          =   -1  'True
-      Caption         =   "Cerrar"
-      Height          =   495
-      Left            =   120
-      MouseIcon       =   "frmCharInfo.frx":0548
-      MousePointer    =   99  'Custom
-      TabIndex        =   20
-      Top             =   5640
-      Width           =   855
-   End
-   Begin VB.Frame rep 
-      Caption         =   "Reputacion"
+   ScaleHeight     =   510
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   480
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.Label Nombre 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
-         Weight          =   700
+         Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   1095
-      Left            =   120
-      TabIndex        =   16
-      Top             =   4440
-      Width           =   5055
-      Begin VB.Label reputacion 
-         Caption         =   "Reputacion:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   19
-         Top             =   720
-         Width           =   4695
-      End
-      Begin VB.Label criminales 
-         Caption         =   "Criminales asesinados:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   18
-         Top             =   480
-         Width           =   4695
-      End
-      Begin VB.Label Ciudadanos 
-         Caption         =   "Ciudadanos asesinados:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   17
-         Top             =   240
-         Width           =   4695
-      End
-   End
-   Begin VB.Frame Frame1 
-      Caption         =   "Clanes"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   1815
-      Left            =   120
-      TabIndex        =   9
-      Top             =   2640
-      Width           =   5055
-      Begin VB.Label faccion 
-         Caption         =   "Faccion:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   15
-         Top             =   1440
-         Width           =   4695
-      End
-      Begin VB.Label integro 
-         Caption         =   "Clanes que integro:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   14
-         Top             =   1200
-         Width           =   4695
-      End
-      Begin VB.Label lider 
-         Caption         =   "Veces fue lider de clan:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   13
-         Top             =   960
-         Width           =   4695
-      End
-      Begin VB.Label fundo 
-         Caption         =   "Fundo el clan:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   12
-         Top             =   720
-         Width           =   4695
-      End
-      Begin VB.Label solicitudesRechazadas 
-         Caption         =   "Solicitudes rechazadas:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   11
-         Top             =   480
-         Width           =   4695
-      End
-      Begin VB.Label Solicitudes 
-         Caption         =   "Solicitudes para ingresar a clanes:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   10
-         Top             =   240
-         Width           =   4695
-      End
-   End
-   Begin VB.Frame charinfo 
-      Caption         =   "General"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   2415
-      Left            =   120
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
       TabIndex        =   0
-      Top             =   120
-      Width           =   5055
-      Begin VB.Label status 
-         Caption         =   "Status:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   8
-         Top             =   2040
-         Width           =   4695
-      End
-      Begin VB.Label Banco 
-         Caption         =   "Banco:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   7
-         Top             =   1800
-         Width           =   4695
-      End
-      Begin VB.Label Oro 
-         Caption         =   "Oro:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   6
-         Top             =   1560
-         Width           =   4695
-      End
-      Begin VB.Label Genero 
-         Caption         =   "Genero:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   5
-         Top             =   1080
-         Width           =   4695
-      End
-      Begin VB.Label Raza 
-         Caption         =   "Raza:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   4
-         Top             =   600
-         Width           =   4695
-      End
-      Begin VB.Label Clase 
-         Caption         =   "Clase:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   3
-         Top             =   840
-         Width           =   4695
-      End
-      Begin VB.Label Nivel 
-         Caption         =   "Nivel:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   2
-         Top             =   1320
-         Width           =   4695
-      End
-      Begin VB.Label Nombre 
-         Caption         =   "Nombre:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   1
-         Top             =   360
-         Width           =   4695
-      End
+      Top             =   1200
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Raza 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   1
+      Top             =   1455
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Clase 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   2
+      Top             =   1710
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Genero 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   3
+      Top             =   1965
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Nivel 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   4
+      Top             =   2220
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Oro 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   5
+      Top             =   2475
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Banco 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   6
+      Top             =   2730
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label status 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   7
+      Top             =   2985
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Solicitudes 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   8
+      Top             =   3840
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label solicitudesRechazadas 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   9
+      Top             =   4095
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label fundo 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   10
+      Top             =   4350
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label lider 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   11
+      Top             =   4605
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label integro 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   12
+      Top             =   4860
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label faccion 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   13
+      Top             =   5115
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label Ciudadanos 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   14
+      Top             =   5940
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label criminales 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   15
+      Top             =   6195
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Label reputacion 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   16
+      Top             =   6450
+      UseMnemonic     =   0   'False
+      Width           =   6300
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   300
+      MousePointer    =   1
+      Tag             =   "b_cerrar_80"
+      Top             =   6900
+      Width           =   1200
+   End
+   Begin VB.Image Echar 
+      Height          =   480
+      Left            =   1650
+      MousePointer    =   1
+      Tag             =   "b_echar_80"
+      Top             =   6900
+      Width           =   1200
+   End
+   Begin VB.Image desc 
+      Height          =   480
+      Left            =   3000
+      MousePointer    =   1
+      Tag             =   "b_peticion_80"
+      Top             =   6900
+      Width           =   1200
+   End
+   Begin VB.Image Rechazar 
+      Height          =   480
+      Left            =   4350
+      MousePointer    =   1
+      Tag             =   "b_rechazar_80"
+      Top             =   6900
+      Width           =   1200
+   End
+   Begin VB.Image Aceptar 
+      Height          =   480
+      Left            =   5700
+      MousePointer    =   1
+      Tag             =   "b_aceptar_80"
+      Top             =   6900
+      Width           =   1200
    End
 End
 Attribute VB_Name = "frmCharInfo"
@@ -308,7 +446,7 @@ Public frmsolicitudes As Boolean
 Private Sub Aceptar_Click()
 frmmiembros = False
 frmsolicitudes = False
-Call SendData("ACEPTARI" & Right(Nombre, Len(Nombre) - 7))
+Call SendData("ACEPTARI" & Right(Nombre, Len(Nombre) - 8))
 Unload frmGuildLeader
 Call SendData("GLINFO")
 Unload Me
@@ -344,22 +482,22 @@ End If
 'h$ = h$ & MiUser.Reputacion.Promedio & ","
 
 
-Nombre.Caption = "Nombre:" & ReadField(1, Rdata, 44)
-Raza.Caption = "Raza:" & ReadField(2, Rdata, 44)
-Clase.Caption = "Clase:" & ReadField(3, Rdata, 44)
-Genero.Caption = "Genero:" & ReadField(4, Rdata, 44)
-Nivel.Caption = "Nivel:" & ReadField(5, Rdata, 44)
-Oro.Caption = "Oro:" & ReadField(6, Rdata, 44)
-Banco.Caption = "Banco:" & ReadField(7, Rdata, 44)
+Nombre.Caption = "Nombre: " & ReadField(1, Rdata, 44)
+Raza.Caption = "Raza: " & ReadField(2, Rdata, 44)
+Clase.Caption = "Clase: " & ReadField(3, Rdata, 44)
+Genero.Caption = "Género: " & ReadField(4, Rdata, 44)
+Nivel.Caption = "Nivel: " & ReadField(5, Rdata, 44)
+Oro.Caption = "Oro: " & ReadField(6, Rdata, 44)
+Banco.Caption = "Banco: " & ReadField(7, Rdata, 44)
 
 Dim Y As Long, k As Long
 
 Y = Val(ReadField(8, Rdata, 44))
 
 If Y > 0 Then
-    status.Caption = "Status: Ciudadano"
+    status.Caption = "Estado: Ciudadano"
 Else
-    status.Caption = "Status: Criminal"
+    status.Caption = "Estado: Criminal"
 End If
 
 
@@ -378,19 +516,19 @@ End If
 
 Y = Val(ReadField(9, Rdata, 44))
 
-Solicitudes.Caption = "Solicitudes para ingresar a clanes:" & ReadField(12, Rdata, 44)
-solicitudesRechazadas.Caption = "Solicitudes rechazadas:" & ReadField(13, Rdata, 44)
+Solicitudes.Caption = "Solicitudes de ingreso a clanes: " & ReadField(12, Rdata, 44)
+solicitudesRechazadas.Caption = "Solicitudes rechazadas: " & ReadField(13, Rdata, 44)
 
 
 If Y = 1 Then
-    fundo.Caption = "Fundo el clan: " & ReadField(16, Rdata, 44)
+    fundo.Caption = "Fundó el clan: " & ReadField(16, Rdata, 44)
 Else
-    fundo.Caption = "Fundo el clan: Ninguno"
+    fundo.Caption = "Fundó el clan: Ninguno"
 End If
 
 
-lider.Caption = "Veces fue lider de clan:" & ReadField(14, Rdata, 44)
-integro.Caption = "Clanes que integro:" & ReadField(15, Rdata, 44)
+lider.Caption = "Veces que fue líder: " & ReadField(14, Rdata, 44)
+integro.Caption = "Clanes en los que ha estado: " & ReadField(15, Rdata, 44)
 
 'h$ = h$ & MiUser.faccion.ArmadaReal & "," 18
 'h$ = h$ & MiUser.faccion.FuerzasCaos & "," 19
@@ -400,30 +538,30 @@ integro.Caption = "Clanes que integro:" & ReadField(15, Rdata, 44)
 Y = Val(ReadField(18, Rdata, 44))
 
 If Y = 1 Then
-    faccion.Caption = "Faccion: Ejercito Real"
+    faccion.Caption = "Facción: Ejército Real"
 Else
     k = Val(ReadField(19, Rdata, 44))
     If k = 1 Then
-        faccion.Caption = "Faccion: Fuerzas del caos"
+        faccion.Caption = "Facción: Fuerzas del Caos"
     Else
-        faccion.Caption = "Faccion: Ninguna"
+        faccion.Caption = "Facción: Ninguna"
     End If
 End If
 
-Ciudadanos.Caption = "Ciudadanos asesinados:" & ReadField(20, Rdata, 44)
-criminales.Caption = "Criminales asesinados:" & ReadField(21, Rdata, 44)
-reputacion.Caption = "Reputacion:" & Val(ReadField(8, Rdata, 44))
+Ciudadanos.Caption = "Ciudadanos asesinados: " & ReadField(20, Rdata, 44)
+criminales.Caption = "Criminales asesinados: " & ReadField(21, Rdata, 44)
+reputacion.Caption = "Reputación: " & Val(ReadField(8, Rdata, 44))
 Me.Show vbModeless, frmMain
 
 
 End Sub
 
 Private Sub desc_Click()
-Call SendData("ENVCOMEN" & Right(Nombre, Len(Nombre) - 7))
+Call SendData("ENVCOMEN" & Right(Nombre, Len(Nombre) - 8))
 End Sub
 
 Private Sub Echar_Click()
-Call SendData("ECHARCLA" & Right(Nombre, Len(Nombre) - 7))
+Call SendData("ECHARCLA" & Right(Nombre, Len(Nombre) - 8))
 frmmiembros = False
 frmsolicitudes = False
 Unload frmGuildLeader
@@ -432,10 +570,69 @@ Unload Me
 End Sub
 
 Private Sub Rechazar_Click()
-Call SendData("RECHAZAR" & Right(Nombre, Len(Nombre) - 7))
+Call SendData("RECHAZAR" & Right(Nombre, Len(Nombre) - 8))
 frmmiembros = False
 frmsolicitudes = False
 Unload frmGuildLeader
 Call SendData("GLINFO")
 Unload Me
+End Sub
+
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub
+
+Private Sub Echar_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Echar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Echar)
+End Sub
+
+Private Sub desc_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub desc_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, desc)
+End Sub
+
+Private Sub Rechazar_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Rechazar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Rechazar)
+End Sub
+
+Private Sub Aceptar_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Aceptar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Aceptar)
 End Sub

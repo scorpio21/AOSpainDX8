@@ -1,836 +1,744 @@
 VERSION 5.00
 Begin VB.Form frmEstadisticas 
-   BackColor       =   &H00C0C0C0&
-   BorderStyle     =   3  'Fixed Dialog
-   Caption         =   "Estadisticas"
-   ClientHeight    =   6465
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   6840
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Estadísticas"
+   ClientHeight    =   7050
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   9150
    ControlBox      =   0   'False
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmEstadisticas"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   6465
-   ScaleWidth      =   6840
+   ScaleHeight     =   470
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   610
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command1 
-      Cancel          =   -1  'True
-      Caption         =   "OK"
-      Default         =   -1  'True
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.Label Atri 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
+      ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   0
-      MouseIcon       =   "FrmEstadisticas.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   6
-      Top             =   6120
-      Width           =   6810
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   22
-      Left            =   3585
-      TabIndex        =   37
-      Top             =   5640
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   21
-      Left            =   3585
-      TabIndex        =   36
-      Top             =   5400
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   20
-      Left            =   3585
-      TabIndex        =   35
-      Top             =   5175
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   19
-      Left            =   3585
-      TabIndex        =   34
-      Top             =   4935
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   18
-      Left            =   3585
-      TabIndex        =   33
-      Top             =   4695
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   17
-      Left            =   3585
-      TabIndex        =   32
-      Top             =   4470
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   16
-      Left            =   3585
-      TabIndex        =   31
-      Top             =   4230
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   15
-      Left            =   3585
-      TabIndex        =   30
-      Top             =   3990
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   14
-      Left            =   3585
-      TabIndex        =   29
-      Top             =   3765
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   13
-      Left            =   3585
-      TabIndex        =   28
-      Top             =   3525
-      Width           =   480
-   End
-   Begin VB.Label Label4 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion1"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   7
-      Left            =   285
-      TabIndex        =   27
-      Top             =   3975
-      Width           =   900
-   End
-   Begin VB.Label Label4 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion1"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   6
-      Left            =   285
-      TabIndex        =   26
-      Top             =   3675
-      Width           =   900
-   End
-   Begin VB.Label Label4 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion1"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   5
-      Left            =   285
-      TabIndex        =   25
-      Top             =   3375
-      Width           =   900
-   End
-   Begin VB.Label Label4 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion1"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   4
-      Left            =   285
-      TabIndex        =   24
-      Top             =   3075
-      Width           =   900
-   End
-   Begin VB.Label Label4 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion1"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   3
-      Left            =   285
-      TabIndex        =   23
-      Top             =   2775
-      Width           =   900
-   End
-   Begin VB.Shape Shape3 
-      BackColor       =   &H80000006&
-      BorderColor     =   &H00000000&
-      Height          =   2430
-      Left            =   105
-      Top             =   1845
-      Width           =   2715
-   End
-   Begin VB.Label Label4 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion1"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   2
-      Left            =   285
-      TabIndex        =   22
-      Top             =   2475
-      Width           =   900
-   End
-   Begin VB.Label Label4 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion1"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
       Index           =   1
-      Left            =   285
-      TabIndex        =   21
-      Top             =   2235
-      Width           =   900
-   End
-   Begin VB.Label Label3 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Reputacion"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   210
-      Left            =   945
-      TabIndex        =   20
-      Top             =   1965
-      Width           =   1050
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   12
-      Left            =   3585
-      TabIndex        =   19
-      Top             =   3285
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   11
-      Left            =   3585
-      TabIndex        =   18
-      Top             =   3060
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   10
-      Left            =   3585
-      TabIndex        =   17
-      Top             =   2820
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   9
-      Left            =   3585
-      TabIndex        =   16
-      Top             =   2580
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   8
-      Left            =   3585
-      TabIndex        =   15
-      Top             =   2355
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   7
-      Left            =   3585
-      TabIndex        =   14
-      Top             =   2115
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   6
-      Left            =   3585
-      TabIndex        =   13
-      Top             =   1875
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   5
-      Left            =   3585
-      TabIndex        =   12
-      Top             =   1650
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   4
-      Left            =   3585
-      TabIndex        =   11
-      Top             =   1410
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   3
-      Left            =   3585
-      TabIndex        =   10
-      Top             =   1170
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   2
-      Left            =   3585
-      TabIndex        =   9
-      Top             =   945
-      Width           =   480
-   End
-   Begin VB.Label Skills 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo2"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   1
-      Left            =   3585
-      TabIndex        =   8
-      Top             =   720
-      Width           =   480
-   End
-   Begin VB.Shape Shape2 
-      BorderColor     =   &H00000000&
-      Height          =   5850
-      Left            =   2910
-      Top             =   135
-      Width           =   3675
-   End
-   Begin VB.Label Label2 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Skills"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   240
-      Left            =   4650
-      TabIndex        =   7
-      Top             =   255
-      Width           =   465
-   End
-   Begin VB.Label Atri 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   5
-      Left            =   300
-      TabIndex        =   5
-      Top             =   1365
-      Width           =   390
-   End
-   Begin VB.Label Atri 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   4
-      Left            =   300
-      TabIndex        =   4
-      Top             =   1155
-      Width           =   390
-   End
-   Begin VB.Label Atri 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   3
-      Left            =   300
-      TabIndex        =   3
-      Top             =   945
-      Width           =   390
-   End
-   Begin VB.Label Atri 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   2
-      Left            =   300
-      TabIndex        =   2
-      Top             =   735
-      Width           =   390
-   End
-   Begin VB.Label Atri 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Pablo"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   195
-      Index           =   1
-      Left            =   300
-      TabIndex        =   1
-      Top             =   510
-      Width           =   390
-   End
-   Begin VB.Label Label1 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Atributos"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   210
-      Left            =   1005
+      Left            =   540
       TabIndex        =   0
-      Top             =   210
-      Width           =   885
+      Top             =   1260
+      UseMnemonic     =   0   'False
+      Width           =   2550
    End
-   Begin VB.Shape Shape1 
-      BorderColor     =   &H00000000&
-      Height          =   1650
-      Left            =   120
-      Top             =   135
-      Width           =   2700
+   Begin VB.Label Atri 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   2
+      Left            =   540
+      TabIndex        =   1
+      Top             =   1530
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Atri 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   3
+      Left            =   540
+      TabIndex        =   2
+      Top             =   1800
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Atri 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   4
+      Left            =   540
+      TabIndex        =   3
+      Top             =   2070
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Atri 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   5
+      Left            =   540
+      TabIndex        =   4
+      Top             =   2340
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   1
+      Left            =   540
+      TabIndex        =   5
+      Top             =   3240
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   2
+      Left            =   540
+      TabIndex        =   6
+      Top             =   3615
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   3
+      Left            =   540
+      TabIndex        =   7
+      Top             =   3990
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   4
+      Left            =   540
+      TabIndex        =   8
+      Top             =   4365
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   5
+      Left            =   540
+      TabIndex        =   9
+      Top             =   4740
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   6
+      Left            =   540
+      TabIndex        =   10
+      Top             =   5115
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   7
+      Left            =   540
+      TabIndex        =   11
+      Top             =   5490
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   1
+      Left            =   3630
+      TabIndex        =   12
+      Top             =   1290
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   2
+      Left            =   3630
+      TabIndex        =   13
+      Top             =   1710
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   3
+      Left            =   3630
+      TabIndex        =   14
+      Top             =   2130
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   4
+      Left            =   3630
+      TabIndex        =   15
+      Top             =   2550
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   5
+      Left            =   3630
+      TabIndex        =   16
+      Top             =   2970
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   6
+      Left            =   3630
+      TabIndex        =   17
+      Top             =   3390
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   7
+      Left            =   3630
+      TabIndex        =   18
+      Top             =   3810
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   8
+      Left            =   3630
+      TabIndex        =   19
+      Top             =   4230
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   9
+      Left            =   3630
+      TabIndex        =   20
+      Top             =   4650
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   10
+      Left            =   3630
+      TabIndex        =   21
+      Top             =   5070
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   11
+      Left            =   3630
+      TabIndex        =   22
+      Top             =   5490
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   12
+      Left            =   6240
+      TabIndex        =   23
+      Top             =   1290
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   13
+      Left            =   6240
+      TabIndex        =   24
+      Top             =   1710
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   14
+      Left            =   6240
+      TabIndex        =   25
+      Top             =   2130
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   15
+      Left            =   6240
+      TabIndex        =   26
+      Top             =   2550
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   16
+      Left            =   6240
+      TabIndex        =   27
+      Top             =   2970
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   17
+      Left            =   6240
+      TabIndex        =   28
+      Top             =   3390
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   18
+      Left            =   6240
+      TabIndex        =   29
+      Top             =   3810
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   19
+      Left            =   6240
+      TabIndex        =   30
+      Top             =   4230
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   20
+      Left            =   6240
+      TabIndex        =   31
+      Top             =   4650
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   21
+      Left            =   6240
+      TabIndex        =   32
+      Top             =   5070
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Label Skills 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   22
+      Left            =   6240
+      TabIndex        =   33
+      Top             =   5490
+      UseMnemonic     =   0   'False
+      Width           =   2460
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   3450
+      MousePointer    =   1
+      Tag             =   "b_cerrar_150"
+      Top             =   6300
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmEstadisticas"
@@ -883,12 +791,6 @@ Private Sub Form_Deactivate()
 Me.Visible = False
 End Sub
 
-Private Sub Form_Load()
-'Dim i As Integer
-'For i = 1 To NUMATRIBUTOS
-'    Atri(i).Caption = AtributosNames(i - 1)
-'Next
-End Sub
 
 Public Sub Iniciar_Labels()
 'Iniciamos los labels con los valores de los atributos y los skills
@@ -903,18 +805,47 @@ Next
 
 Label4(1).Caption = "Asesino: " & UserReputacion.AsesinoRep
 Label4(2).Caption = "Bandido: " & UserReputacion.BandidoRep
-Label4(3).Caption = "Burgues: " & UserReputacion.BurguesRep
+Label4(3).Caption = "Burgués: " & UserReputacion.BurguesRep
 Label4(4).Caption = "Ladrón: " & UserReputacion.LadronesRep
 Label4(5).Caption = "Noble: " & UserReputacion.NobleRep
 Label4(6).Caption = "Plebe: " & UserReputacion.PlebeRep
 
 If UserReputacion.Promedio < 0 Then
-    Label4(7).ForeColor = vbRed
-    Label4(7).Caption = "Status: CRIMINAL"
+    Label4(7).ForeColor = &H6070F0
+    Label4(7).Caption = "Estado: CRIMINAL"
 Else
-    Label4(7).ForeColor = vbWhite
-    Label4(7).Caption = "Status: Ciudadano"
+    Label4(7).ForeColor = &HF0D6E2
+    Label4(7).Caption = "Estado: Ciudadano"
 End If
 
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command1_Click
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

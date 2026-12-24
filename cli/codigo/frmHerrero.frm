@@ -1,107 +1,93 @@
 VERSION 5.00
 Begin VB.Form frmHerrero 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Herrero"
-   ClientHeight    =   3585
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   4470
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Herrería"
+   ClientHeight    =   6060
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   5700
    ControlBox      =   0   'False
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmHerrero"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   3585
-   ScaleWidth      =   4470
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command4 
-      Caption         =   "Salir"
+   ScaleHeight     =   404
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   380
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.ListBox lstArmas 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   435
-      Left            =   120
-      MouseIcon       =   "frmHerrero.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   4
-      Top             =   3015
-      Width           =   1710
-   End
-   Begin VB.CommandButton Command3 
-      Caption         =   "Construir"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   435
-      Left            =   2520
-      MouseIcon       =   "frmHerrero.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   3
-      Top             =   3015
-      Width           =   1710
-   End
-   Begin VB.ListBox lstArmas 
-      Height          =   2010
-      Left            =   150
-      TabIndex        =   2
-      Top             =   810
-      Width           =   4080
-   End
-   Begin VB.CommandButton Command2 
-      Caption         =   "Armaduras"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   435
-      Left            =   2370
-      MouseIcon       =   "frmHerrero.frx":02A4
-      MousePointer    =   99  'Custom
-      TabIndex        =   1
-      Top             =   210
-      Width           =   1710
-   End
-   Begin VB.CommandButton Command1 
-      Caption         =   "Armas"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   435
-      Left            =   210
-      MouseIcon       =   "frmHerrero.frx":03F6
-      MousePointer    =   99  'Custom
+      ForeColor       =   &H00F0D6E2&
+      Height          =   3390
+      Left            =   495
       TabIndex        =   0
-      Top             =   210
-      Width           =   1710
+      Top             =   1605
+      Width           =   4710
    End
    Begin VB.ListBox lstArmaduras 
-      Height          =   2010
-      Left            =   135
-      TabIndex        =   5
-      Top             =   825
-      Width           =   4080
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   3390
+      Left            =   495
+      TabIndex        =   1
+      Top             =   1605
+      Visible         =   0   'False
+      Width           =   4710
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   450
+      MousePointer    =   1
+      Tag             =   "b_armas_155"
+      Top             =   900
+      Width           =   2325
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   2925
+      MousePointer    =   1
+      Tag             =   "b_armaduras_155"
+      Top             =   900
+      Width           =   2325
+   End
+   Begin VB.Image Command4 
+      Height          =   480
+      Left            =   525
+      MousePointer    =   1
+      Tag             =   "b_salir_150"
+      Top             =   5310
+      Width           =   2250
+   End
+   Begin VB.Image Command3 
+      Height          =   480
+      Left            =   2925
+      MousePointer    =   1
+      Tag             =   "b_construir_150"
+      Top             =   5310
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmHerrero"
@@ -173,6 +159,60 @@ Unload Me
 End Sub
 
 Private Sub Form_Deactivate()
+On Error Resume Next     ' puede haber un aviso delante
 Me.SetFocus
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command4_Click
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command3_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub
+
+Private Sub Command4_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command4_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command4)
+End Sub
+
+Private Sub Command3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command3)
+End Sub

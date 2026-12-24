@@ -1,169 +1,178 @@
 VERSION 5.00
 Begin VB.Form frmForo 
-   BackColor       =   &H00404080&
-   BorderStyle     =   3  'Fixed Dialog
-   ClientHeight    =   6855
-   ClientLeft      =   45
-   ClientTop       =   45
-   ClientWidth     =   6150
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Foro"
+   ClientHeight    =   7500
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6900
    ControlBox      =   0   'False
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmForo"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   6855
-   ScaleWidth      =   6150
+   ScaleHeight     =   500
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command3 
-      BackColor       =   &H000000C0&
-      Caption         =   "Lista de mensajes"
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.ListBox List 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   375
-      Left            =   2205
-      MouseIcon       =   "frmForo.frx":0000
-      MousePointer    =   99  'Custom
-      Style           =   1  'Graphical
-      TabIndex        =   8
-      Top             =   6330
-      Width           =   1560
-   End
-   Begin VB.TextBox MiMensaje 
-      BackColor       =   &H00000000&
-      ForeColor       =   &H80000005&
-      Height          =   5070
-      Index           =   1
-      Left            =   330
-      MultiLine       =   -1  'True
-      TabIndex        =   5
-      Top             =   1005
-      Visible         =   0   'False
-      Width           =   5400
-   End
-   Begin VB.TextBox MiMensaje 
-      BackColor       =   &H00000000&
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H80000005&
-      Height          =   345
-      Index           =   0
-      Left            =   330
-      TabIndex        =   4
-      Top             =   285
-      Visible         =   0   'False
-      Width           =   5400
-   End
-   Begin VB.CommandButton Command2 
-      BackColor       =   &H000000C0&
-      Caption         =   "Cerrar"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   4200
-      MouseIcon       =   "frmForo.frx":0152
-      MousePointer    =   99  'Custom
-      Style           =   1  'Graphical
-      TabIndex        =   3
-      Top             =   6330
-      Width           =   1560
-   End
-   Begin VB.CommandButton Command1 
-      BackColor       =   &H000000C0&
-      Caption         =   "Dejar Mensaje"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
+      ForeColor       =   &H00F0D6E2&
+      Height          =   5490
       Left            =   345
-      MouseIcon       =   "frmForo.frx":02A4
-      MousePointer    =   99  'Custom
-      Style           =   1  'Graphical
-      TabIndex        =   2
-      Top             =   6330
-      Width           =   1560
+      TabIndex        =   0
+      Top             =   945
+      Width           =   6210
    End
    Begin VB.TextBox Text 
-      BackColor       =   &H00000000&
-      ForeColor       =   &H80000005&
-      Height          =   5505
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   5400
       Index           =   0
-      Left            =   330
+      Left            =   420
       Locked          =   -1  'True
       MultiLine       =   -1  'True
       TabIndex        =   1
-      Text            =   "frmForo.frx":03F6
-      Top             =   285
+      Top             =   990
       Visible         =   0   'False
-      Width           =   5430
-   End
-   Begin VB.ListBox List 
-      BackColor       =   &H00000000&
-      ForeColor       =   &H80000005&
-      Height          =   5520
-      Left            =   330
-      TabIndex        =   0
-      Top             =   285
-      Width           =   5430
-   End
-   Begin VB.Label Label2 
-      AutoSize        =   -1  'True
-      BackStyle       =   0  'Transparent
-      Caption         =   "Mensaje"
-      ForeColor       =   &H8000000E&
-      Height          =   195
-      Left            =   330
-      TabIndex        =   7
-      Top             =   765
-      Visible         =   0   'False
-      Width           =   600
+      Width           =   6150
    End
    Begin VB.Label Label1 
-      AutoSize        =   -1  'True
+      Appearance      =   0  'Flat
       BackStyle       =   0  'Transparent
       Caption         =   "Título"
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   700
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H8000000E&
-      Height          =   195
-      Left            =   330
-      TabIndex        =   6
-      Top             =   45
+      ForeColor       =   &H0080D0F0&
+      Height          =   255
+      Left            =   480
+      TabIndex        =   2
+      Top             =   1050
+      UseMnemonic     =   0   'False
       Visible         =   0   'False
-      Width           =   480
+      Width           =   1500
+   End
+   Begin VB.TextBox MiMensaje 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   1
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   330
+      Index           =   0
+      Left            =   480
+      TabIndex        =   3
+      Top             =   1350
+      Visible         =   0   'False
+      Width           =   5940
+   End
+   Begin VB.Label Label2 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      Caption         =   "Mensaje"
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H0080D0F0&
+      Height          =   255
+      Left            =   480
+      TabIndex        =   4
+      Top             =   1830
+      UseMnemonic     =   0   'False
+      Visible         =   0   'False
+      Width           =   1500
+   End
+   Begin VB.TextBox MiMensaje 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   1
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   4200
+      Index           =   1
+      Left            =   480
+      MultiLine       =   -1  'True
+      TabIndex        =   5
+      Top             =   2130
+      Visible         =   0   'False
+      Width           =   5940
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   375
+      MousePointer    =   1
+      Tag             =   "b_dejar-mensaje_130"
+      Top             =   6750
+      Width           =   1950
+   End
+   Begin VB.Image Command3 
+      Height          =   480
+      Left            =   2475
+      MousePointer    =   1
+      Tag             =   "b_ver-mensajes_130"
+      Top             =   6750
+      Width           =   1950
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   4575
+      MousePointer    =   1
+      Tag             =   "b_cerrar_130"
+      Top             =   6750
+      Width           =   1950
    End
 End
 Attribute VB_Name = "frmForo"
@@ -221,10 +230,13 @@ If Not MiMensaje(0).Visible Then
     MiMensaje(0).Visible = True
     MiMensaje(1).Visible = True
     MiMensaje(0).SetFocus
-    Command1.Enabled = False
     Label1.Visible = True
     Label2.Visible = True
 Else
+    If MiMensaje(0).Text = "" Or MiMensaje(1).Text = "" Then
+        MsgBox "Escribe el título y el mensaje.", vbExclamation
+        Exit Sub
+    End If
     Call SendData("DEMSG" & MiMensaje(0).Text & Chr(176) & MiMensaje(1).Text)
     List.AddItem MiMensaje(0).Text
     Load Text(List.ListCount)
@@ -233,7 +245,6 @@ Else
     
     MiMensaje(0).Visible = False
     MiMensaje(1).Visible = False
-    Command1.Enabled = True
     Label1.Visible = False
     Label2.Visible = False
 End If
@@ -247,7 +258,6 @@ Private Sub Command3_Click()
 
 MiMensaje(0).Visible = False
 MiMensaje(1).Visible = False
-Command1.Enabled = True
 Label1.Visible = False
 Label2.Visible = False
 Dim i
@@ -258,20 +268,57 @@ List.Visible = True
 End Sub
 
 Private Sub Form_Deactivate()
+On Error Resume Next     ' puede haber un aviso delante
 Me.SetFocus
 End Sub
 
 
 Private Sub List_Click()
+If List.ListIndex < 0 Then Exit Sub
 List.Visible = False
 Text(List.ListIndex).Visible = True
 
 End Sub
 
-Private Sub MiMensaje_Change(Index As Integer)
-If Len(MiMensaje(0).Text) <> 0 And Len(MiMensaje(1).Text) <> 0 Then
-Command1.Enabled = True
-End If
-
+Private Sub Form_Load()
+    Call Vestir(Me)
 End Sub
 
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command2_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub
+
+Private Sub Command3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command3)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub

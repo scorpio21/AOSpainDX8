@@ -1,39 +1,52 @@
 VERSION 5.00
 Begin VB.Form frmUserRequest 
-   Caption         =   "Peticion"
-   ClientHeight    =   2460
-   ClientLeft      =   60
-   ClientTop       =   345
-   ClientWidth     =   4680
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Petición de ingreso"
+   ClientHeight    =   4050
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6300
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
-   ScaleHeight     =   2460
-   ScaleWidth      =   4680
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command1 
-      Caption         =   "Ok"
-      Height          =   495
-      Left            =   120
-      TabIndex        =   1
-      Top             =   1800
-      Width           =   4335
-   End
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmUserRequest"
+   MaxButton       =   0   'False
+   MinButton       =   0   'False
+   ScaleHeight     =   270
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
-      Height          =   1575
-      Left            =   120
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   1980
+      Left            =   570
+      Locked          =   -1  'True
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   120
-      Width           =   4335
+      Top             =   990
+      Width           =   5160
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   2025
+      MousePointer    =   1
+      Tag             =   "b_cerrar_150"
+      Top             =   3300
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmUserRequest"
@@ -88,3 +101,29 @@ Me.Show vbModeless, frmMain
 
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

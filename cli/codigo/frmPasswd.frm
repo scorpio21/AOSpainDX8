@@ -1,169 +1,102 @@
 VERSION 5.00
 Begin VB.Form frmPasswd 
-   BorderStyle     =   3  'Fixed Dialog
-   ClientHeight    =   4050
-   ClientLeft      =   45
-   ClientTop       =   45
-   ClientWidth     =   5010
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Datos del personaje"
+   ClientHeight    =   4950
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6300
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmPasswd"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   Moveable        =   0   'False
-   ScaleHeight     =   4050
-   ScaleWidth      =   5010
+   ScaleHeight     =   330
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
-   Begin VB.CommandButton Command2 
-      Caption         =   "Volver"
-      Height          =   420
-      Left            =   105
-      MouseIcon       =   "frmPasswd.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   9
-      Top             =   3495
-      Width           =   1080
-   End
-   Begin VB.CommandButton Command1 
-      Caption         =   "Aceptar"
-      Height          =   420
-      Left            =   3885
-      MouseIcon       =   "frmPasswd.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   8
-      Top             =   3540
-      Width           =   1080
-   End
-   Begin VB.TextBox txtPasswdCheck 
+   Begin VB.TextBox txtCorreo 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
       Height          =   255
-      IMEMode         =   3  'DISABLE
-      Left            =   765
-      PasswordChar    =   "*"
-      TabIndex        =   7
-      Top             =   2910
-      Width           =   3510
+      Left            =   720
+      TabIndex        =   0
+      Top             =   1845
+      Width           =   4860
    End
    Begin VB.TextBox txtPasswd 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
       Height          =   255
       IMEMode         =   3  'DISABLE
-      Left            =   765
+      Left            =   720
       PasswordChar    =   "*"
-      TabIndex        =   5
-      Top             =   2295
-      Width           =   3510
-   End
-   Begin VB.TextBox txtCorreo 
-      BorderStyle     =   0  'None
-      Height          =   255
-      Left            =   765
-      TabIndex        =   3
-      Top             =   1710
-      Width           =   3510
-   End
-   Begin VB.Label Label5 
-      Alignment       =   2  'Center
-      AutoSize        =   -1  'True
-      Caption         =   "Verifiación del password:"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   195
-      Left            =   750
-      TabIndex        =   6
-      Top             =   2670
-      Width           =   3555
-   End
-   Begin VB.Label Label4 
-      Alignment       =   2  'Center
-      AutoSize        =   -1  'True
-      Caption         =   "Password:"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   195
-      Left            =   750
-      TabIndex        =   4
-      Top             =   2040
-      Width           =   3555
-   End
-   Begin VB.Label Label3 
-      Alignment       =   2  'Center
-      Caption         =   "Dirección de correo electronico:"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   315
-      Left            =   750
-      TabIndex        =   2
-      Top             =   1455
-      Width           =   3555
-   End
-   Begin VB.Label Label2 
-      Alignment       =   2  'Center
-      Caption         =   $"frmPasswd.frx":02A4
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   810
-      Left            =   60
       TabIndex        =   1
-      Top             =   405
-      Width           =   4890
+      Top             =   2685
+      Width           =   4860
    End
-   Begin VB.Label Label1 
-      Alignment       =   2  'Center
-      AutoSize        =   -1  'True
-      Caption         =   "¡¡¡¡CUIDADO!!!!"
+   Begin VB.TextBox txtPasswdCheck 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   9.75
+         Size            =   9
          Charset         =   0
-         Weight          =   700
+         Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H000000C0&
-      Height          =   240
-      Left            =   30
-      TabIndex        =   0
-      Top             =   105
-      Width           =   4905
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      IMEMode         =   3  'DISABLE
+      Left            =   720
+      PasswordChar    =   "*"
+      TabIndex        =   2
+      Top             =   3525
+      Width           =   4860
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   825
+      MousePointer    =   1
+      Tag             =   "b_volver_150"
+      Top             =   4200
+      Width           =   2250
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   3225
+      MousePointer    =   1
+      Tag             =   "b_aceptar_150"
+      Top             =   4200
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmPasswd"
@@ -211,7 +144,7 @@ Option Explicit
 Function CheckDatos() As Boolean
 
 If txtPasswd.Text <> txtPasswdCheck.Text Then
-    MsgBox "Los passwords que tipeo no coinciden, por favor vuelva a ingresarlos."
+    MsgBox "Las contraseñas no coinciden. Vuelve a escribirlas."
     Exit Function
 End If
 
@@ -225,7 +158,7 @@ If CheckDatos() Then
     UserEmail = txtCorreo.Text
     
     If Not CheckMailString(UserEmail) Then
-            MsgBox "Direccion de mail invalida."
+            MsgBox "El correo no es válido."
             Exit Sub
     End If
     
@@ -249,3 +182,40 @@ Private Sub Command2_Click()
 Unload Me
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command2_Click
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

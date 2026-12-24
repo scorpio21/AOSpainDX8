@@ -1,52 +1,50 @@
 VERSION 5.00
 Begin VB.Form frmGuildURL 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Oficial Web Site"
-   ClientHeight    =   1035
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   6135
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Web del clan"
+   ClientHeight    =   2700
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6300
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmGuildURL"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   1035
-   ScaleWidth      =   6135
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command1 
-      Caption         =   "Ok"
-      Default         =   -1  'True
-      Height          =   255
-      Left            =   120
-      MouseIcon       =   "frmGuildURL.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   720
-      Width           =   5895
-   End
+   ScaleHeight     =   180
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
-      Height          =   285
-      Left            =   120
-      TabIndex        =   1
-      Top             =   360
-      Width           =   5895
-   End
-   Begin VB.Label Label1 
-      Caption         =   "Ingrese la direccion del site:"
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   120
+      Left            =   720
       TabIndex        =   0
-      Top             =   120
-      Width           =   4215
+      Top             =   1275
+      Width           =   4860
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   2025
+      MousePointer    =   1
+      Tag             =   "b_guardar_150"
+      Top             =   1950
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmGuildURL"
@@ -96,3 +94,32 @@ If Text1 <> "" Then _
 Unload Me
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Unload Me
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

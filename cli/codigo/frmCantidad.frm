@@ -1,93 +1,58 @@
 VERSION 5.00
 Begin VB.Form frmCantidad 
-   BackColor       =   &H00000000&
-   BorderStyle     =   3  'Fixed Dialog
-   ClientHeight    =   1500
-   ClientLeft      =   1680
-   ClientTop       =   4455
-   ClientWidth     =   3240
-   ClipControls    =   0   'False
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "¿Cuántos quieres tirar?"
+   ClientHeight    =   2400
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   4500
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
-   LinkTopic       =   "Form1"
+   LinkTopic       =   "frmCantidad"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   1500
-   ScaleWidth      =   3240
+   ScaleHeight     =   160
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   300
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command2 
-      Caption         =   "Todo"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   345
-      Left            =   2025
-      MouseIcon       =   "frmCantidad.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   3
-      Top             =   1035
-      Width           =   930
-   End
-   Begin VB.CommandButton Command1 
-      Caption         =   "A&ceptar"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   345
-      Left            =   330
-      MouseIcon       =   "frmCantidad.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   1035
-      Width           =   1680
-   End
+   StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   375
-      Left            =   330
-      TabIndex        =   1
-      Top             =   525
-      Width           =   2550
-   End
-   Begin VB.Label Label1 
-      BackStyle       =   0  'Transparent
-      Caption         =   "Escriba la cantidad:"
-      BeginProperty Font 
-         Name            =   "Verdana"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H000000FF&
-      Height          =   375
-      Left            =   585
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   720
       TabIndex        =   0
-      Top             =   165
-      Width           =   2415
+      Top             =   1005
+      Width           =   3060
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   375
+      MousePointer    =   1
+      Tag             =   "b_aceptar_120"
+      Top             =   1650
+      Width           =   1800
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   2325
+      MousePointer    =   1
+      Tag             =   "b_tirar-todo_120"
+      Top             =   1650
+      Width           =   1800
    End
 End
 Attribute VB_Name = "frmCantidad"
@@ -174,4 +139,42 @@ If (KeyAscii <> 8) Then
         KeyAscii = 0
     End If
 End If
+End Sub
+
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Unload Me
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
 End Sub

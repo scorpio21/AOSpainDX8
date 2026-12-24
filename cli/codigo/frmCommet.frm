@@ -1,55 +1,59 @@
 VERSION 5.00
 Begin VB.Form frmCommet 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Oferta de paz."
-   ClientHeight    =   2820
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   4680
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Oferta de paz"
+   ClientHeight    =   4200
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6300
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmCommet"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   2820
-   ScaleWidth      =   4680
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command2 
-      Cancel          =   -1  'True
-      Caption         =   "Cancelar"
-      Height          =   495
-      Left            =   120
-      MouseIcon       =   "frmCommet.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   2160
-      Width           =   2055
-   End
-   Begin VB.CommandButton Command1 
-      Caption         =   "Enviar"
-      Height          =   495
-      Left            =   2400
-      MouseIcon       =   "frmCommet.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   1
-      Top             =   2160
-      Width           =   2055
-   End
+   ScaleHeight     =   280
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
-      Height          =   1935
-      Left            =   120
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   1830
+      Left            =   570
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   120
-      Width           =   4335
+      Top             =   1290
+      Width           =   5160
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   825
+      MousePointer    =   1
+      Tag             =   "b_cancelar_150"
+      Top             =   3450
+      Width           =   2250
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   3225
+      MousePointer    =   1
+      Tag             =   "b_enviar_150"
+      Top             =   3450
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmCommet"
@@ -110,3 +114,37 @@ Private Sub Command2_Click()
 Unload Me
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command2_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

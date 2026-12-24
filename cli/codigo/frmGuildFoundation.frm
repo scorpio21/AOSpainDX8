@@ -1,129 +1,79 @@
 VERSION 5.00
 Begin VB.Form frmGuildFoundation 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Creación de un Clan"
-   ClientHeight    =   3840
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   4050
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Fundar un clan"
+   ClientHeight    =   4950
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6300
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   700
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmGuildFoundation"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   3840
-   ScaleWidth      =   4050
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command2 
-      Cancel          =   -1  'True
-      Caption         =   "Cancelar"
+   ScaleHeight     =   330
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.TextBox txtClanName 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   375
-      Left            =   120
-      MouseIcon       =   "frmGuildFoundation.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   7
-      Top             =   3360
-      Width           =   975
-   End
-   Begin VB.CommandButton Command1 
-      Caption         =   "Siguiente"
-      Height          =   375
-      Left            =   3000
-      MouseIcon       =   "frmGuildFoundation.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   6
-      Top             =   3360
-      Width           =   975
-   End
-   Begin VB.Frame Frame2 
-      Caption         =   "Web site del clan"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   855
-      Left            =   120
-      TabIndex        =   4
-      Top             =   2400
-      Width           =   3855
-      Begin VB.TextBox Text2 
-         Height          =   285
-         Left            =   120
-         TabIndex        =   5
-         Top             =   360
-         Width           =   3495
-      End
-   End
-   Begin VB.Frame Frame1 
-      Caption         =   "Información basica"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   2175
-      Left            =   120
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   720
+      MaxLength       =   30
       TabIndex        =   0
-      Top             =   120
-      Width           =   3855
-      Begin VB.TextBox txtClanName 
-         Height          =   285
-         Left            =   240
-         TabIndex        =   2
-         Top             =   1680
-         Width           =   3375
-      End
-      Begin VB.Label Label2 
-         Caption         =   $"frmGuildFoundation.frx":02A4
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   -1  'True
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   975
-         Left            =   240
-         TabIndex        =   3
-         Top             =   600
-         Width           =   3495
-      End
-      Begin VB.Label Label1 
-         Caption         =   "Nombre del clan:"
-         Height          =   255
-         Left            =   240
-         TabIndex        =   1
-         Top             =   360
-         Width           =   1455
-      End
+      Top             =   2025
+      Width           =   4860
+   End
+   Begin VB.TextBox Text2 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   720
+      TabIndex        =   1
+      Top             =   3015
+      Width           =   4860
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   825
+      MousePointer    =   1
+      Tag             =   "b_cancelar_150"
+      Top             =   4200
+      Width           =   2250
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   3225
+      MousePointer    =   1
+      Tag             =   "b_siguiente_150"
+      Top             =   4200
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmGuildFoundation"
@@ -168,6 +118,10 @@ Attribute VB_Exposed = False
 
 
 Private Sub Command1_Click()
+If Trim$(txtClanName.Text) = "" Or Not AsciiValidos(txtClanName.Text) Then
+    MsgBox "Ese nombre no es válido. Usa solo letras y espacios.", vbExclamation
+    Exit Sub
+End If
 ClanName = txtClanName
 Site = Text2
 Unload Me
@@ -179,21 +133,44 @@ Unload Me
 End Sub
 
 Private Sub Form_Deactivate()
+On Error Resume Next     ' puede haber un aviso delante
 Me.SetFocus
 End Sub
 
 Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
 
-If Len(txtClanName.Text) <= 30 Then
-    If Not AsciiValidos(txtClanName) Then
-        MsgBox "Nombre invalido."
-        Exit Sub
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command2_Click
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command1_Click
     End If
-Else
-        MsgBox "Nombre demasiado extenso."
-        Exit Sub
-End If
+End Sub
 
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
 
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
 
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
 End Sub

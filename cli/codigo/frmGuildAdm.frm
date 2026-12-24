@@ -1,84 +1,57 @@
 VERSION 5.00
 Begin VB.Form frmGuildAdm 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Lista de Clanes Registrados"
-   ClientHeight    =   3390
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   4065
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Clanes"
+   ClientHeight    =   5700
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   5400
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmGuildAdm"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   3390
-   ScaleWidth      =   4065
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command3 
-      Cancel          =   -1  'True
-      Caption         =   "Cancelar"
-      Height          =   375
-      Left            =   120
-      MouseIcon       =   "frmGuildAdm.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   4
-      Top             =   2880
-      Width           =   855
-   End
-   Begin VB.CommandButton Command2 
-      Caption         =   "Solicitar Ingreso"
-      Height          =   375
-      Left            =   1080
-      MouseIcon       =   "frmGuildAdm.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   3
-      Top             =   2880
-      Visible         =   0   'False
-      Width           =   1455
-   End
-   Begin VB.CommandButton Command1 
-      Caption         =   "Detalles"
-      Height          =   375
-      Left            =   2640
-      MouseIcon       =   "frmGuildAdm.frx":02A4
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   2880
-      Width           =   1335
-   End
-   Begin VB.Frame Frame1 
-      Caption         =   "Clanes"
+   ScaleHeight     =   380
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   360
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.ListBox GuildsList 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
-         Weight          =   700
+         Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   2655
-      Left            =   120
+      ForeColor       =   &H00F0D6E2&
+      Height          =   3390
+      Left            =   495
       TabIndex        =   0
-      Top             =   120
-      Width           =   3855
-      Begin VB.ListBox GuildsList 
-         Height          =   2010
-         ItemData        =   "frmGuildAdm.frx":03F6
-         Left            =   240
-         List            =   "frmGuildAdm.frx":03F8
-         TabIndex        =   1
-         Top             =   360
-         Width           =   3255
-      End
+      Top             =   1275
+      Width           =   4410
+   End
+   Begin VB.Image Command3 
+      Height          =   480
+      Left            =   600
+      MousePointer    =   1
+      Tag             =   "b_cerrar_135"
+      Top             =   4950
+      Width           =   2025
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   2775
+      MousePointer    =   1
+      Tag             =   "b_detalles_135"
+      Top             =   4950
+      Width           =   2025
    End
 End
 Attribute VB_Name = "frmGuildAdm"
@@ -146,3 +119,40 @@ Me.Show
 
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command3_Click
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command3)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

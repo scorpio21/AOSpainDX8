@@ -1,85 +1,65 @@
 VERSION 5.00
 Begin VB.Form frmPeaceProp 
-   BorderStyle     =   1  'Fixed Single
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
    Caption         =   "Ofertas de paz"
-   ClientHeight    =   2895
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   4980
+   ClientHeight    =   4500
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   7200
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmPeaceProp"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   2895
-   ScaleWidth      =   4980
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command4 
-      Caption         =   "Rechazar"
-      Height          =   495
-      Left            =   3720
-      MouseIcon       =   "frmPeaceProp.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   4
-      Top             =   2280
-      Width           =   975
-   End
-   Begin VB.CommandButton Command3 
-      Caption         =   "Aceptar"
-      Height          =   495
-      Left            =   2520
-      MouseIcon       =   "frmPeaceProp.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   3
-      Top             =   2280
-      Width           =   975
-   End
-   Begin VB.CommandButton Command2 
-      Caption         =   "Detalles"
-      Height          =   495
-      Left            =   1320
-      MouseIcon       =   "frmPeaceProp.frx":02A4
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   2280
-      Width           =   975
-   End
-   Begin VB.CommandButton Command1 
-      Cancel          =   -1  'True
-      Caption         =   "Cerrar"
-      Height          =   495
-      Left            =   120
-      MouseIcon       =   "frmPeaceProp.frx":03F6
-      MousePointer    =   99  'Custom
-      TabIndex        =   1
-      Top             =   2280
-      Width           =   975
-   End
+   ScaleHeight     =   300
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   480
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox lista 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
+         Name            =   "Tahoma"
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   2010
-      ItemData        =   "frmPeaceProp.frx":0548
-      Left            =   120
-      List            =   "frmPeaceProp.frx":054A
+      ForeColor       =   &H00F0D6E2&
+      Height          =   2550
+      Left            =   405
       TabIndex        =   0
-      Top             =   120
-      Width           =   4695
+      Top             =   945
+      Width           =   6390
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   300
+      MousePointer    =   1
+      Tag             =   "b_cerrar_140"
+      Top             =   3750
+      Width           =   2100
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   2550
+      MousePointer    =   1
+      Tag             =   "b_detalles_140"
+      Top             =   3750
+      Width           =   2100
+   End
+   Begin VB.Image Command3 
+      Height          =   480
+      Left            =   4800
+      MousePointer    =   1
+      Tag             =   "b_aceptar_140"
+      Top             =   3750
+      Width           =   2100
    End
 End
 Attribute VB_Name = "frmPeaceProp"
@@ -153,3 +133,45 @@ Call SendData("ACEPPEAT" & lista.List(lista.ListIndex))
 Unload Me
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub
+
+Private Sub Command3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command3)
+End Sub

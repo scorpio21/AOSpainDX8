@@ -1,81 +1,70 @@
 VERSION 5.00
 Begin VB.Form frmtip 
-   BackColor       =   &H00C0C0C0&
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
-   Caption         =   "Form1"
-   ClientHeight    =   1965
+   Caption         =   "¿Sabías que...?"
+   ClientHeight    =   3450
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   4680
+   ClientWidth     =   6300
    ControlBox      =   0   'False
-   FillColor       =   &H80000004&
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmtip"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   1965
-   ScaleWidth      =   4680
+   ScaleHeight     =   230
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
    ShowInTaskbar   =   0   'False
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command1 
-      Caption         =   "Aceptar"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   300
-      Left            =   120
-      MouseIcon       =   "frmtip.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   1575
-      Width           =   1185
-   End
-   Begin VB.CheckBox Check1 
-      BackColor       =   &H00C0C0C0&
-      Caption         =   "Mostrar proxima vez"
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.Label tip 
+      Alignment       =   2
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   270
-      Left            =   2040
-      MouseIcon       =   "frmtip.frx":0152
-      MousePointer    =   99  'Custom
+      ForeColor       =   &H00F0D6E2&
+      Height          =   1350
+      Left            =   450
       TabIndex        =   0
-      Top             =   1620
-      Value           =   1  'Checked
-      Width           =   2340
+      Top             =   930
+      UseMnemonic     =   0   'False
+      Width           =   5400
    End
-   Begin VB.Label tip 
-      BackStyle       =   0  'Transparent
-      Caption         =   "Label2"
+   Begin VB.CheckBox Check1 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   9.75
+         Size            =   9
          Charset         =   0
-         Weight          =   700
+         Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   1260
-      Left            =   120
+      ForeColor       =   &H00F0D6E2&
+      Height          =   195
+      Left            =   480
       TabIndex        =   1
-      Top             =   75
-      Width           =   4305
-      WordWrap        =   -1  'True
+      Top             =   2805
+      Width           =   195
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   4050
+      MousePointer    =   1
+      Tag             =   "b_aceptar_120"
+      Top             =   2670
+      Width           =   1800
    End
 End
 Attribute VB_Name = "frmtip"
@@ -129,6 +118,7 @@ Unload Me
 End Sub
 
 Private Sub Form_Deactivate()
+On Error Resume Next     ' puede haber un aviso delante
 Me.SetFocus
 End Sub
 
@@ -142,3 +132,32 @@ End If
 Unload Me
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command1_Click
+    ElseIf KeyAscii = vbKeyReturn Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

@@ -1,64 +1,59 @@
 VERSION 5.00
 Begin VB.Form frmGuildSol 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Ingreso"
-   ClientHeight    =   3495
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   4680
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Solicitud de ingreso"
+   ClientHeight    =   4500
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   6300
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmGuildSol"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   3495
-   ScaleWidth      =   4680
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command2 
-      Cancel          =   -1  'True
-      Caption         =   "Cancelar"
-      Height          =   495
-      Left            =   240
-      MouseIcon       =   "frmSolicitud.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   3
-      Top             =   2880
-      Width           =   855
-   End
-   Begin VB.CommandButton Command1 
-      Caption         =   "Enviar"
-      Height          =   495
-      Left            =   3360
-      MouseIcon       =   "frmSolicitud.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   2
-      Top             =   2880
-      Width           =   975
-   End
+   ScaleHeight     =   300
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   420
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
-      Height          =   1215
-      Left            =   240
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   1860
+      Left            =   570
       MultiLine       =   -1  'True
-      TabIndex        =   1
-      Top             =   1440
-      Width           =   4095
-   End
-   Begin VB.Label Label1 
-      Alignment       =   2  'Center
-      Caption         =   $"frmSolicitud.frx":02A4
-      Height          =   1215
-      Left            =   240
       TabIndex        =   0
-      Top             =   120
-      Width           =   3975
+      Top             =   1560
+      Width           =   5160
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   825
+      MousePointer    =   1
+      Tag             =   "b_cancelar_150"
+      Top             =   3750
+      Width           =   2250
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   3225
+      MousePointer    =   1
+      Tag             =   "b_enviar_150"
+      Top             =   3750
+      Width           =   2250
    End
 End
 Attribute VB_Name = "frmGuildSol"
@@ -124,3 +119,37 @@ CName = GuildName
 
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command2_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub

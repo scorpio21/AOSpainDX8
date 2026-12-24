@@ -1,281 +1,452 @@
 VERSION 5.00
 Begin VB.Form frmGuildBrief 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Detalles del Clan"
-   ClientHeight    =   7260
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   7530
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Detalles del clan"
+   ClientHeight    =   8850
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   10200
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmGuildBrief"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   7260
-   ScaleWidth      =   7530
-   StartUpPosition =   1  'CenterOwner
-   Begin VB.CommandButton Command3 
-      Caption         =   "Ofrecer Paz"
-      Height          =   375
-      Left            =   1680
-      MouseIcon       =   "frmGuildBrief.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   26
-      Top             =   6840
-      Width           =   1335
-   End
-   Begin VB.CommandButton aliado 
-      Caption         =   "Declarar Aliado"
-      Height          =   375
-      Left            =   3120
-      MouseIcon       =   "frmGuildBrief.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   25
-      Top             =   6840
-      Width           =   1335
-   End
-   Begin VB.CommandButton Guerra 
-      Caption         =   "Declarar Guerra"
-      Height          =   375
-      Left            =   4560
-      MouseIcon       =   "frmGuildBrief.frx":02A4
-      MousePointer    =   99  'Custom
-      TabIndex        =   24
-      Top             =   6840
-      Width           =   1335
-   End
-   Begin VB.CommandButton Command2 
-      Caption         =   "Solicitar Ingreso"
-      Height          =   375
-      Left            =   6000
-      MouseIcon       =   "frmGuildBrief.frx":03F6
-      MousePointer    =   99  'Custom
-      TabIndex        =   20
-      Top             =   6840
-      Width           =   1335
-   End
-   Begin VB.CommandButton Command1 
-      Cancel          =   -1  'True
-      Caption         =   "Cerrar"
-      Height          =   375
-      Left            =   120
-      MouseIcon       =   "frmGuildBrief.frx":0548
-      MousePointer    =   99  'Custom
-      TabIndex        =   19
-      Top             =   6840
-      Width           =   1455
-   End
-   Begin VB.Frame Frame3 
-      Caption         =   "Descripción"
+   ScaleHeight     =   590
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   680
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.TextBox Desc 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
-         Weight          =   700
+         Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   1335
-      Left            =   120
-      TabIndex        =   18
-      Top             =   5400
-      Width           =   7215
-      Begin VB.TextBox Desc 
-         Height          =   975
-         Left            =   120
-         Locked          =   -1  'True
-         MultiLine       =   -1  'True
-         TabIndex        =   23
-         Top             =   240
-         Width           =   6975
-      End
-   End
-   Begin VB.Frame Frame2 
-      Caption         =   "Codex"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   2415
-      Left            =   120
-      TabIndex        =   9
-      Top             =   2880
-      Width           =   7215
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   7
-         Left            =   240
-         TabIndex        =   17
-         Top             =   2040
-         Width           =   6735
-      End
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   6
-         Left            =   240
-         TabIndex        =   16
-         Top             =   1800
-         Width           =   6735
-      End
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   5
-         Left            =   240
-         TabIndex        =   15
-         Top             =   1560
-         Width           =   6735
-      End
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   4
-         Left            =   240
-         TabIndex        =   14
-         Top             =   1320
-         Width           =   6735
-      End
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   3
-         Left            =   240
-         TabIndex        =   13
-         Top             =   1080
-         Width           =   6735
-      End
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   2
-         Left            =   240
-         TabIndex        =   12
-         Top             =   840
-         Width           =   6735
-      End
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   1
-         Left            =   240
-         TabIndex        =   11
-         Top             =   600
-         Width           =   6735
-      End
-      Begin VB.Label Codex 
-         Height          =   255
-         Index           =   0
-         Left            =   240
-         TabIndex        =   10
-         Top             =   360
-         Width           =   6735
-      End
-   End
-   Begin VB.Frame Frame1 
-      Caption         =   "Info del clan"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   2775
-      Left            =   120
+      ForeColor       =   &H00F0D6E2&
+      Height          =   960
+      Left            =   420
+      Locked          =   -1  'True
+      MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   120
-      Width           =   7215
-      Begin VB.Label Aliados 
-         Caption         =   "Clanes Aliados:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   22
-         Top             =   2400
-         Width           =   6975
-      End
-      Begin VB.Label Enemigos 
-         Caption         =   "Clanes Enemigos:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   21
-         Top             =   2160
-         Width           =   6975
-      End
-      Begin VB.Label Oro 
-         Caption         =   "Oro:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   8
-         Top             =   1920
-         Width           =   6975
-      End
-      Begin VB.Label eleccion 
-         Caption         =   "Dias para proxima eleccion de lider:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   7
-         Top             =   1680
-         Width           =   6975
-      End
-      Begin VB.Label Miembros 
-         Caption         =   "Miembros:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   6
-         Top             =   1440
-         Width           =   6975
-      End
-      Begin VB.Label web 
-         Caption         =   "Web site:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   5
-         Top             =   1200
-         Width           =   6975
-      End
-      Begin VB.Label lider 
-         Caption         =   "Lider:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   4
-         Top             =   960
-         Width           =   6975
-      End
-      Begin VB.Label creacion 
-         Caption         =   "Fecha de creacion:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   3
-         Top             =   720
-         Width           =   6975
-      End
-      Begin VB.Label fundador 
-         Caption         =   "Fundador:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   2
-         Top             =   480
-         Width           =   6975
-      End
-      Begin VB.Label nombre 
-         Caption         =   "Nombre:"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   1
-         Top             =   240
-         Width           =   6975
-      End
+      Top             =   6840
+      Width           =   9360
+   End
+   Begin VB.Label nombre 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   1
+      Top             =   960
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label fundador 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   2
+      Top             =   1215
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label creacion 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   3
+      Top             =   1470
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label lider 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   4
+      Top             =   1725
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label web 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   5
+      Top             =   1980
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Miembros 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   6
+      Top             =   2235
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label eleccion 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   7
+      Top             =   2490
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Oro 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   8
+      Top             =   2745
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Enemigos 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   9
+      Top             =   3000
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Aliados 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   450
+      TabIndex        =   10
+      Top             =   3255
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   0
+      Left            =   450
+      TabIndex        =   11
+      Top             =   4170
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   1
+      Left            =   450
+      TabIndex        =   12
+      Top             =   4425
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   2
+      Left            =   450
+      TabIndex        =   13
+      Top             =   4680
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   3
+      Left            =   450
+      TabIndex        =   14
+      Top             =   4935
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   4
+      Left            =   450
+      TabIndex        =   15
+      Top             =   5190
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   5
+      Left            =   450
+      TabIndex        =   16
+      Top             =   5445
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   6
+      Left            =   450
+      TabIndex        =   17
+      Top             =   5700
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Label Codex 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   7
+      Left            =   450
+      TabIndex        =   18
+      Top             =   5955
+      UseMnemonic     =   0   'False
+      Width           =   9300
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   300
+      MousePointer    =   1
+      Tag             =   "b_cerrar_120"
+      Top             =   8100
+      Width           =   1800
+   End
+   Begin VB.Image Command3 
+      Height          =   480
+      Left            =   2250
+      MousePointer    =   1
+      Tag             =   "b_ofrecer-paz_120"
+      Top             =   8100
+      Width           =   1800
+   End
+   Begin VB.Image aliado 
+      Height          =   480
+      Left            =   4200
+      MousePointer    =   1
+      Tag             =   "b_declarar-aliado_120"
+      Top             =   8100
+      Width           =   1800
+   End
+   Begin VB.Image Guerra 
+      Height          =   480
+      Left            =   6150
+      MousePointer    =   1
+      Tag             =   "b_declarar-guerra_120"
+      Top             =   8100
+      Width           =   1800
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   8100
+      MousePointer    =   1
+      Tag             =   "b_pedir-ingreso_120"
+      Top             =   8100
+      Width           =   1800
    End
 End
 Attribute VB_Name = "frmGuildBrief"
@@ -332,16 +503,16 @@ Else
     Command3.Visible = True
 End If
 
-Nombre.Caption = "Nombre:" & ReadField(1, Buffer, Asc("¬"))
-fundador.Caption = "Fundador:" & ReadField(2, Buffer, Asc("¬"))
-creacion.Caption = "Fecha de creacion:" & ReadField(3, Buffer, Asc("¬"))
-lider.Caption = "Lider:" & ReadField(4, Buffer, Asc("¬"))
-web.Caption = "Web site:" & ReadField(5, Buffer, Asc("¬"))
-Miembros.Caption = "Miembros:" & ReadField(6, Buffer, Asc("¬"))
-eleccion.Caption = "Dias para proxima eleccion de lider:" & ReadField(7, Buffer, Asc("¬"))
-Oro.Caption = "Oro:" & ReadField(8, Buffer, Asc("¬"))
-Enemigos.Caption = "Clanes enemigos:" & ReadField(9, Buffer, Asc("¬"))
-aliados.Caption = "Clanes aliados:" & ReadField(10, Buffer, Asc("¬"))
+Nombre.Caption = "Nombre: " & ReadField(1, Buffer, Asc("¬"))
+fundador.Caption = "Fundador: " & ReadField(2, Buffer, Asc("¬"))
+creacion.Caption = "Fecha de creación: " & ReadField(3, Buffer, Asc("¬"))
+lider.Caption = "Líder: " & ReadField(4, Buffer, Asc("¬"))
+web.Caption = "Web: " & ReadField(5, Buffer, Asc("¬"))
+Miembros.Caption = "Miembros: " & ReadField(6, Buffer, Asc("¬"))
+eleccion.Caption = "Días para elegir líder: " & ReadField(7, Buffer, Asc("¬"))
+Oro.Caption = "Oro: " & ReadField(8, Buffer, Asc("¬"))
+Enemigos.Caption = "Clanes enemigos: " & ReadField(9, Buffer, Asc("¬"))
+aliados.Caption = "Clanes aliados: " & ReadField(10, Buffer, Asc("¬"))
 
 Dim t%, k%
 k% = Val(ReadField(11, Buffer, Asc("¬")))
@@ -362,7 +533,7 @@ Me.Show vbModeless, frmMain
 End Sub
 
 Private Sub aliado_Click()
-Call SendData("DECALIAD" & Right(Nombre, Len(Nombre) - 7))
+Call SendData("DECALIAD" & Right(Nombre, Len(Nombre) - 8))
 Unload Me
 End Sub
 
@@ -372,19 +543,78 @@ End Sub
 
 Private Sub Command2_Click()
 
-Call frmGuildSol.RecieveSolicitud(Right$(Nombre, Len(Nombre) - 7))
+Call frmGuildSol.RecieveSolicitud(Right$(Nombre, Len(Nombre) - 8))
 Call frmGuildSol.Show(vbModeless, frmGuildBrief)
 'Unload Me
 
 End Sub
 
 Private Sub Command3_Click()
-frmCommet.Nombre = Right(Nombre.Caption, Len(Nombre.Caption) - 7)
+frmCommet.Nombre = Right(Nombre.Caption, Len(Nombre.Caption) - 8)
 Call frmCommet.Show(vbModeless, frmGuildBrief)
 'Unload Me
 End Sub
 
 Private Sub Guerra_Click()
-Call SendData("DECGUERR" & Right(Nombre.Caption, Len(Nombre.Caption) - 7))
+Call SendData("DECGUERR" & Right(Nombre.Caption, Len(Nombre.Caption) - 8))
 Unload Me
+End Sub
+
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command1_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub
+
+Private Sub Command3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command3)
+End Sub
+
+Private Sub aliado_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub aliado_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, aliado)
+End Sub
+
+Private Sub Guerra_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Guerra_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Guerra)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
 End Sub

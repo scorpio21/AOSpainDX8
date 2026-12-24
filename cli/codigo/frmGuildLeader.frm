@@ -1,218 +1,184 @@
 VERSION 5.00
 Begin VB.Form frmGuildLeader 
-   BorderStyle     =   1  'Fixed Single
-   Caption         =   "Administración del Clan"
-   ClientHeight    =   6555
-   ClientLeft      =   45
-   ClientTop       =   330
-   ClientWidth     =   5880
+   Appearance      =   0  'Flat
+   BackColor       =   &H001D0C10&
+   BorderStyle     =   0  'None
+   Caption         =   "Administración del clan"
+   ClientHeight    =   8100
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   8400
    ControlBox      =   0   'False
-   BeginProperty Font 
-      Name            =   "Tahoma"
-      Size            =   8.25
-      Charset         =   0
-      Weight          =   400
-      Underline       =   0   'False
-      Italic          =   0   'False
-      Strikethrough   =   0   'False
-   EndProperty
-   LinkTopic       =   "Form1"
+   KeyPreview      =   -1  'True
+   LinkTopic       =   "frmGuildLeader"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   6555
-   ScaleWidth      =   5880
+   ScaleHeight     =   540
+   ScaleMode       =   3  'Pixel
+   ScaleWidth      =   560
+   ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
-   Begin VB.CommandButton Command8 
-      Cancel          =   -1  'True
-      Caption         =   "Cerrar"
-      Height          =   495
-      Left            =   3000
-      MouseIcon       =   "frmGuildLeader.frx":0000
-      MousePointer    =   99  'Custom
-      TabIndex        =   15
-      Top             =   5880
-      Width           =   2775
-   End
-   Begin VB.CommandButton Command7 
-      Caption         =   "Propuestas de paz"
-      Height          =   495
-      Left            =   3000
-      MouseIcon       =   "frmGuildLeader.frx":0152
-      MousePointer    =   99  'Custom
-      TabIndex        =   14
-      Top             =   5280
-      Width           =   2775
-   End
-   Begin VB.CommandButton Command6 
-      Caption         =   "Editar URL de la web del clan"
-      Height          =   495
-      Left            =   3000
-      MouseIcon       =   "frmGuildLeader.frx":02A4
-      MousePointer    =   99  'Custom
-      TabIndex        =   13
-      Top             =   4680
-      Width           =   2775
-   End
-   Begin VB.CommandButton Command5 
-      Caption         =   "Editar Codex o Descripcion"
-      Height          =   495
-      Left            =   3000
-      MouseIcon       =   "frmGuildLeader.frx":03F6
-      MousePointer    =   99  'Custom
-      TabIndex        =   12
-      Top             =   4080
-      Width           =   2775
-   End
-   Begin VB.Frame Frame3 
-      Caption         =   "Clanes"
+   Begin VB.ListBox guildslist 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
       BeginProperty Font 
          Name            =   "Tahoma"
-         Size            =   8.25
+         Size            =   9
          Charset         =   0
-         Weight          =   700
+         Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   2295
-      Left            =   0
-      TabIndex        =   9
-      Top             =   0
-      Width           =   2895
-      Begin VB.ListBox guildslist 
-         Height          =   1425
-         ItemData        =   "frmGuildLeader.frx":0548
-         Left            =   120
-         List            =   "frmGuildLeader.frx":054A
-         TabIndex        =   11
-         Top             =   240
-         Width           =   2655
-      End
-      Begin VB.CommandButton Command4 
-         Caption         =   "Detalles"
-         Height          =   375
-         Left            =   120
-         MouseIcon       =   "frmGuildLeader.frx":054C
-         MousePointer    =   99  'Custom
-         TabIndex        =   10
-         Top             =   1800
-         Width           =   2655
-      End
-   End
-   Begin VB.Frame txtnews 
-      Caption         =   "GuildNews"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   1575
-      Left            =   0
-      TabIndex        =   6
-      Top             =   2280
-      Width           =   5775
-      Begin VB.CommandButton Command3 
-         Caption         =   "Actualizar"
-         Height          =   375
-         Left            =   120
-         MouseIcon       =   "frmGuildLeader.frx":069E
-         MousePointer    =   99  'Custom
-         TabIndex        =   8
-         Top             =   1080
-         Width           =   5535
-      End
-      Begin VB.TextBox txtguildnews 
-         Height          =   735
-         Left            =   120
-         MultiLine       =   -1  'True
-         TabIndex        =   7
-         Top             =   240
-         Width           =   5535
-      End
-   End
-   Begin VB.Frame Frame2 
-      Caption         =   "Miembros"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   2295
-      Left            =   2880
-      TabIndex        =   3
-      Top             =   0
-      Width           =   2895
-      Begin VB.CommandButton Command2 
-         Caption         =   "Detalles"
-         Height          =   375
-         Left            =   120
-         MouseIcon       =   "frmGuildLeader.frx":07F0
-         MousePointer    =   99  'Custom
-         TabIndex        =   5
-         Top             =   1800
-         Width           =   2655
-      End
-      Begin VB.ListBox members 
-         Height          =   1425
-         ItemData        =   "frmGuildLeader.frx":0942
-         Left            =   120
-         List            =   "frmGuildLeader.frx":0944
-         TabIndex        =   4
-         Top             =   240
-         Width           =   2655
-      End
-   End
-   Begin VB.Frame Frame1 
-      Caption         =   "Solicitudes de ingreso"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   2415
-      Left            =   0
+      ForeColor       =   &H00F0D6E2&
+      Height          =   1500
+      Left            =   345
       TabIndex        =   0
-      Top             =   3960
-      Width           =   2895
-      Begin VB.CommandButton Command1 
-         Caption         =   "Detalles"
-         Height          =   375
-         Left            =   120
-         MouseIcon       =   "frmGuildLeader.frx":0946
-         MousePointer    =   99  'Custom
-         TabIndex        =   2
-         Top             =   1560
-         Width           =   2655
-      End
-      Begin VB.ListBox solicitudes 
-         Height          =   1230
-         ItemData        =   "frmGuildLeader.frx":0A98
-         Left            =   120
-         List            =   "frmGuildLeader.frx":0A9A
-         TabIndex        =   1
-         Top             =   240
-         Width           =   2655
-      End
-      Begin VB.Label Miembros 
-         Caption         =   "El clan cuenta con x miembros"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   16
-         Top             =   2040
-         Width           =   2535
-      End
+      Top             =   1155
+      Width           =   3690
+   End
+   Begin VB.ListBox members 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   1500
+      Left            =   4365
+      TabIndex        =   1
+      Top             =   1155
+      Width           =   3690
+   End
+   Begin VB.TextBox txtguildnews 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   750
+      Left            =   420
+      MultiLine       =   -1  'True
+      TabIndex        =   2
+      Top             =   3840
+      Width           =   5760
+   End
+   Begin VB.ListBox solicitudes 
+      Appearance      =   0  'Flat
+      BackColor       =   &H0034171E&
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   1500
+      Left            =   345
+      TabIndex        =   3
+      Top             =   5205
+      Width           =   3690
+   End
+   Begin VB.Label Miembros 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Left            =   390
+      TabIndex        =   4
+      Top             =   7500
+      UseMnemonic     =   0   'False
+      Width           =   3750
+   End
+   Begin VB.Image Command4 
+      Height          =   480
+      Left            =   300
+      MousePointer    =   1
+      Tag             =   "b_ver-clan_252"
+      Top             =   2790
+      Width           =   3780
+   End
+   Begin VB.Image Command2 
+      Height          =   480
+      Left            =   4320
+      MousePointer    =   1
+      Tag             =   "b_ver-miembro_252"
+      Top             =   2790
+      Width           =   3780
+   End
+   Begin VB.Image Command3 
+      Height          =   480
+      Left            =   6450
+      MousePointer    =   1
+      Tag             =   "b_actualizar_110"
+      Top             =   3975
+      Width           =   1650
+   End
+   Begin VB.Image Command1 
+      Height          =   480
+      Left            =   300
+      MousePointer    =   1
+      Tag             =   "b_ver-solicitud_252"
+      Top             =   6840
+      Width           =   3780
+   End
+   Begin VB.Image Command5 
+      Height          =   480
+      Left            =   4320
+      MousePointer    =   1
+      Tag             =   "b_editar-codigo-y-descripcion_252"
+      Top             =   5160
+      Width           =   3780
+   End
+   Begin VB.Image Command6 
+      Height          =   480
+      Left            =   4320
+      MousePointer    =   1
+      Tag             =   "b_cambiar-la-web-del-clan_252"
+      Top             =   5730
+      Width           =   3780
+   End
+   Begin VB.Image Command7 
+      Height          =   480
+      Left            =   4320
+      MousePointer    =   1
+      Tag             =   "b_propuestas-de-paz_252"
+      Top             =   6300
+      Width           =   3780
+   End
+   Begin VB.Image Command8 
+      Height          =   480
+      Left            =   4320
+      MousePointer    =   1
+      Tag             =   "b_cerrar_252"
+      Top             =   7350
+      Width           =   3780
    End
 End
 Attribute VB_Name = "frmGuildLeader"
@@ -353,3 +319,85 @@ Private Sub Form_Deactivate()
 'Me.SetFocus
 End Sub
 
+Private Sub Form_Load()
+    Call Vestir(Me)
+End Sub
+
+Private Sub Form_KeyPress(KeyAscii As Integer)
+    If KeyAscii = vbKeyEscape Then
+        KeyAscii = 0
+        Call Command8_Click
+    End If
+End Sub
+
+Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Arrastrar(Me, Button, Y)
+End Sub
+
+Private Sub Form_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Apagar(Me)
+End Sub
+
+Private Sub Command4_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command4_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command4)
+End Sub
+
+Private Sub Command2_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command2_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command2)
+End Sub
+
+Private Sub Command3_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command3_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command3)
+End Sub
+
+Private Sub Command1_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command1_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command1)
+End Sub
+
+Private Sub Command5_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command5_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command5)
+End Sub
+
+Private Sub Command6_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command6_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command6)
+End Sub
+
+Private Sub Command7_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command7_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command7)
+End Sub
+
+Private Sub Command8_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call PlayWaveDS(SND_WAV_CLICK)
+End Sub
+
+Private Sub Command8_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Call Encender(Me, Command8)
+End Sub
