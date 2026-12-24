@@ -28,6 +28,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 
 **Sonido**
 - Los efectos se mezclan sin cortarse, y se oyen más flojos y hacia un lado según dónde ocurren.
+- Cada tipo de magia tiene su sonido.
 - Los pasos cambian con el suelo: hierba, arena, nieve, piedra, madera y tierra.
 - Comerciantes y banqueros hablan en español de España.
 - La ventana de opciones tiene un volumen para la música, los efectos, el ambiente, las voces y los pájaros.
@@ -144,6 +145,7 @@ Cada script explica su uso en las primeras líneas.
 | `generar_clima.py`, `generar_truenos.py`, `generar_ambiente.py` | Nieve, arena, viento, truenos, pájaros y grillos |
 | `generar_pasos.py` | Terreno de cada suelo y los pasos creados por programa |
 | `adaptar_pasos_fantozzi.py` | Pasos de hierba, arena y piedra, a partir de las grabaciones originales |
+| `adaptar_hechizos.py` | Sonidos de los hechizos, a partir de las grabaciones originales |
 | `generar_voces.py` | Voces de `voces.txt`, con [Chatterbox](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es) |
 
 ## Limitaciones conocidas
@@ -164,6 +166,7 @@ Cada script explica su uso en las primeras líneas.
 ## Créditos de sonido
 
 - **Pasos de hierba, arena y piedra:** grabaciones de [Fantozzi](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), con licencia CC0.
+- **Hechizos:** grabaciones CC0 de varios autores de OpenGameArt, con la lista en [LEEME-hechizos.txt](cli/Wav/LEEME-hechizos.txt).
 - **Truenos, viento, pájaros, grillos y los demás pasos:** creados por programa para este proyecto.
 
 ## Licencia

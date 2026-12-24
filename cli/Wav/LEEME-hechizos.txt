@@ -1,0 +1,11 @@
+Sonidos de hechizos (201 a 212)
+
+Licencia CC0 (dominio publico), de https://opengameart.org/content/ :
+- spell-sounds, de Augmentality (Brandon Morris): 201 curacion y 205 rayo
+- 80-cc0-rpg-sfx, de rubberduck: 202 fuego y parte de 210 apocalipsis
+- ice-spells, de bart: 203 hielo
+- rpg-sound-pack, de artisticdude: 204 veneno, 208 oscuridad y parte de 210 y 211 nuclear
+- magic-spell-sfx, de JaggedStone: 206 luz, 209 musica y 212 invisibilidad
+
+Creado por programa: 207 viento y el trueno de 211.
+Se preparan con Herramientas/adaptar_hechizos.py.
