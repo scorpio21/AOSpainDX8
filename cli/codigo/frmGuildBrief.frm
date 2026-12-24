@@ -4,18 +4,18 @@ Begin VB.Form frmGuildBrief
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Detalles del clan"
-   ClientHeight    =   8850
+   ClientHeight    =   9000
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   10200
+   ClientWidth     =   11400
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildBrief"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   590
+   ScaleHeight     =   600
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   680
+   ScaleWidth      =   760
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Desc 
@@ -32,13 +32,13 @@ Begin VB.Form frmGuildBrief
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   960
-      Left            =   420
+      Height          =   660
+      Left            =   570
       Locked          =   -1  'True
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   6840
-      Width           =   9360
+      Top             =   7350
+      Width           =   10260
    End
    Begin VB.Label nombre 
       Appearance      =   0  'Flat
@@ -54,11 +54,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   600
       TabIndex        =   1
-      Top             =   960
+      Top             =   3030
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label fundador 
       Appearance      =   0  'Flat
@@ -74,11 +74,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   600
       TabIndex        =   2
-      Top             =   1215
+      Top             =   3285
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label creacion 
       Appearance      =   0  'Flat
@@ -94,11 +94,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   600
       TabIndex        =   3
-      Top             =   1470
+      Top             =   3540
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label lider 
       Appearance      =   0  'Flat
@@ -114,11 +114,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   600
       TabIndex        =   4
-      Top             =   1725
+      Top             =   3795
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label web 
       Appearance      =   0  'Flat
@@ -134,11 +134,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   600
       TabIndex        =   5
-      Top             =   1980
+      Top             =   4050
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label Miembros 
       Appearance      =   0  'Flat
@@ -154,11 +154,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5850
       TabIndex        =   6
-      Top             =   2235
+      Top             =   3030
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label eleccion 
       Appearance      =   0  'Flat
@@ -174,11 +174,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5850
       TabIndex        =   7
-      Top             =   2490
+      Top             =   3285
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label Oro 
       Appearance      =   0  'Flat
@@ -194,11 +194,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5850
       TabIndex        =   8
-      Top             =   2745
+      Top             =   3540
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label Enemigos 
       Appearance      =   0  'Flat
@@ -214,11 +214,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5850
       TabIndex        =   9
-      Top             =   3000
+      Top             =   3795
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label Aliados 
       Appearance      =   0  'Flat
@@ -234,11 +234,11 @@ Begin VB.Form frmGuildBrief
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5850
       TabIndex        =   10
-      Top             =   3255
+      Top             =   4050
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   4950
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -255,11 +255,11 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   0
-      Left            =   450
+      Left            =   600
       TabIndex        =   11
-      Top             =   4170
+      Top             =   4800
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -276,11 +276,11 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   1
-      Left            =   450
+      Left            =   600
       TabIndex        =   12
-      Top             =   4425
+      Top             =   5055
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -297,11 +297,11 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   2
-      Left            =   450
+      Left            =   600
       TabIndex        =   13
-      Top             =   4680
+      Top             =   5310
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -318,11 +318,11 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   3
-      Left            =   450
+      Left            =   600
       TabIndex        =   14
-      Top             =   4935
+      Top             =   5565
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -339,11 +339,11 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   4
-      Left            =   450
+      Left            =   600
       TabIndex        =   15
-      Top             =   5190
+      Top             =   5820
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -360,11 +360,11 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   5
-      Left            =   450
+      Left            =   600
       TabIndex        =   16
-      Top             =   5445
+      Top             =   6075
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -381,11 +381,11 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   6
-      Left            =   450
+      Left            =   600
       TabIndex        =   17
-      Top             =   5700
+      Top             =   6330
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Label Codex 
       Appearance      =   0  'Flat
@@ -402,51 +402,51 @@ Begin VB.Form frmGuildBrief
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   7
-      Left            =   450
+      Left            =   600
       TabIndex        =   18
-      Top             =   5955
+      Top             =   6585
       UseMnemonic     =   0   'False
-      Width           =   9300
+      Width           =   10200
    End
    Begin VB.Image Command1 
       Height          =   480
       Left            =   300
       MousePointer    =   1
-      Tag             =   "b_cerrar_120"
-      Top             =   8100
-      Width           =   1800
+      Tag             =   "l_cerrar_136"
+      Top             =   8250
+      Width           =   2040
    End
    Begin VB.Image Command3 
       Height          =   480
-      Left            =   2250
+      Left            =   2490
       MousePointer    =   1
-      Tag             =   "b_ofrecer-paz_120"
-      Top             =   8100
-      Width           =   1800
+      Tag             =   "l_ofrecer-paz_136"
+      Top             =   8250
+      Width           =   2040
    End
    Begin VB.Image aliado 
       Height          =   480
-      Left            =   4200
+      Left            =   4680
       MousePointer    =   1
-      Tag             =   "b_declarar-aliado_120"
-      Top             =   8100
-      Width           =   1800
+      Tag             =   "l_declarar-aliado_136"
+      Top             =   8250
+      Width           =   2040
    End
    Begin VB.Image Guerra 
       Height          =   480
-      Left            =   6150
+      Left            =   6870
       MousePointer    =   1
-      Tag             =   "b_declarar-guerra_120"
-      Top             =   8100
-      Width           =   1800
+      Tag             =   "l_declarar-guerra_136"
+      Top             =   8250
+      Width           =   2040
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   8100
+      Left            =   9060
       MousePointer    =   1
-      Tag             =   "b_pedir-ingreso_120"
-      Top             =   8100
-      Width           =   1800
+      Tag             =   "l_pedir-ingreso_136"
+      Top             =   8250
+      Width           =   2040
    End
 End
 Attribute VB_Name = "frmGuildBrief"

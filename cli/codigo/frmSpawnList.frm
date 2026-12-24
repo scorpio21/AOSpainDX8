@@ -4,18 +4,18 @@ Begin VB.Form frmSpawnList
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Crear criatura"
-   ClientHeight    =   5280
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   5100
+   ClientWidth     =   6600
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmSpawnList"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   352
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   340
+   ScaleWidth      =   440
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox lstCriaturas 
@@ -32,25 +32,25 @@ Begin VB.Form frmSpawnList
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   2970
-      Left            =   495
+      Left            =   1095
       TabIndex        =   0
-      Top             =   1275
-      Width           =   4110
+      Top             =   4245
+      Width           =   4410
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   525
+      Left            =   1275
       MousePointer    =   1
-      Tag             =   "b_salir_130"
-      Top             =   4530
+      Tag             =   "l_salir_130"
+      Top             =   7950
       Width           =   1950
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   2625
+      Left            =   3375
       MousePointer    =   1
-      Tag             =   "b_crear_130"
-      Top             =   4530
+      Tag             =   "l_crear_130"
+      Top             =   7950
       Width           =   1950
    End
 End

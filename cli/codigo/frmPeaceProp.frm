@@ -4,7 +4,7 @@ Begin VB.Form frmPeaceProp
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Ofertas de paz"
-   ClientHeight    =   4500
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
    ClientWidth     =   7200
@@ -13,7 +13,7 @@ Begin VB.Form frmPeaceProp
    LinkTopic       =   "frmPeaceProp"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   300
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   480
    ShowInTaskbar   =   0   'False
@@ -31,34 +31,34 @@ Begin VB.Form frmPeaceProp
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   2550
-      Left            =   405
+      Height          =   2130
+      Left            =   795
       TabIndex        =   0
-      Top             =   945
-      Width           =   6390
+      Top             =   5325
+      Width           =   5610
    End
    Begin VB.Image Command1 
       Height          =   480
       Left            =   300
       MousePointer    =   1
-      Tag             =   "b_cerrar_140"
-      Top             =   3750
+      Tag             =   "l_cerrar_140"
+      Top             =   7950
       Width           =   2100
    End
    Begin VB.Image Command2 
       Height          =   480
       Left            =   2550
       MousePointer    =   1
-      Tag             =   "b_detalles_140"
-      Top             =   3750
+      Tag             =   "l_detalles_140"
+      Top             =   7950
       Width           =   2100
    End
    Begin VB.Image Command3 
       Height          =   480
       Left            =   4800
       MousePointer    =   1
-      Tag             =   "b_aceptar_140"
-      Top             =   3750
+      Tag             =   "l_aceptar_140"
+      Top             =   7950
       Width           =   2100
    End
 End

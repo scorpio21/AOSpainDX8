@@ -4,18 +4,18 @@ Begin VB.Form frmEstadisticas
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Estadísticas"
-   ClientHeight    =   7050
+   ClientHeight    =   8760
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   9150
+   ClientWidth     =   10800
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmEstadisticas"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   470
+   ScaleHeight     =   584
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   610
+   ScaleWidth      =   720
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.Label Atri 
@@ -33,9 +33,9 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   1
-      Left            =   540
+      Left            =   780
       TabIndex        =   0
-      Top             =   1260
+      Top             =   3450
       UseMnemonic     =   0   'False
       Width           =   2550
    End
@@ -54,9 +54,9 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   2
-      Left            =   540
+      Left            =   780
       TabIndex        =   1
-      Top             =   1530
+      Top             =   3720
       UseMnemonic     =   0   'False
       Width           =   2550
    End
@@ -75,117 +75,117 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   3
-      Left            =   540
+      Left            =   780
       TabIndex        =   2
-      Top             =   1800
-      UseMnemonic     =   0   'False
-      Width           =   2550
-   End
-   Begin VB.Label Atri 
-      Appearance      =   0  'Flat
-      BackStyle       =   0  'Transparent
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00F0D6E2&
-      Height          =   255
-      Index           =   4
-      Left            =   540
-      TabIndex        =   3
-      Top             =   2070
-      UseMnemonic     =   0   'False
-      Width           =   2550
-   End
-   Begin VB.Label Atri 
-      Appearance      =   0  'Flat
-      BackStyle       =   0  'Transparent
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00F0D6E2&
-      Height          =   255
-      Index           =   5
-      Left            =   540
-      TabIndex        =   4
-      Top             =   2340
-      UseMnemonic     =   0   'False
-      Width           =   2550
-   End
-   Begin VB.Label Label4 
-      Appearance      =   0  'Flat
-      BackStyle       =   0  'Transparent
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00F0D6E2&
-      Height          =   255
-      Index           =   1
-      Left            =   540
-      TabIndex        =   5
-      Top             =   3240
-      UseMnemonic     =   0   'False
-      Width           =   2550
-   End
-   Begin VB.Label Label4 
-      Appearance      =   0  'Flat
-      BackStyle       =   0  'Transparent
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00F0D6E2&
-      Height          =   255
-      Index           =   2
-      Left            =   540
-      TabIndex        =   6
-      Top             =   3615
-      UseMnemonic     =   0   'False
-      Width           =   2550
-   End
-   Begin VB.Label Label4 
-      Appearance      =   0  'Flat
-      BackStyle       =   0  'Transparent
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   9
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00F0D6E2&
-      Height          =   255
-      Index           =   3
-      Left            =   540
-      TabIndex        =   7
       Top             =   3990
       UseMnemonic     =   0   'False
       Width           =   2550
    End
+   Begin VB.Label Atri 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   4
+      Left            =   780
+      TabIndex        =   3
+      Top             =   4260
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Atri 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   5
+      Left            =   780
+      TabIndex        =   4
+      Top             =   4530
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   1
+      Left            =   780
+      TabIndex        =   5
+      Top             =   5430
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   2
+      Left            =   780
+      TabIndex        =   6
+      Top             =   5760
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
+   Begin VB.Label Label4 
+      Appearance      =   0  'Flat
+      BackStyle       =   0  'Transparent
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   255
+      Index           =   3
+      Left            =   780
+      TabIndex        =   7
+      Top             =   6090
+      UseMnemonic     =   0   'False
+      Width           =   2550
+   End
    Begin VB.Label Label4 
       Appearance      =   0  'Flat
       BackStyle       =   0  'Transparent
@@ -201,9 +201,9 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   4
-      Left            =   540
+      Left            =   780
       TabIndex        =   8
-      Top             =   4365
+      Top             =   6420
       UseMnemonic     =   0   'False
       Width           =   2550
    End
@@ -222,9 +222,9 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   5
-      Left            =   540
+      Left            =   780
       TabIndex        =   9
-      Top             =   4740
+      Top             =   6750
       UseMnemonic     =   0   'False
       Width           =   2550
    End
@@ -243,9 +243,9 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   6
-      Left            =   540
+      Left            =   780
       TabIndex        =   10
-      Top             =   5115
+      Top             =   7080
       UseMnemonic     =   0   'False
       Width           =   2550
    End
@@ -264,9 +264,9 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   7
-      Left            =   540
+      Left            =   780
       TabIndex        =   11
-      Top             =   5490
+      Top             =   7410
       UseMnemonic     =   0   'False
       Width           =   2550
    End
@@ -285,11 +285,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   1
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   12
-      Top             =   1290
+      Top             =   3480
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -306,11 +306,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   2
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   13
-      Top             =   1710
+      Top             =   3870
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -327,11 +327,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   3
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   14
-      Top             =   2130
+      Top             =   4260
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -348,11 +348,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   4
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   15
-      Top             =   2550
+      Top             =   4650
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -369,11 +369,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   5
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   16
-      Top             =   2970
+      Top             =   5040
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -390,11 +390,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   6
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   17
-      Top             =   3390
+      Top             =   5430
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -411,11 +411,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   7
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   18
-      Top             =   3810
+      Top             =   5820
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -432,11 +432,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   8
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   19
-      Top             =   4230
+      Top             =   6210
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -453,11 +453,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   9
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   20
-      Top             =   4650
+      Top             =   6600
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -474,11 +474,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   10
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   21
-      Top             =   5070
+      Top             =   6990
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -495,11 +495,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   11
-      Left            =   3630
+      Left            =   3960
       TabIndex        =   22
-      Top             =   5490
+      Top             =   7380
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -516,11 +516,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   12
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   23
-      Top             =   1290
+      Top             =   3480
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -537,11 +537,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   13
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   24
-      Top             =   1710
+      Top             =   3870
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -558,11 +558,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   14
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   25
-      Top             =   2130
+      Top             =   4260
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -579,11 +579,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   15
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   26
-      Top             =   2550
+      Top             =   4650
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -600,11 +600,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   16
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   27
-      Top             =   2970
+      Top             =   5040
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -621,11 +621,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   17
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   28
-      Top             =   3390
+      Top             =   5430
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -642,11 +642,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   18
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   29
-      Top             =   3810
+      Top             =   5820
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -663,11 +663,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   19
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   30
-      Top             =   4230
+      Top             =   6210
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -684,11 +684,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   20
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   31
-      Top             =   4650
+      Top             =   6600
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -705,11 +705,11 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   21
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   32
-      Top             =   5070
+      Top             =   6990
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Label Skills 
       Appearance      =   0  'Flat
@@ -726,18 +726,18 @@ Begin VB.Form frmEstadisticas
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       Index           =   22
-      Left            =   6240
+      Left            =   7140
       TabIndex        =   33
-      Top             =   5490
+      Top             =   7380
       UseMnemonic     =   0   'False
-      Width           =   2460
+      Width           =   2940
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   3450
+      Left            =   4275
       MousePointer    =   1
-      Tag             =   "b_cerrar_150"
-      Top             =   6300
+      Tag             =   "l_cerrar_150"
+      Top             =   8010
       Width           =   2250
    End
 End

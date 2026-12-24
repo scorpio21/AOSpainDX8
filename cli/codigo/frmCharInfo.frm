@@ -4,18 +4,18 @@ Begin VB.Form frmCharInfo
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Información del personaje"
-   ClientHeight    =   7650
+   ClientHeight    =   9000
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   7200
+   ClientWidth     =   10200
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmCharInfo"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   510
+   ScaleHeight     =   600
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   480
+   ScaleWidth      =   680
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.Label Nombre 
@@ -32,11 +32,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   0
-      Top             =   1200
+      Top             =   4890
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Raza 
       Appearance      =   0  'Flat
@@ -52,11 +52,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   1
-      Top             =   1455
+      Top             =   5145
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Clase 
       Appearance      =   0  'Flat
@@ -72,11 +72,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   2
-      Top             =   1710
+      Top             =   5400
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Genero 
       Appearance      =   0  'Flat
@@ -92,11 +92,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   3
-      Top             =   1965
+      Top             =   5655
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Nivel 
       Appearance      =   0  'Flat
@@ -112,11 +112,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   4
-      Top             =   2220
+      Top             =   5910
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Oro 
       Appearance      =   0  'Flat
@@ -132,11 +132,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   5
-      Top             =   2475
+      Top             =   6165
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Banco 
       Appearance      =   0  'Flat
@@ -152,11 +152,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   6
-      Top             =   2730
+      Top             =   6420
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label status 
       Appearance      =   0  'Flat
@@ -172,11 +172,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   510
       TabIndex        =   7
-      Top             =   2985
+      Top             =   6675
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Solicitudes 
       Appearance      =   0  'Flat
@@ -192,11 +192,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   8
-      Top             =   3840
+      Top             =   4890
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label solicitudesRechazadas 
       Appearance      =   0  'Flat
@@ -212,11 +212,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   9
-      Top             =   4095
+      Top             =   5145
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label fundo 
       Appearance      =   0  'Flat
@@ -232,11 +232,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   10
-      Top             =   4350
+      Top             =   5400
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label lider 
       Appearance      =   0  'Flat
@@ -252,11 +252,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   11
-      Top             =   4605
+      Top             =   5655
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label integro 
       Appearance      =   0  'Flat
@@ -272,11 +272,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   12
-      Top             =   4860
+      Top             =   5910
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label faccion 
       Appearance      =   0  'Flat
@@ -292,11 +292,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   13
-      Top             =   5115
+      Top             =   6165
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label Ciudadanos 
       Appearance      =   0  'Flat
@@ -312,11 +312,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   14
-      Top             =   5940
+      Top             =   7020
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label criminales 
       Appearance      =   0  'Flat
@@ -332,11 +332,11 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   15
-      Top             =   6195
+      Top             =   7275
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Label reputacion 
       Appearance      =   0  'Flat
@@ -352,51 +352,51 @@ Begin VB.Form frmCharInfo
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   450
+      Left            =   5340
       TabIndex        =   16
-      Top             =   6450
+      Top             =   7530
       UseMnemonic     =   0   'False
-      Width           =   6300
+      Width           =   4350
    End
    Begin VB.Image Command1 
       Height          =   480
       Left            =   300
       MousePointer    =   1
-      Tag             =   "b_cerrar_80"
-      Top             =   6900
-      Width           =   1200
+      Tag             =   "l_cerrar_120"
+      Top             =   8250
+      Width           =   1800
    End
    Begin VB.Image Echar 
       Height          =   480
-      Left            =   1650
+      Left            =   2250
       MousePointer    =   1
-      Tag             =   "b_echar_80"
-      Top             =   6900
-      Width           =   1200
+      Tag             =   "l_echar_120"
+      Top             =   8250
+      Width           =   1800
    End
    Begin VB.Image desc 
       Height          =   480
-      Left            =   3000
+      Left            =   4200
       MousePointer    =   1
-      Tag             =   "b_peticion_80"
-      Top             =   6900
-      Width           =   1200
+      Tag             =   "l_peticion_120"
+      Top             =   8250
+      Width           =   1800
    End
    Begin VB.Image Rechazar 
       Height          =   480
-      Left            =   4350
+      Left            =   6150
       MousePointer    =   1
-      Tag             =   "b_rechazar_80"
-      Top             =   6900
-      Width           =   1200
+      Tag             =   "l_rechazar_120"
+      Top             =   8250
+      Width           =   1800
    End
    Begin VB.Image Aceptar 
       Height          =   480
-      Left            =   5700
+      Left            =   8100
       MousePointer    =   1
-      Tag             =   "b_aceptar_80"
-      Top             =   6900
-      Width           =   1200
+      Tag             =   "l_aceptar_120"
+      Top             =   8250
+      Width           =   1800
    End
 End
 Attribute VB_Name = "frmCharInfo"

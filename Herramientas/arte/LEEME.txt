@@ -1,0 +1,31 @@
+Ilustraciones de las ventanas del juego
+=======================================
+Pintadas para AOSpain con Z-Image Turbo (licencia Apache 2.0) en local y retocadas a mano.
+generar_ventanas_juego.py les pone el marco, el titulo y los recuadros.
+
+frmHerrero.jpg   forja gotica con el yunque (semilla 13)
+frmCarp.jpg      taller con el banco, el arco y el dragon tallado (semilla 21)
+frmEntrenador.jpg arena con el lobo tras la reja (semilla 32)
+frmEstadisticas.jpg estudio del mago con el libro abierto y la esfera (semilla 31)
+frmCantidad.jpg   bolsa de monedas sobre la mesa con la balanza (semilla 31)
+frmMSG.jpg        cuervo mensajero con la carta lacrada (semilla 32)
+frmForo.jpg       tablon de anuncios de la taberna (semilla 31)
+frmtip.jpg        buho sabio sobre los libros (semilla 31)
+frmPasswd.jpg     libro con candado y llave magica (semilla 31, sin la franja de arriba)
+frmSpawnList.jpg  dragon que sale del circulo de invocacion (semilla 31, sin la franja de arriba)
+frmayuda.jpg      mesa con el mapa, la brujula y el farol (semilla 31, sin la franja de arriba)
+frmGuildFoundation.jpg  salon del clan con el estandarte del dragon y el escudo (semilla 32)
+frmGuildDetails.jpg     camara del consejo con la mesa y el pergamino (semilla 31)
+frmGuildAdm.jpg         sala de los estandartes de los clanes (semilla 31)
+frmGuildBrief.jpg       pared de trofeos del clan con el escudo (semilla 31)
+frmGuildLeader.jpg      salon del trono con la corona del lider (semilla 32)
+frmCharInfo.jpg         armeria con la armadura y el escudo (semilla 31, sin la franja de arriba)
+frmGuildSol.jpg         puerta del salon del clan con la carta en el atril (semilla 31, sin la franja de arriba)
+frmUserRequest.jpg      despacho del lider con la carta abierta (semilla 31)
+frmGuildNews.jpg        sala de guerra con la mesa del mapa (semilla 32)
+frmGuildURL.jpg         camara de la esfera de videncia (semilla 32)
+frmPeaceProp.jpg        paloma de la paz sobre las espadas cruzadas (semilla 31, sin la franja de arriba)
+frmCommet.jpg           escritorio de la carta de paz con la paloma (semilla 32, sin la franja de arriba)
+presentacion1.jpg       el aventurero ante el portal (semilla 32)
+presentacion2.jpg       los heroes y el dragon rojo (semilla 32)
+logo.jpg                logotipo AOSpain sobre negro (semilla 33)

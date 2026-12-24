@@ -4,18 +4,18 @@ Begin VB.Form frmUserRequest
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Petición de ingreso"
-   ClientHeight    =   4050
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6300
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmUserRequest"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   270
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   420
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
@@ -32,20 +32,20 @@ Begin VB.Form frmUserRequest
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   1980
-      Left            =   570
+      Height          =   2220
+      Left            =   870
       Locked          =   -1  'True
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   990
+      Top             =   5250
       Width           =   5160
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   2025
+      Left            =   2325
       MousePointer    =   1
-      Tag             =   "b_cerrar_150"
-      Top             =   3300
+      Tag             =   "l_cerrar_150"
+      Top             =   7950
       Width           =   2250
    End
 End

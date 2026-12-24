@@ -4,18 +4,18 @@ Begin VB.Form frmEntrenador
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Entrenador"
-   ClientHeight    =   5280
+   ClientHeight    =   8760
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   5100
+   ClientWidth     =   7200
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmEntrenador"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   352
+   ScaleHeight     =   584
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   340
+   ScaleWidth      =   480
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox lstCriaturas 
@@ -31,27 +31,27 @@ Begin VB.Form frmEntrenador
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   2970
-      Left            =   495
+      Height          =   2550
+      Left            =   1425
       TabIndex        =   0
-      Top             =   1275
-      Width           =   4110
+      Top             =   5115
+      Width           =   4350
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   525
+      Left            =   1380
       MousePointer    =   1
-      Tag             =   "b_salir_130"
-      Top             =   4530
-      Width           =   1950
+      Tag             =   "l_salir_143"
+      Top             =   7950
+      Width           =   2145
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   2625
+      Left            =   3675
       MousePointer    =   1
-      Tag             =   "b_luchar_130"
-      Top             =   4530
-      Width           =   1950
+      Tag             =   "l_luchar_143"
+      Top             =   7950
+      Width           =   2145
    End
 End
 Attribute VB_Name = "frmEntrenador"

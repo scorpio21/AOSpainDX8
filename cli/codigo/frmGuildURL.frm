@@ -4,18 +4,18 @@ Begin VB.Form frmGuildURL
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Web del clan"
-   ClientHeight    =   2700
+   ClientHeight    =   6300
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6300
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildURL"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   180
+   ScaleHeight     =   420
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   420
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
@@ -33,17 +33,17 @@ Begin VB.Form frmGuildURL
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   720
+      Left            =   1020
       TabIndex        =   0
-      Top             =   1275
+      Top             =   4695
       Width           =   4860
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   2025
+      Left            =   2325
       MousePointer    =   1
-      Tag             =   "b_guardar_150"
-      Top             =   1950
+      Tag             =   "l_guardar_150"
+      Top             =   5550
       Width           =   2250
    End
 End

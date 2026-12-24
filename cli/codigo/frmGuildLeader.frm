@@ -4,18 +4,18 @@ Begin VB.Form frmGuildLeader
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Administración del clan"
-   ClientHeight    =   8100
+   ClientHeight    =   9000
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   8400
+   ClientWidth     =   11400
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildLeader"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   540
+   ScaleHeight     =   600
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   560
+   ScaleWidth      =   760
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox guildslist 
@@ -32,10 +32,10 @@ Begin VB.Form frmGuildLeader
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   1500
-      Left            =   345
+      Left            =   465
       TabIndex        =   0
-      Top             =   1155
-      Width           =   3690
+      Top             =   4005
+      Width           =   3300
    End
    Begin VB.ListBox members 
       Appearance      =   0  'Flat
@@ -51,10 +51,10 @@ Begin VB.Form frmGuildLeader
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   1500
-      Left            =   4365
+      Left            =   4050
       TabIndex        =   1
-      Top             =   1155
-      Width           =   3690
+      Top             =   4005
+      Width           =   3300
    End
    Begin VB.TextBox txtguildnews 
       Appearance      =   0  'Flat
@@ -71,11 +71,11 @@ Begin VB.Form frmGuildLeader
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   750
-      Left            =   420
+      Left            =   540
       MultiLine       =   -1  'True
       TabIndex        =   2
-      Top             =   3840
-      Width           =   5760
+      Top             =   6660
+      Width           =   6060
    End
    Begin VB.ListBox solicitudes 
       Appearance      =   0  'Flat
@@ -91,10 +91,10 @@ Begin VB.Form frmGuildLeader
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   1500
-      Left            =   345
+      Left            =   7635
       TabIndex        =   3
-      Top             =   5205
-      Width           =   3690
+      Top             =   4005
+      Width           =   3300
    End
    Begin VB.Label Miembros 
       Appearance      =   0  'Flat
@@ -110,75 +110,75 @@ Begin VB.Form frmGuildLeader
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   390
+      Left            =   540
       TabIndex        =   4
-      Top             =   7500
+      Top             =   8325
       UseMnemonic     =   0   'False
-      Width           =   3750
+      Width           =   3330
    End
    Begin VB.Image Command4 
       Height          =   480
-      Left            =   300
+      Left            =   420
       MousePointer    =   1
-      Tag             =   "b_ver-clan_252"
-      Top             =   2790
-      Width           =   3780
+      Tag             =   "l_ver-clan_226"
+      Top             =   5640
+      Width           =   3390
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   4320
+      Left            =   4005
       MousePointer    =   1
-      Tag             =   "b_ver-miembro_252"
-      Top             =   2790
-      Width           =   3780
+      Tag             =   "l_ver-miembro_226"
+      Top             =   5640
+      Width           =   3390
    End
    Begin VB.Image Command3 
       Height          =   480
-      Left            =   6450
+      Left            =   2520
       MousePointer    =   1
-      Tag             =   "b_actualizar_110"
-      Top             =   3975
-      Width           =   1650
+      Tag             =   "l_actualizar_140"
+      Top             =   7590
+      Width           =   2100
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   300
+      Left            =   7590
       MousePointer    =   1
-      Tag             =   "b_ver-solicitud_252"
-      Top             =   6840
-      Width           =   3780
+      Tag             =   "l_ver-solicitud_226"
+      Top             =   5640
+      Width           =   3390
    End
    Begin VB.Image Command5 
       Height          =   480
-      Left            =   4320
+      Left            =   7080
       MousePointer    =   1
-      Tag             =   "b_editar-codigo-y-descripcion_252"
-      Top             =   5160
-      Width           =   3780
+      Tag             =   "l_editar-codigo-y-descripcion_260"
+      Top             =   6390
+      Width           =   3900
    End
    Begin VB.Image Command6 
       Height          =   480
-      Left            =   4320
+      Left            =   7080
       MousePointer    =   1
-      Tag             =   "b_cambiar-la-web-del-clan_252"
-      Top             =   5730
-      Width           =   3780
+      Tag             =   "l_cambiar-la-web-del-clan_260"
+      Top             =   6960
+      Width           =   3900
    End
    Begin VB.Image Command7 
       Height          =   480
-      Left            =   4320
+      Left            =   7080
       MousePointer    =   1
-      Tag             =   "b_propuestas-de-paz_252"
-      Top             =   6300
-      Width           =   3780
+      Tag             =   "l_propuestas-de-paz_260"
+      Top             =   7530
+      Width           =   3900
    End
    Begin VB.Image Command8 
       Height          =   480
-      Left            =   4320
+      Left            =   4200
       MousePointer    =   1
-      Tag             =   "b_cerrar_252"
-      Top             =   7350
-      Width           =   3780
+      Tag             =   "l_cerrar_200"
+      Top             =   8220
+      Width           =   3000
    End
 End
 Attribute VB_Name = "frmGuildLeader"

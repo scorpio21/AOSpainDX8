@@ -4,18 +4,18 @@ Begin VB.Form frmGuildAdm
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Clanes"
-   ClientHeight    =   5700
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   5400
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildAdm"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   380
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   360
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox GuildsList 
@@ -31,26 +31,26 @@ Begin VB.Form frmGuildAdm
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   3390
-      Left            =   495
+      Height          =   2970
+      Left            =   1245
       TabIndex        =   0
-      Top             =   1275
+      Top             =   4755
       Width           =   4410
    End
    Begin VB.Image Command3 
       Height          =   480
-      Left            =   600
+      Left            =   1350
       MousePointer    =   1
-      Tag             =   "b_cerrar_135"
-      Top             =   4950
+      Tag             =   "l_cerrar_135"
+      Top             =   7950
       Width           =   2025
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   2775
+      Left            =   3525
       MousePointer    =   1
-      Tag             =   "b_detalles_135"
-      Top             =   4950
+      Tag             =   "l_detalles_135"
+      Top             =   7950
       Width           =   2025
    End
 End

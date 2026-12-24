@@ -4,18 +4,18 @@ Begin VB.Form frmCantidad
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "¿Cuántos quieres tirar?"
-   ClientHeight    =   2400
+   ClientHeight    =   4800
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   4500
+   ClientWidth     =   6000
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmCantidad"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   160
+   ScaleHeight     =   320
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   300
+   ScaleWidth      =   400
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
@@ -33,25 +33,25 @@ Begin VB.Form frmCantidad
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   720
+      Left            =   1470
       TabIndex        =   0
-      Top             =   1005
+      Top             =   3405
       Width           =   3060
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   375
+      Left            =   1125
       MousePointer    =   1
-      Tag             =   "b_aceptar_120"
-      Top             =   1650
+      Tag             =   "l_aceptar_120"
+      Top             =   4050
       Width           =   1800
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   2325
+      Left            =   3075
       MousePointer    =   1
-      Tag             =   "b_tirar-todo_120"
-      Top             =   1650
+      Tag             =   "l_tirar-todo_120"
+      Top             =   4050
       Width           =   1800
    End
 End

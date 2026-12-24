@@ -4,18 +4,18 @@ Begin VB.Form frmMSG
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Mensajes a los GM"
-   ClientHeight    =   6000
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   5700
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmMSG"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   400
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   380
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox List1 
@@ -32,41 +32,41 @@ Begin VB.Form frmMSG
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   2970
-      Left            =   495
+      Left            =   1095
       TabIndex        =   0
-      Top             =   1275
+      Top             =   3765
       Width           =   4710
    End
    Begin VB.Image mnuIR 
       Height          =   480
-      Left            =   450
+      Left            =   1050
       MousePointer    =   1
-      Tag             =   "b_ir-con-el_100"
-      Top             =   4440
+      Tag             =   "l_ir-con-el_100"
+      Top             =   7050
       Width           =   1500
    End
    Begin VB.Image mnutraer 
       Height          =   480
-      Left            =   2100
+      Left            =   2700
       MousePointer    =   1
-      Tag             =   "b_traerlo_100"
-      Top             =   4440
+      Tag             =   "l_traerlo_100"
+      Top             =   7050
       Width           =   1500
    End
    Begin VB.Image mnuBorrar 
       Height          =   480
-      Left            =   3750
+      Left            =   4350
       MousePointer    =   1
-      Tag             =   "b_borrar_100"
-      Top             =   4440
+      Tag             =   "l_borrar_100"
+      Top             =   7050
       Width           =   1500
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   1725
+      Left            =   2325
       MousePointer    =   1
-      Tag             =   "b_cerrar_150"
-      Top             =   5250
+      Tag             =   "l_cerrar_150"
+      Top             =   7950
       Width           =   2250
    End
 End

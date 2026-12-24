@@ -4,18 +4,18 @@ Begin VB.Form frmGuildNews
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Noticias del clan"
-   ClientHeight    =   7350
+   ClientHeight    =   9000
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6300
+   ClientWidth     =   10800
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildNews"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   490
+   ScaleHeight     =   600
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   420
+   ScaleWidth      =   720
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox news 
@@ -32,13 +32,13 @@ Begin VB.Form frmGuildNews
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   1890
+      Height          =   1440
       Left            =   570
       Locked          =   -1  'True
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   990
-      Width           =   5160
+      Top             =   4590
+      Width           =   9660
    End
    Begin VB.ListBox guerra 
       Appearance      =   0  'Flat
@@ -56,8 +56,8 @@ Begin VB.Form frmGuildNews
       Height          =   1290
       Left            =   495
       TabIndex        =   1
-      Top             =   3465
-      Width           =   5310
+      Top             =   6615
+      Width           =   4710
    End
    Begin VB.ListBox aliados 
       Appearance      =   0  'Flat
@@ -72,18 +72,18 @@ Begin VB.Form frmGuildNews
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   1080
-      Left            =   495
+      Height          =   1290
+      Left            =   5595
       TabIndex        =   2
-      Top             =   5265
-      Width           =   5310
+      Top             =   6615
+      Width           =   4710
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   2025
+      Left            =   4275
       MousePointer    =   1
-      Tag             =   "b_cerrar_150"
-      Top             =   6600
+      Tag             =   "l_cerrar_150"
+      Top             =   8250
       Width           =   2250
    End
 End

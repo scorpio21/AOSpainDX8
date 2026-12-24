@@ -4,18 +4,18 @@ Begin VB.Form frmGuildDetails
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Descripción y código del clan"
-   ClientHeight    =   8190
+   ClientHeight    =   9000
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   7500
+   ClientWidth     =   10800
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildDetails"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   546
+   ScaleHeight     =   600
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   500
+   ScaleWidth      =   720
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox txtDesc 
@@ -32,12 +32,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   1200
-      Left            =   570
+      Height          =   600
+      Left            =   720
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   1230
-      Width           =   6360
+      Top             =   5190
+      Width           =   9360
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -53,12 +53,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   0
-      Left            =   570
+      Left            =   720
       TabIndex        =   1
-      Top             =   3405
-      Width           =   6360
+      Top             =   6615
+      Width           =   4485
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -74,12 +74,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   1
-      Left            =   570
+      Left            =   720
       TabIndex        =   2
-      Top             =   3885
-      Width           =   6360
+      Top             =   7020
+      Width           =   4485
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -95,12 +95,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   2
-      Left            =   570
+      Left            =   720
       TabIndex        =   3
-      Top             =   4365
-      Width           =   6360
+      Top             =   7425
+      Width           =   4485
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -116,12 +116,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   3
-      Left            =   570
+      Left            =   720
       TabIndex        =   4
-      Top             =   4845
-      Width           =   6360
+      Top             =   7830
+      Width           =   4485
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -137,12 +137,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   4
-      Left            =   570
+      Left            =   5595
       TabIndex        =   5
-      Top             =   5325
-      Width           =   6360
+      Top             =   6615
+      Width           =   4485
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -158,12 +158,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   5
-      Left            =   570
+      Left            =   5595
       TabIndex        =   6
-      Top             =   5805
-      Width           =   6360
+      Top             =   7020
+      Width           =   4485
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -179,12 +179,12 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   6
-      Left            =   570
+      Left            =   5595
       TabIndex        =   7
-      Top             =   6285
-      Width           =   6360
+      Top             =   7425
+      Width           =   4485
    End
    Begin VB.TextBox txtCodex1 
       Appearance      =   0  'Flat
@@ -200,29 +200,29 @@ Begin VB.Form frmGuildDetails
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   255
+      Height          =   225
       Index           =   7
-      Left            =   570
+      Left            =   5595
       TabIndex        =   8
-      Top             =   6765
-      Width           =   6360
+      Top             =   7830
+      Width           =   4485
    End
    Begin VB.Image Command1 
       Height          =   480
       Index           =   0
-      Left            =   1425
+      Left            =   3075
       MousePointer    =   1
-      Tag             =   "b_cancelar_150"
-      Top             =   7440
+      Tag             =   "l_cancelar_150"
+      Top             =   8250
       Width           =   2250
    End
    Begin VB.Image Command1 
       Height          =   480
       Index           =   1
-      Left            =   3825
+      Left            =   5475
       MousePointer    =   1
-      Tag             =   "b_aceptar_150"
-      Top             =   7440
+      Tag             =   "l_aceptar_150"
+      Top             =   8250
       Width           =   2250
    End
 End

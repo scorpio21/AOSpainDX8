@@ -4,18 +4,18 @@ Begin VB.Form frmGuildFoundation
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Fundar un clan"
-   ClientHeight    =   4950
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6300
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildFoundation"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   330
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   420
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox txtClanName 
@@ -33,10 +33,10 @@ Begin VB.Form frmGuildFoundation
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   720
+      Left            =   1020
       MaxLength       =   30
       TabIndex        =   0
-      Top             =   2025
+      Top             =   6345
       Width           =   4860
    End
    Begin VB.TextBox Text2 
@@ -54,25 +54,25 @@ Begin VB.Form frmGuildFoundation
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   720
+      Left            =   1020
       TabIndex        =   1
-      Top             =   3015
+      Top             =   7215
       Width           =   4860
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   825
+      Left            =   1125
       MousePointer    =   1
-      Tag             =   "b_cancelar_150"
-      Top             =   4200
+      Tag             =   "l_cancelar_150"
+      Top             =   7950
       Width           =   2250
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   3225
+      Left            =   3525
       MousePointer    =   1
-      Tag             =   "b_siguiente_150"
-      Top             =   4200
+      Tag             =   "l_siguiente_150"
+      Top             =   7950
       Width           =   2250
    End
 End

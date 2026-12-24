@@ -4,18 +4,18 @@ Begin VB.Form frmPasswd
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Datos del personaje"
-   ClientHeight    =   4950
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6300
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmPasswd"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   330
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   420
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox txtCorreo 
@@ -33,9 +33,9 @@ Begin VB.Form frmPasswd
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   720
+      Left            =   1020
       TabIndex        =   0
-      Top             =   1845
+      Top             =   5325
       Width           =   4860
    End
    Begin VB.TextBox txtPasswd 
@@ -54,10 +54,10 @@ Begin VB.Form frmPasswd
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       IMEMode         =   3  'DISABLE
-      Left            =   720
+      Left            =   1020
       PasswordChar    =   "*"
       TabIndex        =   1
-      Top             =   2685
+      Top             =   6165
       Width           =   4860
    End
    Begin VB.TextBox txtPasswdCheck 
@@ -76,26 +76,26 @@ Begin VB.Form frmPasswd
       ForeColor       =   &H00F0D6E2&
       Height          =   255
       IMEMode         =   3  'DISABLE
-      Left            =   720
+      Left            =   1020
       PasswordChar    =   "*"
       TabIndex        =   2
-      Top             =   3525
+      Top             =   7005
       Width           =   4860
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   825
+      Left            =   1125
       MousePointer    =   1
-      Tag             =   "b_volver_150"
-      Top             =   4200
+      Tag             =   "l_volver_150"
+      Top             =   7950
       Width           =   2250
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   3225
+      Left            =   3525
       MousePointer    =   1
-      Tag             =   "b_aceptar_150"
-      Top             =   4200
+      Tag             =   "l_aceptar_150"
+      Top             =   7950
       Width           =   2250
    End
 End

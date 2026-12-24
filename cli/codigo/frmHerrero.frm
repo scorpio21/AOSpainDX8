@@ -4,18 +4,18 @@ Begin VB.Form frmHerrero
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Herrería"
-   ClientHeight    =   6060
+   ClientHeight    =   8760
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   5700
+   ClientWidth     =   7200
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmHerrero"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   404
+   ScaleHeight     =   584
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   380
+   ScaleWidth      =   480
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox lstArmas 
@@ -31,11 +31,11 @@ Begin VB.Form frmHerrero
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   3390
-      Left            =   495
+      Height          =   2550
+      Left            =   1425
       TabIndex        =   0
-      Top             =   1605
-      Width           =   4710
+      Top             =   5115
+      Width           =   4350
    End
    Begin VB.ListBox lstArmaduras 
       Appearance      =   0  'Flat
@@ -50,44 +50,44 @@ Begin VB.Form frmHerrero
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   3390
-      Left            =   495
+      Height          =   2550
+      Left            =   1425
       TabIndex        =   1
-      Top             =   1605
+      Top             =   5115
       Visible         =   0   'False
-      Width           =   4710
+      Width           =   4350
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   450
+      Left            =   1380
       MousePointer    =   1
-      Tag             =   "b_armas_155"
-      Top             =   900
-      Width           =   2325
+      Tag             =   "l_armas_143"
+      Top             =   4440
+      Width           =   2145
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   2925
+      Left            =   3675
       MousePointer    =   1
-      Tag             =   "b_armaduras_155"
-      Top             =   900
-      Width           =   2325
+      Tag             =   "l_armaduras_143"
+      Top             =   4440
+      Width           =   2145
    End
    Begin VB.Image Command4 
       Height          =   480
-      Left            =   525
+      Left            =   1380
       MousePointer    =   1
-      Tag             =   "b_salir_150"
-      Top             =   5310
-      Width           =   2250
+      Tag             =   "l_salir_143"
+      Top             =   7950
+      Width           =   2145
    End
    Begin VB.Image Command3 
       Height          =   480
-      Left            =   2925
+      Left            =   3675
       MousePointer    =   1
-      Tag             =   "b_construir_150"
-      Top             =   5310
-      Width           =   2250
+      Tag             =   "l_construir_143"
+      Top             =   7950
+      Width           =   2145
    End
 End
 Attribute VB_Name = "frmHerrero"

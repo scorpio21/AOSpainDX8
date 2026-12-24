@@ -4,18 +4,18 @@ Begin VB.Form frmForo
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Foro"
-   ClientHeight    =   7500
+   ClientHeight    =   9000
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6900
+   ClientWidth     =   7800
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmForo"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   500
+   ScaleHeight     =   600
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   460
+   ScaleWidth      =   520
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox List 
@@ -31,11 +31,11 @@ Begin VB.Form frmForo
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   5490
-      Left            =   345
+      Height          =   3810
+      Left            =   645
       TabIndex        =   0
-      Top             =   945
-      Width           =   6210
+      Top             =   3975
+      Width           =   6510
    End
    Begin VB.TextBox Text 
       Appearance      =   0  'Flat
@@ -51,15 +51,15 @@ Begin VB.Form frmForo
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   5400
+      Height          =   3720
       Index           =   0
-      Left            =   420
+      Left            =   720
       Locked          =   -1  'True
       MultiLine       =   -1  'True
       TabIndex        =   1
-      Top             =   990
+      Top             =   4020
       Visible         =   0   'False
-      Width           =   6150
+      Width           =   6450
    End
    Begin VB.Label Label1 
       Appearance      =   0  'Flat
@@ -76,9 +76,9 @@ Begin VB.Form frmForo
       EndProperty
       ForeColor       =   &H0080D0F0&
       Height          =   255
-      Left            =   480
+      Left            =   780
       TabIndex        =   2
-      Top             =   1050
+      Top             =   4050
       UseMnemonic     =   0   'False
       Visible         =   0   'False
       Width           =   1500
@@ -99,11 +99,11 @@ Begin VB.Form frmForo
       ForeColor       =   &H00F0D6E2&
       Height          =   330
       Index           =   0
-      Left            =   480
+      Left            =   780
       TabIndex        =   3
-      Top             =   1350
+      Top             =   4350
       Visible         =   0   'False
-      Width           =   5940
+      Width           =   6240
    End
    Begin VB.Label Label2 
       Appearance      =   0  'Flat
@@ -120,9 +120,9 @@ Begin VB.Form frmForo
       EndProperty
       ForeColor       =   &H0080D0F0&
       Height          =   255
-      Left            =   480
+      Left            =   780
       TabIndex        =   4
-      Top             =   1830
+      Top             =   4800
       UseMnemonic     =   0   'False
       Visible         =   0   'False
       Width           =   1500
@@ -141,37 +141,37 @@ Begin VB.Form frmForo
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   4200
+      Height          =   2640
       Index           =   1
-      Left            =   480
+      Left            =   780
       MultiLine       =   -1  'True
       TabIndex        =   5
-      Top             =   2130
+      Top             =   5100
       Visible         =   0   'False
-      Width           =   5940
+      Width           =   6240
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   375
+      Left            =   825
       MousePointer    =   1
-      Tag             =   "b_dejar-mensaje_130"
-      Top             =   6750
+      Tag             =   "l_dejar-mensaje_130"
+      Top             =   8250
       Width           =   1950
    End
    Begin VB.Image Command3 
       Height          =   480
-      Left            =   2475
+      Left            =   2925
       MousePointer    =   1
-      Tag             =   "b_ver-mensajes_130"
-      Top             =   6750
+      Tag             =   "l_ver-mensajes_130"
+      Top             =   8250
       Width           =   1950
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   4575
+      Left            =   5025
       MousePointer    =   1
-      Tag             =   "b_cerrar_130"
-      Top             =   6750
+      Tag             =   "l_cerrar_130"
+      Top             =   8250
       Width           =   1950
    End
 End

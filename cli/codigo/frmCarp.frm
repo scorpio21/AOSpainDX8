@@ -4,18 +4,18 @@ Begin VB.Form frmCarp
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Carpintería"
-   ClientHeight    =   5850
+   ClientHeight    =   8760
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   5700
+   ClientWidth     =   7200
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmCarp"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   390
+   ScaleHeight     =   584
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   380
+   ScaleWidth      =   480
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.ListBox lstArmas 
@@ -31,11 +31,11 @@ Begin VB.Form frmCarp
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   3390
-      Left            =   495
+      Height          =   2550
+      Left            =   1425
       TabIndex        =   0
-      Top             =   945
-      Width           =   4710
+      Top             =   4485
+      Width           =   4350
    End
    Begin VB.TextBox Text1 
       Appearance      =   0  'Flat
@@ -52,28 +52,28 @@ Begin VB.Form frmCarp
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   255
-      Left            =   4020
+      Left            =   4440
       MaxLength       =   4
       TabIndex        =   1
       Text            =   "1"
-      Top             =   4575
-      Width           =   1110
+      Top             =   7395
+      Width           =   1260
    End
    Begin VB.Image Command4 
       Height          =   480
-      Left            =   525
+      Left            =   1380
       MousePointer    =   1
-      Tag             =   "b_salir_150"
-      Top             =   5100
-      Width           =   2250
+      Tag             =   "l_salir_143"
+      Top             =   7950
+      Width           =   2145
    End
    Begin VB.Image Command3 
       Height          =   480
-      Left            =   2925
+      Left            =   3675
       MousePointer    =   1
-      Tag             =   "b_construir_150"
-      Top             =   5100
-      Width           =   2250
+      Tag             =   "l_construir_143"
+      Top             =   7950
+      Width           =   2145
    End
 End
 Attribute VB_Name = "frmCarp"

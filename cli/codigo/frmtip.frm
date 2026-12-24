@@ -4,18 +4,18 @@ Begin VB.Form frmtip
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "¿Sabías que...?"
-   ClientHeight    =   3450
+   ClientHeight    =   6300
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6300
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmtip"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   230
+   ScaleHeight     =   420
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   420
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.Label tip 
@@ -32,12 +32,12 @@ Begin VB.Form frmtip
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   1350
-      Left            =   450
+      Height          =   1080
+      Left            =   780
       TabIndex        =   0
-      Top             =   930
+      Top             =   3750
       UseMnemonic     =   0   'False
-      Width           =   5400
+      Width           =   5340
    End
    Begin VB.CheckBox Check1 
       Appearance      =   0  'Flat
@@ -53,17 +53,17 @@ Begin VB.Form frmtip
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   195
-      Left            =   480
+      Left            =   780
       TabIndex        =   1
-      Top             =   2805
+      Top             =   5535
       Width           =   195
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   4050
+      Left            =   4500
       MousePointer    =   1
-      Tag             =   "b_aceptar_120"
-      Top             =   2670
+      Tag             =   "l_aceptar_120"
+      Top             =   5400
       Width           =   1800
    End
 End

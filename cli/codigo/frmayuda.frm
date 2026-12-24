@@ -4,18 +4,18 @@ Begin VB.Form frmayuda
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Ayuda"
-   ClientHeight    =   6600
+   ClientHeight    =   9000
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6900
+   ClientWidth     =   9600
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmayuda"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   440
+   ScaleHeight     =   600
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   460
+   ScaleWidth      =   640
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
@@ -32,20 +32,20 @@ Begin VB.Form frmayuda
          Strikethrough   =   0   'False
       EndProperty
       ForeColor       =   &H00F0D6E2&
-      Height          =   4560
-      Left            =   480
+      Height          =   3150
+      Left            =   720
       Locked          =   -1  'True
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   990
-      Width           =   5940
+      Top             =   4830
+      Width           =   8160
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   2325
+      Left            =   3675
       MousePointer    =   1
-      Tag             =   "b_cerrar_150"
-      Top             =   5850
+      Tag             =   "l_cerrar_150"
+      Top             =   8250
       Width           =   2250
    End
 End

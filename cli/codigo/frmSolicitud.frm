@@ -4,18 +4,18 @@ Begin VB.Form frmGuildSol
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Solicitud de ingreso"
-   ClientHeight    =   4500
+   ClientHeight    =   8700
    ClientLeft      =   0
    ClientTop       =   0
-   ClientWidth     =   6300
+   ClientWidth     =   6900
    ControlBox      =   0   'False
    KeyPreview      =   -1  'True
    LinkTopic       =   "frmGuildSol"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   300
+   ScaleHeight     =   580
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   420
+   ScaleWidth      =   460
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    Begin VB.TextBox Text1 
@@ -33,26 +33,26 @@ Begin VB.Form frmGuildSol
       EndProperty
       ForeColor       =   &H00F0D6E2&
       Height          =   1860
-      Left            =   570
+      Left            =   870
       MultiLine       =   -1  'True
       TabIndex        =   0
-      Top             =   1560
+      Top             =   5460
       Width           =   5160
    End
    Begin VB.Image Command2 
       Height          =   480
-      Left            =   825
+      Left            =   1125
       MousePointer    =   1
-      Tag             =   "b_cancelar_150"
-      Top             =   3750
+      Tag             =   "l_cancelar_150"
+      Top             =   7950
       Width           =   2250
    End
    Begin VB.Image Command1 
       Height          =   480
-      Left            =   3225
+      Left            =   3525
       MousePointer    =   1
-      Tag             =   "b_enviar_150"
-      Top             =   3750
+      Tag             =   "l_enviar_150"
+      Top             =   7950
       Width           =   2250
    End
 End
