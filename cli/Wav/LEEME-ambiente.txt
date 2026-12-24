@@ -1,0 +1,6 @@
+Sonidos de ambiente
+
+- grillos.wav: "Crickets ambient noise", de Wolfgang_. Licencia CC0 (dominio publico).
+  https://opengameart.org/content/crickets-ambient-noise-loopable
+  Preparado con Herramientas/adaptar_grillos.py.
+- pajaros.wav, viento_*.wav y trueno*.wav: creados por programa.

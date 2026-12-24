@@ -143,10 +143,11 @@ Cada script explica su uso en las primeras líneas.
 | `generar_mazmorras.py` | Lista de mapas sin día ni noche |
 | `generar_wiki.py` | Wiki de misiones |
 | `generar_crear_personaje.py`, `generar_ventanas_cuenta.py`, `generar_opciones.py` | Imágenes de las ventanas |
-| `generar_clima.py`, `generar_truenos.py`, `generar_ambiente.py` | Nieve, arena, viento, truenos, pájaros y grillos |
+| `generar_clima.py`, `generar_truenos.py`, `generar_ambiente.py` | Nieve, arena, viento, truenos y pájaros |
 | `generar_pasos.py` | Terreno de cada suelo y los pasos creados por programa |
 | `adaptar_pasos_fantozzi.py` | Pasos de hierba, arena y piedra, a partir de las grabaciones originales |
 | `adaptar_hechizos.py` | Sonidos de los hechizos, a partir de las grabaciones originales |
+| `adaptar_grillos.py` | Grillos de noche, a partir de la grabación original |
 | `adaptar_combate.py` | Sonidos de los golpes y de las criaturas, a partir de las grabaciones originales |
 | `generar_voces.py` | Voces de `voces.txt`, con [Chatterbox](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es) |
 
@@ -170,7 +171,8 @@ Cada script explica su uso en las primeras líneas.
 - **Pasos de hierba, arena y piedra:** grabaciones de [Fantozzi](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), con licencia CC0.
 - **Hechizos:** grabaciones CC0 de varios autores de OpenGameArt, con la lista en [LEEME-hechizos.txt](cli/Wav/LEEME-hechizos.txt).
 - **Golpes y criaturas:** grabaciones CC0 de varios autores de OpenGameArt, con la lista en [LEEME-combate.txt](cli/Wav/LEEME-combate.txt).
-- **Truenos, viento, pájaros, grillos y los demás pasos:** creados por programa para este proyecto.
+- **Grillos:** [Crickets ambient noise](https://opengameart.org/content/crickets-ambient-noise-loopable), de Wolfgang_, con licencia CC0.
+- **Truenos, viento, pájaros y los demás pasos:** creados por programa para este proyecto.
 
 ## Licencia
 

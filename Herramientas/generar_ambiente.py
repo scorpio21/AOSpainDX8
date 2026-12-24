@@ -1,6 +1,6 @@
-"""Crea cli/Wav/pajaros.wav y cli/Wav/grillos.wav por sintesis (sin grabaciones de nadie).
+"""Crea cli/Wav/pajaros.wav por sintesis (sin grabaciones de nadie).
 
-Los dos se repiten sin salto: lo que pasa del final sigue por el principio.
+Se repite sin salto: lo que pasa del final sigue por el principio.
 
 Uso: python Herramientas/generar_ambiente.py   (necesita numpy)
 """
@@ -64,28 +64,8 @@ def pajaros():
     return eco(x)
 
 
-def grillos():
-    rng = np.random.default_rng(5)
-    dura = 24
-    x = np.zeros(dura * HZ)
-    # cada grillo: tono, segundos entre cantos, golpes por canto y volumen
-    for hz, cada, golpes, g in ((4150, 0.75, 3, 0.8), (4480, 1.0, 4, 0.4), (3900, 1.2, 3, 0.3), (4700, 0.6, 2, 0.18)):
-        seg = rng.uniform(0, cada)
-        callado = 0
-        for _ in range(int(dura / cada)):
-            if callado > 0:
-                callado -= 1
-            else:
-                for k in range(golpes):
-                    poner(x, g * (0.7 + 0.15 * k) * silbo([hz, hz * 1.01, hz * 0.995], 0.024), seg + k * 0.036 + rng.normal(0, 0.001))
-                if rng.random() < 0.07:
-                    callado = rng.integers(2, 5)
-            seg += cada
-    return eco(x)
-
-
 if __name__ == "__main__":
-    for nombre, x in (("pajaros", pajaros()), ("grillos", grillos())):
-        with wave.open(str(SALIDA / f"{nombre}.wav"), "wb") as w:
-            w.setparams((1, 2, HZ, 0, "NONE", ""))
-            w.writeframes((x * 0.6 / np.abs(x).max() * 32767).astype("<i2").tobytes())
+    x = pajaros()
+    with wave.open(str(SALIDA / "pajaros.wav"), "wb") as w:
+        w.setparams((1, 2, HZ, 0, "NONE", ""))
+        w.writeframes((x * 0.6 / np.abs(x).max() * 32767).astype("<i2").tobytes())

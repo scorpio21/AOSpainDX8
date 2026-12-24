@@ -100,7 +100,9 @@ Public Sub PlayWaveDS(File As String, Optional ByVal X As Integer = 0, Optional 
                 Volumen = Decibelios(VolSonido(vsPajaros)) - 1000
             Case 28, 29
                 If VolSonido(vsAmbiente) = 0 Then Exit Sub
-                Volumen = Decibelios(VolSonido(vsAmbiente))
+                Volumen = Opciones.AmbientVol - 1900
+                If Val(File) = 29 Then Volumen = Volumen - 1500   ' esta grabado mucho mas alto
+                If Volumen < -10000 Then Volumen = -10000
         End Select
         If Sound.Wav_Play(File, Volumen, Lado) Then Exit Sub
     End If

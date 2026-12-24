@@ -1244,7 +1244,7 @@ Private Sub Clima_Sonar()
 
     ' los pajaros tienen su propio volumen en Opciones
     Clima_Bucle pajaros_buffer, "pajaros.wav", FuerzaPajaros > 0 And Fx = 0, Limitar(Decibelios(VolSonido(vsPajaros)) + Decibelios(FuerzaPajaros * 100) - 1000)
-    Clima_Bucle grillos_buffer, "grillos.wav", FuerzaGrillos > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaGrillos * 100) - 700)
+    Clima_Bucle grillos_buffer, "grillos.wav", FuerzaGrillos > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaGrillos * 100) - 1900)
 End Sub
 
 Private Sub Clima_Bucle(ByRef Buf As DirectSoundSecondaryBuffer8, ByVal Archivo As String, ByVal Sonar As Boolean, ByVal Volumen As Long)
