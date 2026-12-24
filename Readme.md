@@ -17,8 +17,28 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 **Partículas**
 - Al meditar salen partículas según el nivel. Los efectos se definen en `cli/Init/particulas.ini`.
 - Los hechizos viajan hasta el objetivo dejando una estela de color según su tipo.
-- Cuando llueve se ve caer la lluvia, salvo bajo techo.
-- La luz cambia poco a poco según la hora del equipo (`/LUZ 22` para probar). En las mazmorras no cambia; su lista se genera con `Herramientas/generar_mazmorras.py`.
+- En el panel de la cuenta, el personaje elegido lleva un aura según su clase.
+
+**Clima, día y noche**
+- El servidor lleva la hora del mundo, igual para todos. Un día dura 2 horas reales y se puede cambiar.
+- La luz cambia poco a poco con la hora, salvo en las mazmorras. `/LUZ 22` prueba una hora y `/LUZ` vuelve a la del mundo.
+- La lluvia empieza y termina poco a poco, con el cielo más oscuro, relámpagos y truenos.
+- En IceBill y sus bosques nieva, y en el desierto hay tormentas de arena.
+- De día se oyen pájaros y de noche, grillos. Callan bajo techo y cuando llueve.
+
+**Sonido**
+- Los efectos se mezclan sin cortarse, y se oyen más flojos y hacia un lado según dónde ocurren.
+- Los pasos cambian con el suelo: hierba, arena, nieve, piedra, madera y tierra.
+- Comerciantes y banqueros hablan en español de España.
+- La ventana de opciones tiene un volumen para la música, los efectos, el ambiente y las voces.
+
+**Misiones** (tecla **F3**)
+- Panel movible, flechas que guían hasta el NPC y marcas **!** y **?** sobre los que tienen misiones.
+- Algunas forman cadenas y piden terminar otra antes. Están todas en la [wiki de misiones](docs/wiki/Misiones.md).
+
+**Cuentas y ventanas**
+- Panel de cuenta con sus personajes; `/salir` devuelve a él.
+- Ventanas con diseño propio para crear, recuperar y eliminar la cuenta, crear personaje, comercio, bóveda, intercambio, habilidades y avisos.
 
 **Inventario**
 - Arrastra un objeto a otra casilla para moverlo, o a la pantalla del juego para tirarlo.
@@ -29,6 +49,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - Casillas **Dungeons** (mazmorras) y **Referencias** (nombres), y buscador por número de mapa, nombre o criatura.
 
 **Comportamiento de las criaturas**
+- Las hostiles llevan una barra de vida.
 - Una criatura persigue como máximo 15 casillas, incluso al mapa vecino y, tras 10 segundos sin avanzar, regresa a su sitio.
 - En zona segura, los guardias eliminan a las criaturas hostiles que ven. No sueltan objetos ni oro y no dan experiencia.
 
@@ -40,6 +61,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 │   ├── codigo/          Código fuente
 │   ├── Init/            Configuración e índices gráficos
 │   ├── Graficos/        Imágenes
+│   ├── Wav/             Sonidos, voces y pasos
 │   └── Mapas/           Mapas del cliente
 ├── Servidor/            Servidor
 │   ├── SERVER.VBP       Proyecto VB6
@@ -56,7 +78,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - Windows con Visual Basic 6 (SP6).
 - DirectX 8 para VB (`cli/DX8VB.DLL`), registrado en el sistema.
 - Controles registrados: `CSWSK32.OCX`, `RICHTX32.OCX` y `MSINET.OCX` para el cliente; `CSWSK32.OCX` y `COMCTL32.OCX` para el servidor.
-- Python 3, solo para regenerar la tabla de mapas vecinos.
+- Python 3, solo para las utilidades de `Herramientas/`. Algunas necesitan Pillow o NumPy.
 
 Para registrar la librería de DirectX, desde una consola de administrador en la raíz del proyecto:
 
@@ -79,6 +101,8 @@ Los controles `.OCX` se registran del mismo modo.
 | Puerto del servidor | `Servidor/Server.ini`, `StartPort` |
 | Lista de servidores del cliente | `cli/Init/servers.txt` |
 | Registros de depuración del cliente | `cli/Init/config.ini`, sección `[LOGS]` |
+| Duración del día, en horas reales | `Servidor/Server.ini`, `HorasPorDia` (24 es la hora real) |
+| Mapas con nieve y con desierto | `cli/Init/climas.ini` y `Servidor/Dat/climas.ini`, siempre iguales |
 | Ciudades de inicio | `Servidor/Dat/Ciudades.Dat` |
 | Distancia y espera de la persecución | `Servidor/Codigo/Modulos/modCorrea.bas` |
 
@@ -108,7 +132,23 @@ El fondo y el panel derecho se generan a partir del arte de la pantalla de cuent
 python Herramientas/generar_interfaz.py
 ```
 
+### Otros datos, imágenes y sonidos
+
+Cada script explica su uso en las primeras líneas.
+
+| Script de `Herramientas/` | Qué genera |
+|---|---|
+| `generar_mazmorras.py` | Lista de mapas sin día ni noche |
+| `generar_wiki.py` | Wiki de misiones |
+| `generar_crear_personaje.py`, `generar_ventanas_cuenta.py`, `generar_opciones.py` | Imágenes de las ventanas |
+| `generar_clima.py`, `generar_truenos.py`, `generar_ambiente.py` | Nieve, arena, viento, truenos, pájaros y grillos |
+| `generar_pasos.py` | Terreno de cada suelo y los pasos creados por programa |
+| `adaptar_pasos_fantozzi.py` | Pasos de hierba, arena y piedra, a partir de las grabaciones originales |
+| `generar_voces.py` | Voces de `voces.txt`, con [Chatterbox](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es) |
+
 ## Limitaciones conocidas
+
+- El cliente y el servidor deben ser de la misma versión: mezclar uno antiguo con uno nuevo hace fallar el sonido y el clima.
 
 - Al cruzar de mapa puede notarse una pausa muy breve.
 - Una criatura pegada a la frontera no puede atacar al otro lado.
@@ -120,6 +160,11 @@ python Herramientas/generar_interfaz.py
 - [Estudio del mundo continuo](docs/estudio-mundo-continuo.md)
 - [Diseño: terreno de los mapas vecinos](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-a-design.md)
 - [Diseño: visibilidad entre mapas](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-b-design.md)
+
+## Créditos de sonido
+
+- **Pasos de hierba, arena y piedra:** grabaciones de [Fantozzi](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), con licencia CC0.
+- **Truenos, viento, pájaros, grillos y los demás pasos:** creados por programa para este proyecto.
 
 ## Licencia
 
