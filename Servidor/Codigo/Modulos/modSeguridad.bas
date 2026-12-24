@@ -8,6 +8,7 @@ Private Const PREFIJO As String = "S1$"
 Private Const MAX_FALLOS As Integer = 5
 Private Const SEGUNDOS_BLOQUEO As Long = 600
 Private Const MAX_ENTRADAS As Integer = 500
+Private Const SECCION As String = "BLOQUEO"
 
 Private Type tIntento
     Clave As String
@@ -92,38 +93,76 @@ Private Function Frenado(ByVal Clave As String) As Boolean
     Frenado = (Intentos(i).Fallos >= MAX_FALLOS)
 End Function
 
-Private Sub Sumar(ByVal Clave As String)
+' Hueco libre o, si no queda, el mas viejo
+Private Function Apuntar(ByVal Clave As String) As Integer
     Dim i As Integer, j As Integer
+    i = 1
+    For j = 1 To MAX_ENTRADAS
+        If Intentos(j).Clave = "" Then i = j: Exit For
+        If Intentos(j).Ultimo < Intentos(i).Ultimo Then i = j
+    Next j
+    Intentos(i).Clave = Clave
+    Intentos(i).Fallos = 0
+    Apuntar = i
+End Function
+
+Private Function Sumar(ByVal Clave As String) As Integer
+    Dim i As Integer
     i = Buscar(Clave)
-    If i > 0 Then
-        If DateDiff("s", Intentos(i).Ultimo, Now) >= SEGUNDOS_BLOQUEO Then Intentos(i).Fallos = 0
-    Else
-        ' hueco libre o, si no queda, el mas viejo
-        i = 1
-        For j = 1 To MAX_ENTRADAS
-            If Intentos(j).Clave = "" Then i = j: Exit For
-            If Intentos(j).Ultimo < Intentos(i).Ultimo Then i = j
-        Next j
-        Intentos(i).Clave = Clave
+    If i = 0 Then
+        i = Apuntar(Clave)
+    ElseIf DateDiff("s", Intentos(i).Ultimo, Now) >= SEGUNDOS_BLOQUEO Then
         Intentos(i).Fallos = 0
     End If
     Intentos(i).Fallos = Intentos(i).Fallos + 1
     Intentos(i).Ultimo = Now
+    Sumar = Intentos(i).Fallos
+End Function
+
+' Los fallos de una cuenta se guardan tambien en su .act, para que reiniciar el servidor
+' no los perdone. Devuelve "" si no hay cuenta con ese nombre.
+Private Function FichaCuenta(ByVal Cuenta As String) As String
+    If Not NombreCuentaValido(Cuenta) Then Exit Function
+    If FileExist(AccountsPath & Cuenta & ".act", vbNormal) Then FichaCuenta = AccountsPath & Cuenta & ".act"
+End Function
+
+Private Sub RecordarFallos(ByVal Cuenta As String)
+    Dim Ficha As String, Cuando As String, Fallos As Integer, i As Integer
+    If Buscar("cta:" & UCase$(Cuenta)) > 0 Then Exit Sub
+    Ficha = FichaCuenta(Cuenta)
+    If Ficha = "" Then Exit Sub
+    Fallos = val(GetVar(Ficha, SECCION, "Fallos"))
+    Cuando = GetVar(Ficha, SECCION, "Ultimo")
+    If Fallos <= 0 Or Not IsDate(Cuando) Then Exit Sub
+    i = Apuntar("cta:" & UCase$(Cuenta))
+    Intentos(i).Fallos = Fallos
+    Intentos(i).Ultimo = CDate(Cuando)
+    If Intentos(i).Ultimo > Now Then Intentos(i).Ultimo = Now   ' se atraso el reloj
 End Sub
 
 Public Function IntentoBloqueado(ByVal Ip As String, ByVal Cuenta As String) As Boolean
     If Frenado("ip:" & Ip) Then IntentoBloqueado = True: Exit Function
+    Call RecordarFallos(Cuenta)
     IntentoBloqueado = Frenado("cta:" & UCase$(Cuenta))
 End Function
 
 Public Sub IntentoFallido(ByVal Ip As String, ByVal Cuenta As String)
+    Dim Ficha As String, Fallos As Integer
     Call Sumar("ip:" & Ip)
-    Call Sumar("cta:" & UCase$(Cuenta))
+    Call RecordarFallos(Cuenta)
+    Fallos = Sumar("cta:" & UCase$(Cuenta))
+    Ficha = FichaCuenta(Cuenta)
+    If Ficha = "" Then Exit Sub
+    Call WriteVar(Ficha, SECCION, "Fallos", CStr(Fallos))
+    Call WriteVar(Ficha, SECCION, "Ultimo", Format$(Now, "yyyy-mm-dd hh:nn:ss"))
 End Sub
 
 ' Solo se perdona la cuenta: perdonar la IP dejaria probar otras entrando en una propia.
 Public Sub IntentoAcertado(ByVal Cuenta As String)
-    Dim i As Integer
+    Dim i As Integer, Ficha As String
     i = Buscar("cta:" & UCase$(Cuenta))
     If i > 0 Then Intentos(i).Clave = ""
+    Ficha = FichaCuenta(Cuenta)
+    If Ficha = "" Then Exit Sub
+    If val(GetVar(Ficha, SECCION, "Fallos")) > 0 Then Call WriteVar(Ficha, SECCION, "Fallos", "0")
 End Sub
