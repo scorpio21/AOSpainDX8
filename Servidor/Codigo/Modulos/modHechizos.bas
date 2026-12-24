@@ -583,11 +583,14 @@ ElseIf Hechizos(hIndex).SubeHP = 2 Then
 End If
 
 End Sub
-' Color de la estela en el cliente: 1 curacion, 2 dano, 3 paralisis, 4 veneno, 0 otros
+' Rastro del hechizo en el cliente: Estela= en Hechizos.dat, donde esta la lista.
+' Sin ella, segun lo que hace: 1 curacion, 2 dano, 3 paralisis, 4 veneno, 0 otros
 Private Function TipoEstela(ByVal H As Integer) As Integer
-    If Hechizos(H).Paraliza = 1 Then
+    If Hechizos(H).Estela > 0 Then
+        TipoEstela = Hechizos(H).Estela
+    ElseIf Hechizos(H).Paraliza = 1 Then
         TipoEstela = 3
-    ElseIf Hechizos(H).Envenena = 1 Then
+    ElseIf Hechizos(H).Envenena > 0 Then
         TipoEstela = 4
     ElseIf Hechizos(H).SubeHP = 1 Or Hechizos(H).SubeHP = 2 Then
         TipoEstela = Hechizos(H).SubeHP

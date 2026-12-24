@@ -138,6 +138,7 @@ For Hechizo = 1 To NumeroHechizos
     Hechizos(Hechizo).FXgrh = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Fxgrh"))
     
     Hechizos(Hechizo).loops = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Loops"))
+    Hechizos(Hechizo).Estela = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Estela"))
     
     Hechizos(Hechizo).Resis = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Resis"))
     

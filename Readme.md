@@ -16,7 +16,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 
 **Partículas**
 - Al meditar salen partículas según el nivel. Los efectos se definen en `cli/Init/particulas.ini`.
-- Los hechizos viajan hasta el objetivo dejando una estela de color según su tipo.
+- Los hechizos viajan hasta el objetivo con un rastro propio: fuego, hielo, rayo, veneno, luz, oscuridad y otros. Se elige con `Estela=` en `Servidor/Dat/Hechizos.dat`.
 - En el panel de la cuenta, el personaje elegido lleva un aura según su clase.
 
 **Clima, día y noche**
@@ -30,7 +30,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - Los efectos se mezclan sin cortarse, y se oyen más flojos y hacia un lado según dónde ocurren.
 - Los pasos cambian con el suelo: hierba, arena, nieve, piedra, madera y tierra.
 - Comerciantes y banqueros hablan en español de España.
-- La ventana de opciones tiene un volumen para la música, los efectos, el ambiente y las voces.
+- La ventana de opciones tiene un volumen para la música, los efectos, el ambiente, las voces y los pájaros.
 
 **Misiones** (tecla **F3**)
 - Panel movible, flechas que guían hasta el NPC y marcas **!** y **?** sobre los que tienen misiones.

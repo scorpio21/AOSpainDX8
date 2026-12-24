@@ -436,6 +436,7 @@ Type tHechizo
     WAV As Integer
     FXgrh As Integer
     loops As Byte
+    Estela As Byte
     
     SubeHP As Byte
     MinHP As Integer

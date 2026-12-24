@@ -11,11 +11,17 @@
 '3.....Usuario Y Npc
 '4.....Terreno
 
+'Estela: el rastro que deja al viajar....
+'1 curacion, 2 fuego, 3 hielo, 4 veneno, 5 rayo, 6 luz, 7 viento, 8 oscuridad,
+'9 musica, 10 apocalipsis, 11 nuclear, 12 fuego rosa, 13 fuego azul
+'Sin ella: morado, o segun cure, dane, paralice o envenene
+
 [INIT]
 NumeroHechizos=71
 
 [HECHIZO1]
 Nombre=Curar veneno
+Estela=1
 Desc=Cura el envenenamiento
 PalabrasMagicas=NIHIL VED
 HechizeroMsg=Has curado a
@@ -39,6 +45,7 @@ Target=1
 
 [HECHIZO2]
 Nombre=Destello de luz
+Estela=6
 Desc=Causa 5 a 10 puntos de daño a la victima.
 PalabrasMagicas=OHL VOR PEK
 HechizeroMsg=Has lanzado destello de luz sobre
@@ -63,6 +70,7 @@ Target=3
 
 [HECHIZO3]
 Nombre=Curar heridas leves
+Estela=1
 Desc=Cura heridas leves, restaura entre 1 y 5 puntos de salud.
 PalabrasMagicas=CORP SANC
 
@@ -122,6 +130,7 @@ Target=1
 
 [HECHIZO4]
 Nombre=Envenenar
+Estela=4
 Desc=Envenenamiento, provoca la muerte si no se contrarresta el veneno, se puede curar con el hechizo curar veneno o con la pocion adecuada.
 PalabrasMagicas=SERP XON IN
 
@@ -164,6 +173,7 @@ CP14="DOMADOR"
 
 [HECHIZO5]
 Nombre=Curar heridas graves
+Estela=1
 Desc=Curar heridas graves, restaura entre 15 y 25 puntos de salud.
 PalabrasMagicas=EN CORP SANCTIS
 
@@ -192,6 +202,7 @@ Target=1
 '&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 [HECHIZO6]
 Nombre=Viento fugaz
+Estela=7
 Desc=Causa 10 a 14 puntos de daño a la victima.
 PalabrasMagicas=VAX PER
 HechizeroMsg=Has lanzado Viento Fugaz sobre 
@@ -216,6 +227,7 @@ Target=3
 
 [HECHIZO7]
 Nombre=Electroshock
+Estela=5
 Desc=Causa 12 a 20 puntos de daño a la victima.
 PalabrasMagicas=SUN VAP
 HechizeroMsg=Has lanzado Electroshock sobre
@@ -242,6 +254,7 @@ Target=3
 
 [HECHIZO8]
 Nombre=Golpe de Luz
+Estela=6
 Desc=Causa 20 a 30 puntos de daño a la victima.
 PalabrasMagicas=VAX IN TAR
 HechizeroMsg=Sacas tu varita y lanzas Golpe de Luz sobre
@@ -299,6 +312,7 @@ Target=3
 
 [HECHIZO9]
 Nombre=Paralizar
+Estela=3
 Desc=Paraliza por un momento a la victima.
 PalabrasMagicas=HOAX VORP
 
@@ -341,6 +355,7 @@ Target=3
 
 [HECHIZO10]
 Nombre=Remover paralisis
+Estela=6
 Desc=Remueve la paralisis.
 PalabrasMagicas=AN HOAX VORP
 
@@ -367,6 +382,7 @@ Target=3
 
 [HECHIZO11]
 Nombre=Resucitar
+Estela=6
 Desc=Resucitar un usuario muerto.
 PalabrasMagicas=AHIL KNÄ XÄR
 
@@ -399,6 +415,7 @@ Target=1
 
 [HECHIZO12]
 Nombre=Provocar hambre
+Estela=8
 Desc=Provocar hambre, provoca la perdida de entre 30 y 70 pts de comida.
 PalabrasMagicas=ÔL AEX
 
@@ -428,6 +445,7 @@ Reemplazar=2
 
 [HECHIZO13]
 Nombre=Terrible hambre de Igôr
+Estela=8
 Desc=Terrible hambre de Igôr, provoca la perdida de todos los pts de comida. Este encantamiento
 fue creado por el mago Nimbul estudiando la conducta de los gigantes de las montañas, la primer
 victima de este hechizo fue un gigante llamado Igôr.
@@ -484,6 +502,7 @@ Target=1
 
 [HECHIZO15]
 Nombre=Llama infernal
+Estela=2
 Desc=Causa 35 a 55 puntos de daño a la victima.
 PalabrasMagicas=VAX IN TAR
 HechizeroMsg=Has lanzado Llama infernal sobre
@@ -581,6 +600,7 @@ Target=4
 
 [HECHIZO18]
 Nombre=Celeridad
+Estela=7
 Desc=Aumenta la agilidad del usuario que recibe el hechizo.
 PalabrasMagicas=YUP A'INC
 HechizeroMsg=Has lanzado celeridad sobre 
@@ -606,6 +626,7 @@ Target=1
 
 [HECHIZO19]
 Nombre=Torpeza (Solo Clerigo)
+Estela=8
 Desc=Reduce la agilidad del usuario que recibe el spell
 PalabrasMagicas=ASYNC YUP A'INC
 HechizeroMsg=Has lanzado torpeza sobre 
@@ -657,6 +678,7 @@ Target=1
 
 [HECHIZO21]
 Nombre=Debilidad
+Estela=8
 Desc=Reduce la fuerza del usuario que recibe el hechizo
 PalabrasMagicas=Xoom varp
 HechizeroMsg=Has lanzado Debilidad sobre 
@@ -685,6 +707,7 @@ Target=1
 
 [HECHIZO22]
 Nombre=Aro de Zeus 
+Estela=5
 Desc=Causa entre 50 a 65 puntos de daño a la victima.
 PalabrasMagicas=Potestâ Zeus
 HechizeroMsg=Has lanzado Aro de Zeus sobre
@@ -731,6 +754,7 @@ Target=3
 
 [HECHIZO23]
 Nombre= Rayo Divino
+Estela=5
 Desc=Causa 60 a 75 puntos de daño a la victima.
 PalabrasMagicas=T'HY KOOOL
 HechizeroMsg=Has lanzado rayo Divino Sobre
@@ -775,6 +799,7 @@ CP14="DOMADOR"
 
 [HECHIZO24]
 Nombre=Inmovilizar
+Estela=3
 Desc=Paraliza por un momento a la victima. Gasta 300 de mana y requiere 60 skills en Magia.
 PalabrasMagicas=Är Prop s'uo
 
@@ -816,6 +841,7 @@ Target=3
 
 [HECHIZO25]
 Nombre=Apocalipsis
+Estela=10
 Desc=Causa 85 a 95 puntos de daño a la victima.
 PalabrasMagicas=Rahma Nañarak O'al
 HechizeroMsg=Has lanzado Apocalipsis sobre
@@ -944,6 +970,7 @@ Target=4
 '&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 [HECHIZO30]
 Nombre=Ceguera
+Estela=8
 Desc=Ceguera
 PalabrasMagicas=Blin'dNe§§
 HechizeroMsg=Has lanzado ceguera sobre
@@ -982,6 +1009,7 @@ CP14="DOMADOR"
 '&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 [HECHIZO31]
 Nombre=Estupidez
+Estela=8
 Desc=Estupidez
 PalabrasMagicas=Stv'pÿdiTl
 HechizeroMsg=Has lanzado Estupidez sobre
@@ -1020,6 +1048,7 @@ CP14="DOMADOR"
 
 [HECHIZO32]
 Nombre=Apocalipsis Nuclear
+Estela=11
 Desc=Causa 140 a 155 puntos de daño a la victima.
 PalabrasMagicas=Nuclear Nañarak O'al
 HechizeroMsg=Has lanzado Apocalipsis Nuclear sobre
@@ -1065,6 +1094,7 @@ CP14="DOMADOR"
 
 [HECHIZO33] 'Lo usa brujo
 Nombre=Alma Incauta
+Estela=8
 Desc=Paraliza por un momento a la victima.
 PalabrasMagicas=Seele Ergreift
 HechizeroMsg=Has paralizado a
@@ -1103,6 +1133,7 @@ CP14="DOMADOR"
 '&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 [HECHIZO34]
 Nombre=Solo GMs
+Estela=10
 Desc=Causa 5000 puntos de daño a la victima.
 PalabrasMagicas=GM Power
 HechizeroMsg=Has lanzado Gm Power sobre
@@ -1131,6 +1162,7 @@ Target=3
 
 [HECHIZO35] 'Lo usa brujo
 Nombre=Embrujo Letal
+Estela=8
 Desc=Causa 140 a 150 puntos de daño a la victima.
 PalabrasMagicas= Letal Spell
 HechizeroMsg=Has lanzado Embrujo Letal sobre
@@ -1193,6 +1225,7 @@ Target=4
 
 [HECHIZO37]
 Nombre=Curar heridas extremas
+Estela=1
 Desc=Curar heridas extremas, restaura entre 70 y 110 puntos de salud.
 PalabrasMagicas=EXTREME CORP SANCTIS
 
@@ -1288,6 +1321,7 @@ CP14="DOMADOR"
 
 [HECHIZO39]
 Nombre=Debilidad Golemica
+Estela=8
 Desc=disminuye la fuerza del objetivo
 PalabrasMagicas=DeImit Golem Power
 HechizeroMsg=Has lanzado debilidad golemica sobre 
@@ -1361,6 +1395,7 @@ Target=1
 
 [HECHIZO41] 'Lo usa bardo
 Nombre=Sonata Fúnebre
+Estela=9
 Desc=Causa 125 a 130 puntos de daño a la victima, gasta 1200 de mana.
 PalabrasMagicas= Sonate to Mortis
 HechizeroMsg=Has lanzado Sonata Fúnebre sobre
@@ -1406,6 +1441,7 @@ CP14="DOMADOR"
 
 [HECHIZO42]
 Nombre=Agua celeste
+Estela=3
 Desc=Agua celeste te satisface toda la Sed
 PalabrasMagicas=Water'MananTil
 
@@ -1441,6 +1477,7 @@ Target=1
 
 [HECHIZO43] 'Solo paladin y asesino
 Nombre=Luz Suprema
+Estela=6
 Desc=Causa 80 a 90 puntos de daño a la victima.
 PalabrasMagicas= Supreme Light 	
 HechizeroMsg=Has lanzado Luz Suprema sobre
@@ -1528,6 +1565,7 @@ CP14="DOMADOR"
 
 [HECHIZO46]
 Nombre=LLuvia de fuego
+Estela=2
 Desc=LLuvia de fuego daña a todos los usuarios del area(5 a 10). Requiere 1650 de mana.
 PalabrasMagicas=Ahap' FIRE RAIN
 HechizeroMsg=Has dañado a todos los usuarios del area.
@@ -1546,6 +1584,7 @@ Target=4
 
 [HECHIZO47] 'Solo druida
 Nombre=Fuego de Angmar
+Estela=13
 Desc=Causa 125 a 130 puntos de daño a la victima, gasta 1200 de mana.
 PalabrasMagicas= Angmar fire
 HechizeroMsg=Has lanzado Fuego de Angmar sobre
@@ -1609,6 +1648,7 @@ Target=4
 
 [HECHIZO49]
 Nombre=Muerte de Envenenar
+Estela=4
 Desc=Envenenamiento, provoca la muerte si no se contraresta el veneno.
 PalabrasMagicas=SERP XON IN
 HechizeroMsg=Has envenenado a
@@ -1860,6 +1900,7 @@ CP14="DOMADOR"
 
 [HECHIZO56]
 Nombre=Curo Mundial 
+Estela=1
 Desc=Curo Mundial, restaura entre todo.
 PalabrasMagicas=kûro MûndiæL
 HechizeroMsg=Has sanado a
@@ -1912,6 +1953,7 @@ Target=1
 
 [HECHIZO57]
 Nombre=Veneno extremo
+Estela=4
 Desc=Envenena a la victima por 90
 PalabrasMagicas=SERP XOR IN exTrëme
 HechizeroMsg=Has envenenado a
@@ -1953,6 +1995,7 @@ CP14="DOMADOR"
 
 [HECHIZO58] 
 Nombre=Llama de Venus
+Estela=12
 Desc=Causa 80 a 90 puntos de daño a la victima.
 PalabrasMagicas=dÈßÕn µr Ven×§
 HechizeroMsg=Has lanzado Llama de Venus sobre
@@ -1992,6 +2035,7 @@ CP14="DOMADOR"
 
 [HECHIZO59]
 Nombre=Santus divina
+Estela=1
 Desc=Sanacion, restaura entre 100 y 170 puntos de salud.
 PalabrasMagicas=§æntû§ diviÑæ
 HechizeroMsg=Has sanado a
@@ -2026,6 +2070,7 @@ CP14="DOMADOR"
 
 [HECHIZO60]
 Nombre=Nuclear de Reyes(Solo NPC's la lanzan(castillos))
+Estela=11
 Desc=Causa 250 a 350 puntos de daño a la victima.
 PalabrasMagicas=Nuclear Nañarak Rey'al 
 HechizeroMsg=Has lanzado Nuclear de Reyes sobre
@@ -2054,6 +2099,7 @@ Target=3
 
 [HECHIZO61]
 Nombre=Apoka de Reyes(Solo NPC's la lanzan(castillos))
+Estela=10
 Desc=Causa 200 a 300 puntos de daño a la victima.
 PalabrasMagicas=ApoKa Nañarak Rey'al 
 HechizeroMsg=Has lanzado Apoka de Reyes sobre
@@ -2082,6 +2128,7 @@ Target=3
 
 [HECHIZO62]
 Nombre=Santus divina Real (Solo clérigos)
+Estela=1
 Desc=Sanacion, restaura entre 120 y 150 puntos de salud.
 PalabrasMagicas=§æntû§ diviÑæ ReæL
 
@@ -2122,6 +2169,7 @@ CP14="DOMADOR"
 '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 [HECHIZO63]
 Nombre=Poder Demoniaco
+Estela=8
 Desc=Causa 100 puntos de daño a todos en el área.
 PalabrasMagicas= DEMON ULNOL
 HechizeroMsg=Has lanzado Poder Demoniaco sobre
@@ -2196,6 +2244,7 @@ Target=4
 '<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 [HECHIZO66]
 Nombre=Ira De Dios
+Estela=6
 Desc=Causa 100 puntos de daño a todos en el área.
 PalabrasMagicas=DEUS EX DIOX
 HechizeroMsg=Has lanzado Irá De Dios sobre
@@ -2221,6 +2270,7 @@ Target=1
 
 [HECHIZO67]' SOLO GM
 Nombre=Paralisis De GM
+Estela=3
 Desc=Paraliza a todos los usuarios de un mapa.
 PalabrasMagicas=HOAX VORP AR HËKËN
 
@@ -2241,6 +2291,7 @@ Target=2
 
 [HECHIZO68]
 Nombre=Santus divina (Solo clérigos)
+Estela=1
 Desc=Sanacion, restaura entre 200 y 300 puntos de salud.
 PalabrasMagicas=§æntû§ diviÑæ
 HechizeroMsg=Has sanado a
@@ -2284,6 +2335,7 @@ CP14="DOMADOR"
 
 [HECHIZO69]
 Nombre=Resurrección de Ancestros (Solo clérigos)
+Estela=6
 Desc=Resucita y cura al muerto una cantidad de vida.
 PalabrasMagicas= ±ŒlerŒ AncesÐÎa±
 HechizeroMsg=Has sanado a
