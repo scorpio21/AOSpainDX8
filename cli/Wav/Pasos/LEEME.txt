@@ -1,3 +1,4 @@
 hierba, arena y piedra: grabaciones de Fantozzi, licencia CC0 (dominio publico).
 https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+La piedra lleva ademas un golpe creado por programa (Herramientas/adaptar_pasos_fantozzi.py).
 Los demas pasos estan creados con Herramientas/generar_pasos.py.
