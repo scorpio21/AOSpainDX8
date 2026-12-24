@@ -1,0 +1,3 @@
+hierba, arena y piedra: grabaciones de Fantozzi, licencia CC0 (dominio publico).
+https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+Los demas pasos estan creados con Herramientas/generar_pasos.py.

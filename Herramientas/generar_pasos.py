@@ -1,7 +1,9 @@
 """Pasos segun el terreno: que suelo es cada grafico, y los sonidos.
 
   cli/Init/pasos.dat    un byte por grafico (el primero es el 1) con su terreno, 0 si no es suelo
-  cli/Wav/Pasos/*.wav   cuatro versiones de cada paso, creadas por programa
+  cli/Wav/Pasos/*.wav   cuatro versiones de los pasos de nieve, madera, tierra y criatura grande
+
+Los de hierba, arena y piedra son grabaciones: ver adaptar_pasos_fantozzi.py
 
 Uso: python Herramientas/generar_pasos.py   (necesita Pillow y numpy)
 """
@@ -95,14 +97,8 @@ def paso(que, rng):
     t = np.arange(n) / HZ
     punta = rng.uniform(0.065, 0.09)            # primero el talon, luego la punta
     r = lambda a, b: ruido(rng, n, a, b)
-    if que == "hierba":
-        x = 0.5 * r(60, 260) * golpe(t, 0, 0.004, 0.03) + 0.5 * r(900, 4200) * (golpe(t, 0.005, 0.012, 0.035) + 0.8 * golpe(t, punta, 0.015, 0.045)) + 0.3 * r(1800, 6500) * granos(rng, t, 14, 0.0, 0.16, 0.004)
-    elif que == "arena":
-        x = 0.35 * r(70, 300) * golpe(t, 0, 0.006, 0.03) + 0.7 * r(1500, 5500) * (0.7 * golpe(t, 0.0, 0.02, 0.05) + golpe(t, punta, 0.03, 0.05))
-    elif que == "nieve":
+    if que == "nieve":
         x = 0.4 * r(80, 350) * golpe(t, 0, 0.006, 0.04) + 0.9 * r(500, 2600) * granos(rng, t, 45, 0.0, 0.17, 0.006) + 0.25 * r(2500, 7000) * granos(rng, t, 25, 0.01, 0.18, 0.003)
-    elif que == "piedra":
-        x = r(500, 3200) * (golpe(t, 0, 0.0006, 0.010) + 0.55 * golpe(t, punta, 0.001, 0.012)) + 0.6 * tono(rng, t, 190, 0.02) + 0.25 * tono(rng, t, 1250, 0.012) + 0.08 * r(2500, 7000) * golpe(t, punta, 0.004, 0.03)
     elif que == "madera":
         x = sum(g * tono(rng, t, hz, b) for hz, b, g in ((125, 0.06, 1.0), (235, 0.045, 0.8), (410, 0.03, 0.5), (690, 0.018, 0.3)))
         x = x + 0.45 * np.roll(x, int(punta * HZ)) * (t > punta) + 0.4 * r(400, 2200) * golpe(t, 0, 0.0008, 0.008)
@@ -122,6 +118,8 @@ if __name__ == "__main__":
     salida = mm.CLI / "Wav" / "Pasos"
     salida.mkdir(exist_ok=True)
     for k, que in enumerate(NOMBRES):
+        if que in ("hierba", "arena", "piedra"):
+            continue
         for v in range(1, 5):
             with wave.open(str(salida / f"{que}{v}.wav"), "wb") as w:
                 w.setparams((1, 2, HZ, 0, "NONE", ""))
