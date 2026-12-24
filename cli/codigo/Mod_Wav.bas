@@ -59,7 +59,6 @@ Public Function Decibelios(ByVal Porcentaje As Integer) As Long
     If Porcentaje <= 0 Then Decibelios = -10000 Else Decibelios = 2000 * Log(Porcentaje / 100) / Log(10)
 End Function
 
-' Reproduce un efecto mezclado con los demas. Con X e Y, segun la distancia al jugador.
 ' Un sonido puede tener varias versiones: N.wav, N_2.wav, N_3.wav... Elige una al azar,
 ' sin repetir la ultima.
 Public Function VersionWav(ByVal N As Long) As String
@@ -82,6 +81,7 @@ Public Function VersionWav(ByVal N As Long) As String
     If v > 1 Then VersionWav = N & "_" & v & ".wav"
 End Function
 
+' Reproduce un efecto mezclado con los demas. Con X e Y, segun la distancia al jugador.
 Public Sub PlayWaveDS(File As String, Optional ByVal X As Integer = 0, Optional ByVal Y As Integer = 0)
     Dim Volumen As Long, Lado As Long
 
@@ -93,6 +93,15 @@ Public Sub PlayWaveDS(File As String, Optional ByVal X As Integer = 0, Optional 
             Volumen = Sound.Calculate_Volume(X, Y)
             Lado = Sound.Calculate_Pan(X, Y)
         End If
+        ' los pajaros y grillos sueltos que manda el servidor van con su barra, no con Efectos
+        Select Case Val(File)
+            Case 21, 22, 34
+                If VolSonido(vsPajaros) = 0 Then Exit Sub
+                Volumen = Decibelios(VolSonido(vsPajaros)) - 1000
+            Case 28, 29
+                If VolSonido(vsAmbiente) = 0 Then Exit Sub
+                Volumen = Decibelios(VolSonido(vsAmbiente))
+        End Select
         If Sound.Wav_Play(File, Volumen, Lado) Then Exit Sub
     End If
     ' sin DirectSound, como antes: de uno en uno
