@@ -39,3 +39,7 @@ cli/Graficos/Quest/
 # datos locales del cliente
 cli/LIBS/Recordar.dat
 cli/Init/sonido.ini
+
+# Registros que escribe el cliente al jugar
+cli/Logs/*
+!cli/Logs/.gitkeep
