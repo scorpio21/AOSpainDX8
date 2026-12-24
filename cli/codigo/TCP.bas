@@ -762,6 +762,7 @@ Sub HandleData(ByVal Rdata As String)
             frmOldPersonaje.MousePointer = 1
             frmPasswd.MousePointer = 1
             If Not frmCrearPersonaje.Visible And EstadoLogin <> LoginAccount And EstadoLogin <> Normal And EstadoLogin <> RecuperarPass Then frmMain.Socket1.Disconnect
+            If InStr(Rdata, "cambiada con") > 0 Then Unload frmCambiarPass
             MsgBox Rdata
             Exit Sub
     End Select
@@ -954,7 +955,7 @@ Sub HandleData(ByVal Rdata As String)
         Case "PEDPRE"
             Rdata = Right$(Rdata, Len(Rdata) - 6)
             If frmCambiarPass.Visible Then
-                frmCambiarPass.Pregunta.Caption = Rdata
+                frmCambiarPass.txtPregunta.Caption = Rdata
                 Exit Sub
             End If
             If frmRecuperarCuenta.Visible Then

@@ -1991,16 +1991,16 @@ If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" And Left$(r
                 Or Respuesta <> GetVar(AccountsPath & PassName & ".act", PassName, "Respuesta") _
                 Or Not ClaveCoincide(MD5String(PassActual), GetVar(AccountsPath & PassName & ".act", PassName, "password")) Then
                     Call IntentoFallido(frmMain.Socket2(UserIndex).PeerAddress, PassName)
-                    Call SendData(ToIndex, UserIndex, 0, "ERRLa pregunta, la respuesta o la password actual no coinciden.")
+                    Call SendData(ToIndex, UserIndex, 0, "ERRLa respuesta secreta o la contraseña actual no son correctas.")
                     Exit Sub
                 End If
                 If Len(Newpass) < 6 Then
-                    Call SendData(ToIndex, UserIndex, 0, "ERRLa password nueva es demasiado corta.")
+                    Call SendData(ToIndex, UserIndex, 0, "ERRLa contraseña nueva es demasiado corta.")
                     Exit Sub
                 End If
                 Call IntentoAcertado(PassName)
                 Call CambiarClave(PassName, MD5String(Newpass))
-                Call SendData(ToIndex, UserIndex, 0, "ERRLa password de su cuenta fue cambiada con exito. Ahora para logear debera de utilizar la nueva.")
+                Call SendData(ToIndex, UserIndex, 0, "ERRTu contraseña ha sido cambiada con éxito. A partir de ahora, entra con la nueva.")
                 Exit Sub
 
             Case "OOLOGI"

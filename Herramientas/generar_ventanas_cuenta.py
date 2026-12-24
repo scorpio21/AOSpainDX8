@@ -1,6 +1,6 @@
-"""Genera las imagenes de eliminar cuenta y recuperar cuenta en cli/Graficos/VentanasCuenta.
+"""Genera las imagenes de eliminar, recuperar y cambiar la clave de una cuenta en cli/Graficos/VentanasCuenta.
 
-Las posiciones coinciden con frmEliminarCuenta y frmRecuperarCuenta.
+Las posiciones coinciden con frmEliminarCuenta, frmRecuperarCuenta y frmCambiarPass.
 
 Uso: python Herramientas/generar_ventanas_cuenta.py   (necesita Pillow)
 """
@@ -45,7 +45,10 @@ if __name__ == "__main__":
     guardar(ventana(280, "Recuperar cuenta", ayuda, ("Nombre de la cuenta", "Correo electrónico")), "Recuperar1")
     guardar(ventana(392, "Recuperar cuenta", ("Responde a tu pregunta secreta", "para recibir una contraseña nueva."),
                     ("Nombre de la cuenta", "Correo electrónico", "Pregunta secreta", "Respuesta"), sin_caja=(2,)), "Recuperar2")
-    for n, s in (("Cancelar", "Cancelar"), ("Siguiente", "Siguiente"), ("Recuperar", "Recuperar")):
+    guardar(ventana(448, "Cambiar contraseña", ("Responde a tu pregunta secreta", "y elige una contraseña nueva."),
+                    ("Pregunta secreta", "Respuesta secreta", "Contraseña actual", "Contraseña nueva", "Repite la contraseña nueva"),
+                    sin_caja=(0,)), "Cambiar")
+    for n, s in (("Cancelar", "Cancelar"), ("Siguiente", "Siguiente"), ("Recuperar", "Recuperar"), ("Cambiar_b", "Cambiar")):
         guardar(boton(s, 160, 36, False), n)
         guardar(boton(s, 160, 36, True), n + "_on")
     for vivo, fin in ((False, ""), (True, "_on")):

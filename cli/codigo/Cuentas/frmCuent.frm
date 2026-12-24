@@ -1345,7 +1345,7 @@ End Sub
 Private Sub imgCambiarPass_Click()
     ' [CODE] - Fase 2: Refactorizacion
     Call PlayWaveDS(SND_CLICK)
-    frmCambiarPass.Visible = True
+    frmCambiarPass.Show vbModeless, Me
     Call SendData("PEDPRE" & nombrecuent)
 End Sub
 
