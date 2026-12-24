@@ -635,11 +635,38 @@ If LegalPos(UserList(UserIndex).Pos.Map, nPos.X, nPos.Y, PuedeAtravesarAgua(User
     UserList(UserIndex).Pos = nPos
     UserList(UserIndex).Char.Heading = nHeading
     MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).UserIndex = UserIndex
+    If UserList(UserIndex).Flags.Muerto = 1 Then Call ResucitarJuntoAlSacerdote(UserIndex)
     
 Else
     'else correct user's pos
     Call SendData(ToIndex, UserIndex, 0, "PU" & UserList(UserIndex).Pos.X & "," & UserList(UserIndex).Pos.Y)
 End If
+
+End Sub
+
+' El sacerdote resucita y cura solo al muerto que se le acerca, sin hacerle click
+Sub ResucitarJuntoAlSacerdote(ByVal UserIndex As Integer)
+Const ALCANCE As Integer = 3
+Dim X As Integer, Y As Integer, Npc As Integer
+
+With UserList(UserIndex).Pos
+    For Y = .Y - ALCANCE To .Y + ALCANCE
+        For X = .X - ALCANCE To .X + ALCANCE
+            If InMapBounds(.Map, X, Y) Then
+                Npc = MapData(.Map, X, Y).NpcIndex
+                If Npc > 0 Then
+                    If Npclist(Npc).NPCtype = NPCTYPE_REVIVIR Then
+                        Call RevivirUsuario(UserIndex)
+                        UserList(UserIndex).Stats.MinHP = UserList(UserIndex).Stats.MaxHP
+                        Call SendUserStatsBox(UserIndex)
+                        Call SendData(ToIndex, UserIndex, 0, "||¡¡Hás sido resucitado!!" & FONTTYPE_INFO)
+                        Exit Sub
+                    End If
+                End If
+            End If
+        Next X
+    Next Y
+End With
 
 End Sub
 
