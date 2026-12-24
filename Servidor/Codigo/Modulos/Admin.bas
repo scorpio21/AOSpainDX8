@@ -69,6 +69,8 @@ Public MAXPASOS As Long
 
 Public BootDelBackUp As Byte
 Public Lloviendo As Boolean
+Public MapasNieve As String     ' ",148,149," (Dat\climas.ini, igual que Init\climas.ini del cliente)
+Public MapasDesierto As String
 Public HorasPorDia As Single    ' horas reales que dura un dia del mundo (Server.ini)
 
 Public IpList As New Collection

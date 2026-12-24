@@ -820,6 +820,17 @@ Public Function Intemperie(ByVal UserIndex As Integer) As Boolean
     
 End Function
 
+' Lo que se ve caer en ese mapa cuando llueve
+Public Function TextoClima(ByVal Mapa As Integer) As String
+    If InStr(MapasNieve, "," & Mapa & ",") > 0 Then
+        TextoClima = "　NIEVA!!"
+    ElseIf InStr(MapasDesierto, "," & Mapa & ",") > 0 Then
+        TextoClima = "　TORMENTA DE ARENA!!"
+    Else
+        TextoClima = "　LLUEVE!!"
+    End If
+End Function
+
 Public Sub EfectoLluvia(ByVal UserIndex As Integer)
 On Error GoTo errhandler
 
@@ -829,7 +840,7 @@ If UserList(UserIndex).Flags.UserLogged Then
                 Dim modifi As Long
                 modifi = Porcentaje(UserList(UserIndex).Stats.MaxSta, 3)
                 Call QuitarSta(UserIndex, modifi)
-                Call SendData(ToIndex, UserIndex, 0, "||　LLUEVE!!." & FONTTYPE_INFO)
+                Call SendData(ToIndex, UserIndex, 0, "||" & TextoClima(UserList(UserIndex).Pos.Map) & FONTTYPE_INFO)
                 Call SendUserStatsBox(UserIndex)
     End If
 End If
