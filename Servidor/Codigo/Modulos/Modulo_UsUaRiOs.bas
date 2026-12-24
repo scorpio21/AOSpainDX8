@@ -87,7 +87,6 @@ Call LogAsesinato(UserList(AttackerIndex).Name & " asesino a " & UserList(Victim
 
 End Sub
 
-
 Sub RevivirUsuario(ByVal UserIndex As Integer)
 
 UserList(UserIndex).Flags.Muerto = 0
@@ -98,7 +97,6 @@ Call ChangeUserChar(ToMap, 0, UserList(UserIndex).Pos.Map, UserIndex, UserList(U
 Call SendUserStatsBox(UserIndex)
 
 End Sub
-
 
 Sub ChangeUserChar(ByVal sndRoute As Byte, ByVal sndIndex As Integer, ByVal sndMap As Integer, ByVal UserIndex As Integer, _
 ByVal Body As Integer, ByVal Head As Integer, ByVal Heading As Byte, _
@@ -119,7 +117,6 @@ If sndRoute = ToMap Then AvisarFrontera UserList(UserIndex).Pos.Map, UserList(Us
     "CP" & UserList(UserIndex).Char.CharIndex & "," & Body & "," & Head & "," & Heading & "," & Arma & "," & Escudo & "," & UserList(UserIndex).Char.FX & "," & UserList(UserIndex).Char.loops & "," & Casco
 
 End Sub
-
 
 Sub EnviarSubirNivel(ByVal UserIndex As Integer, ByVal Puntos As Integer)
 Call SendData(ToIndex, UserIndex, 0, "SUNI" & Puntos)
@@ -201,6 +198,35 @@ ErrorHandler:
 
 End Sub
 
+' Color del nombre: 0 ciudadano (azul), 1 criminal (rojo), 2 newbie (blanco), 3 GM (amarillo)
+Public Function EstadoNombre(ByVal UserIndex As Integer) As Byte
+    If UserList(UserIndex).Flags.Privilegios > 0 Then
+        EstadoNombre = 3
+    ElseIf EsNewbie(UserIndex) Then
+        EstadoNombre = 2            ' el newbie sale en blanco aunque sea criminal
+    ElseIf Criminal(UserIndex) Then
+        EstadoNombre = 1
+    End If
+End Function
+
+' Cada segundo: si ha cambiado, avisa a quienes lo ven
+Public Sub RevisarNombre(ByVal UserIndex As Integer)
+    Dim Estado As Byte, Mensaje As String
+
+    With UserList(UserIndex)
+        If Not .Flags.UserLogged Or .Char.CharIndex = 0 Then
+            .Flags.EstadoEnviado = 255
+            Exit Sub
+        End If
+        Estado = EstadoNombre(UserIndex)
+        If Estado = .Flags.EstadoEnviado Then Exit Sub
+        .Flags.EstadoEnviado = Estado
+        Mensaje = "NICK" & .Char.CharIndex & "," & Estado
+        Call SendData(ToMap, 0, .Pos.Map, Mensaje)
+        AvisarFrontera .Pos.Map, .Pos.X, .Pos.Y, Mensaje
+    End With
+End Sub
+
 ' Mensaje que crea en el cliente a este jugador en la casilla (X, Y)
 Public Function MensajeCCUsuario(ByVal UserIndex As Integer, ByVal X As Integer, ByVal Y As Integer) As String
     Dim Nombre As String
@@ -208,7 +234,7 @@ Public Function MensajeCCUsuario(ByVal UserIndex As Integer, ByVal X As Integer,
     With UserList(UserIndex)
         Nombre = .Name
         If .GuildInfo.GuildName <> "" Then Nombre = Nombre & " <" & .GuildInfo.GuildName & ">"
-        MensajeCCUsuario = "CC" & .Char.Body & "," & .Char.Head & "," & .Char.Heading & "," & .Char.CharIndex & "," & X & "," & Y & "," & .Char.WeaponAnim & "," & .Char.ShieldAnim & "," & .Char.FX & "," & 999 & "," & .Char.CascoAnim & "," & Nombre & "," & CByte(Criminal(UserIndex))
+        MensajeCCUsuario = "CC" & .Char.Body & "," & .Char.Head & "," & .Char.Heading & "," & .Char.CharIndex & "," & X & "," & Y & "," & .Char.WeaponAnim & "," & .Char.ShieldAnim & "," & .Char.FX & "," & 999 & "," & .Char.CascoAnim & "," & Nombre & "," & EstadoNombre(UserIndex)
     End With
 End Function
 
@@ -259,10 +285,8 @@ WasNewbie = EsNewbie(UserIndex)
 'Si exp >= then Exp para subir de nivel entonce subimos el nivel
 If UserList(UserIndex).Stats.Exp >= UserList(UserIndex).Stats.ELU Then
     
-    
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SOUND_NIVEL)
     Call SendData(ToIndex, UserIndex, 0, "||¡Has subido de nivel!" & FONTTYPE_INFO)
-    
     
     If UserList(UserIndex).Stats.ELV = 1 Then
       Pts = 10
@@ -591,18 +615,13 @@ If UserList(UserIndex).Stats.Exp >= UserList(UserIndex).Stats.ELU Then
    
     SendUserStatsBox UserIndex
     
-    
 End If
-
 
 Exit Sub
 
 errhandler:
     LogError ("Error en la subrutina CheckUserLevel")
 End Sub
-
-
-
 
 Function PuedeAtravesarAgua(ByVal UserIndex As Integer) As Boolean
 
@@ -622,9 +641,12 @@ Dim nPos As WorldPos
 nPos = UserList(UserIndex).Pos
 Call HeadtoPos(nHeading, nPos)
 
-
-
 If LegalPos(UserList(UserIndex).Pos.Map, nPos.X, nPos.Y, PuedeAtravesarAgua(UserIndex)) Then
+    
+    If UserList(UserIndex).Counters.Salir > 0 Then
+        UserList(UserIndex).Counters.Salir = 0
+        Call SendData(ToIndex, UserIndex, 0, "||Salida cancelada." & FONTTYPE_INFO)
+    End If
     
     Call SendData(ToMapButIndex, UserIndex, UserList(UserIndex).Pos.Map, "MP" & UserList(UserIndex).Char.CharIndex & "," & nPos.X & "," & nPos.Y & "," & "1")
 
@@ -636,6 +658,7 @@ If LegalPos(UserList(UserIndex).Pos.Map, nPos.X, nPos.Y, PuedeAtravesarAgua(User
     UserList(UserIndex).Char.Heading = nHeading
     MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).UserIndex = UserIndex
     If UserList(UserIndex).Flags.Muerto = 1 Then Call ResucitarJuntoAlSacerdote(UserIndex)
+    Call ValeActualizar(UserIndex)
     
 Else
     'else correct user's pos
@@ -772,7 +795,6 @@ If UserList(UserIndex).GuildInfo.GuildName <> "" Then
     Call SendData(ToIndex, sendIndex, 0, "||User GuildPoints: " & UserList(UserIndex).GuildInfo.GuildPoints & FONTTYPE_INFO)
 End If
 
-
 Call SendData(ToIndex, sendIndex, 0, "||Oro: " & UserList(UserIndex).Stats.GLD & "  Posicion: " & UserList(UserIndex).Pos.X & "," & UserList(UserIndex).Pos.Y & " en mapa " & UserList(UserIndex).Pos.Map & FONTTYPE_INFO)
 
 End Sub
@@ -797,7 +819,6 @@ For j = 1 To NUMSKILLS
     Call SendData(ToIndex, sendIndex, 0, "|| " & SkillsNames(j) & " = " & UserList(UserIndex).Stats.UserSkills(j) & FONTTYPE_INFO)
 Next
 End Sub
-
 
 Sub UpdateUserMap(ByVal UserIndex As Integer)
 
@@ -880,7 +901,6 @@ DameUserIndexConNombre = LoopC
 
 End Function
 
-
 Function EsMascotaCiudadano(ByVal NpcIndex As Integer, ByVal UserIndex As Integer) As Boolean
 
 If Npclist(NpcIndex).MaestroUser > 0 Then
@@ -892,9 +912,11 @@ End Function
 
 Sub NpcAtacado(ByVal NpcIndex As Integer, ByVal UserIndex As Integer)
 
-
 'Guardamos el usuario que ataco el npc
 Npclist(NpcIndex).Flags.AttackedBy = UserList(UserIndex).Name
+
+' si atacas a una criatura sin amo, tus mascotas van contra ella
+If Npclist(NpcIndex).MaestroUser = 0 Then Call CheckPets(NpcIndex, UserIndex)
 
 If Npclist(NpcIndex).MaestroUser > 0 Then Call AllMascotasAtacanUser(UserIndex, Npclist(NpcIndex).MaestroUser)
 
@@ -919,7 +941,6 @@ Else
            Npclist(NpcIndex).Hostile = 1
     
 End If
-
 
 End Sub
 
@@ -979,12 +1000,10 @@ End If
 End Sub
 
 Sub UserDie(ByVal UserIndex As Integer)
-'Call LogTarea("Sub UserDie")
 On Error GoTo ErrorHandler
 
 'Sonido
 Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_USERMUERTE)
-
 
 'Quitar el dialogo del user muerto
 Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "QDL" & UserList(UserIndex).Char.CharIndex)
@@ -994,8 +1013,6 @@ UserList(UserIndex).Flags.AtacadoPorNpc = 0
 UserList(UserIndex).Flags.AtacadoPorUser = 0
 UserList(UserIndex).Flags.Envenenado = 0
 UserList(UserIndex).Flags.Muerto = 1
-
-
 
 Dim aN As Integer
 
@@ -1094,24 +1111,9 @@ Next i
 
 UserList(UserIndex).NroMacotas = 0
 
-
-'If MapInfo(UserList(UserIndex).Pos.Map).Pk Then
-'        Dim MiObj As Obj
-'        Dim nPos As WorldPos
-'        MiObj.ObjIndex = RandomNumber(554, 555)
-'        MiObj.Amount = 1
-'        nPos = TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
-'        Dim ManchaSangre As New cGarbage
-'        ManchaSangre.Map = nPos.Map
-'        ManchaSangre.X = nPos.X
-'        ManchaSangre.Y = nPos.Y
-'        Call TrashCollector.Add(ManchaSangre)
-'End If
-
 '<< Actualizamos clientes >>
 Call ChangeUserChar(ToMap, 0, UserList(UserIndex).Pos.Map, val(UserIndex), UserList(UserIndex).Char.Body, UserList(UserIndex).Char.Head, UserList(UserIndex).Char.Heading, NingunArma, NingunEscudo, NingunCasco)
 Call SendUserStatsBox(UserIndex)
-
 
 Exit Sub
 
@@ -1119,7 +1121,6 @@ ErrorHandler:
     Call LogError("Error en SUB USERDIE")
 
 End Sub
-
 
 Sub ContarMuerte(ByVal Muerto As Integer, ByVal atacante As Integer)
 
@@ -1147,11 +1148,9 @@ Else
         End If
 End If
 
-
 End Sub
 
 Sub Tilelibre(Pos As WorldPos, nPos As WorldPos)
-'Call LogTarea("Sub Tilelibre")
 
 Dim Notfound As Boolean
 Dim LoopC As Integer
@@ -1240,7 +1239,6 @@ Else
 
 End If
 
-
 Call UpdateUserMap(UserIndex)
 
 If FX Then 'FX
@@ -1248,8 +1246,9 @@ If FX Then 'FX
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "CFX" & UserList(UserIndex).Char.CharIndex & "," & FXWARP & "," & 0)
 End If
 
-
 Call WarpMascotas(UserIndex)
+
+Call ValeActualizar(UserIndex)
 
 End Sub
 
@@ -1300,18 +1299,3 @@ Next i
 UserList(UserIndex).NroMacotas = NroPets
 
 End Sub
-
-
-Sub RepararMascotas(ByVal UserIndex As Integer)
-Dim i As Integer
-Dim MascotasReales As Integer
-
-For i = 1 To MAXMASCOTAS
-  If UserList(UserIndex).MascotasType(i) > 0 Then MascotasReales = MascotasReales + 1
-Next i
-
-If MascotasReales <> UserList(UserIndex).NroMacotas Then UserList(UserIndex).NroMacotas = 0
-
-
-End Sub
-

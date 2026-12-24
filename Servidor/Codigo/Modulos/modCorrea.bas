@@ -136,7 +136,6 @@ Private Function Colocar(ByVal NpcIndex As Integer, ByVal Map As Integer, ByVal 
     Colocar = True
 End Function
 
-' True = este turno lo gasta yendo a por alguien que se ha ido al mapa vecino.
 Public Function CorreaCruza(ByVal NpcIndex As Integer) As Boolean
     Dim UI As Integer, DX As Integer, DY As Integer
     Dim M As Integer, X As Integer, Y As Integer
@@ -176,7 +175,6 @@ Public Function CorreaCruza(ByVal NpcIndex As Integer) As Boolean
     End If
 End Function
 
-' True = este turno lo gasta volviendo a su sitio.
 Public Function CorreaVuelve(ByVal NpcIndex As Integer) As Boolean
     Dim M As Integer, X As Integer, Y As Integer
     Dim dx As Integer, dy As Integer, p As Long, Antes As Long
@@ -260,7 +258,6 @@ Private Function EsGuardia(ByVal NpcIndex As Integer) As Boolean
     End With
 End Function
 
-' True = el guardia gasta el turno en una criatura hostil.
 Public Function GuardiaCaza(ByVal NpcIndex As Integer) As Boolean
     Dim X As Integer, Y As Integer, NI As Integer, Victima As Integer
     Dim d As Integer, Mejor As Integer, MapaCasa As Integer

@@ -81,12 +81,10 @@ If res > 9 Then
    Call SendData(ToIndex, UserIndex, 0, "||¡Has vuelto a ser visible!" & FONTTYPE_INFO)
 End If
 
-
 Exit Sub
 
 errhandler:
     Call LogError("Error en Sub DoPermanecerOculto")
-
 
 End Sub
 Public Sub DoOcultarse(ByVal UserIndex As Integer)
@@ -141,7 +139,6 @@ If res <= 5 Then
 Else
    Call SendData(ToIndex, UserIndex, 0, "||¡No has logrado esconderte!" & FONTTYPE_INFO)
 End If
-
 
 Exit Sub
 
@@ -229,8 +226,6 @@ If UserList(UserIndex).Flags.Cabalgando = 0 Then
     
     If UserList(UserIndex).Flags.Muerto = 0 Then
         UserList(UserIndex).Char.Body = Caballo.Ropaje
-'    Else
-'        UserList(UserIndex).Char.Body = iFragataFantasmal
     End If
     
     UserList(UserIndex).Char.ShieldAnim = NingunEscudo
@@ -273,7 +268,6 @@ Call SendData(ToIndex, UserIndex, 0, "CABAL")
 End Sub
 
 Public Sub FundirMineral(ByVal UserIndex As Integer)
-'Call LogTarea("Sub FundirMineral")
 
 If UserList(UserIndex).Flags.TargetObjInvIndex > 0 Then
    If ObjData(UserList(UserIndex).Flags.TargetObjInvIndex).MinSkill <= UserList(UserIndex).Stats.UserSkills(Mineria) / ModFundicion(UserList(UserIndex).Clase) Then
@@ -286,7 +280,6 @@ End If
 
 End Sub
 Function TieneObjetos(ByVal ItemIndex As Integer, ByVal Cant As Long, ByVal UserIndex As Integer) As Boolean
-'Call LogTarea("Sub TieneObjetos")
 
 Dim i As Integer
 Dim Total As Long
@@ -304,7 +297,6 @@ End If
 End Function
 
 Function QuitarObjetos(ByVal ItemIndex As Integer, ByVal Cant As Integer, ByVal UserIndex As Integer) As Boolean
-'Call LogTarea("Sub QuitarObjetos")
 
 Dim i As Integer
 For i = 1 To MAX_INVENTORY_SLOTS
@@ -396,10 +388,7 @@ PuedeConstruir = HerreroTieneMateriales(UserIndex, ItemIndex) And UserList(UserI
  ObjData(ItemIndex).SkHerreria
 End Function
 
-
-
 Public Sub HerreroConstruirItem(ByVal UserIndex As Integer, ByVal ItemIndex As Integer)
-'Call LogTarea("Sub HerreroConstruirItem")
 If PuedeConstruir(UserIndex, ItemIndex) Then
     Call HerreroQuitarMateriales(UserIndex, ItemIndex)
     ' AGREGAR FX
@@ -449,7 +438,6 @@ End If
 End Sub
 
 Public Sub DoLingotes(ByVal UserIndex As Integer)
-'    Call LogTarea("Sub DoLingotes")
     If UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount < 5 Then
               Call SendData(ToIndex, UserIndex, 0, "||No tienes suficientes minerales para hacer un lingote." & FONTTYPE_INFO)
               Exit Sub
@@ -507,7 +495,6 @@ Select Case UCase(Clase)
 End Select
 
 End Function
-
 
 Function ModFundicion(ByVal Clase As String) As Integer
 
@@ -568,7 +555,6 @@ UserList(UserIndex).Stats.UserAtributos(Carisma) * _
 + RandomNumber(1, UserList(UserIndex).Stats.UserAtributos(Carisma) / 3)
 End Function
 Function FreeMascotaIndex(ByVal UserIndex As Integer) As Integer
-'Call LogTarea("Sub FreeMascotaIndex")
 Dim j As Integer
 For j = 1 To MAXMASCOTAS
     If UserList(UserIndex).MascotasIndex(j) = 0 Then
@@ -578,7 +564,6 @@ For j = 1 To MAXMASCOTAS
 Next j
 End Function
 Sub DoDomar(ByVal UserIndex As Integer, ByVal NpcIndex As Integer)
-'Call LogTarea("Sub DoDomar")
 
 If UserList(UserIndex).NroMacotas < MAXMASCOTAS Then
     
@@ -636,7 +621,6 @@ Sub DoAdminInvisible(ByVal UserIndex As Integer)
         
     End If
     
-    
     Call ChangeUserChar(ToMap, 0, UserList(UserIndex).Pos.Map, UserIndex, UserList(UserIndex).Char.Body, UserList(UserIndex).Char.Head, UserList(UserIndex).Char.Heading, UserList(UserIndex).Char.WeaponAnim, UserList(UserIndex).Char.ShieldAnim, UserList(UserIndex).Char.CascoAnim)
     
 End Sub
@@ -653,7 +637,6 @@ If MapData(Map, X, Y).OBJInfo.Amount < 3 Then
     Call SendData(ToIndex, UserIndex, 0, "||Necesitas por lo menos tres troncos para hacer una fogata." & FONTTYPE_INFO)
     Exit Sub
 End If
-
 
 If UserList(UserIndex).Stats.UserSkills(Supervivencia) > 1 And UserList(UserIndex).Stats.UserSkills(Supervivencia) < 6 Then
             Suerte = 3
@@ -689,7 +672,6 @@ End If
 
 Call SubirSkill(UserIndex, Supervivencia)
 
-
 End Sub
 
 Public Sub DoPescar(ByVal UserIndex As Integer)
@@ -697,7 +679,6 @@ On Error GoTo errhandler
 
 Dim Suerte As Integer
 Dim res As Integer
-
 
 If UserList(UserIndex).Clase = "Pescador" Or UserList(UserIndex).Clase = "Aldeano" Then
     Call QuitarSta(UserIndex, EsfuerzoPescarPescador)
@@ -763,7 +744,6 @@ End If
 
 Call SubirSkill(UserIndex, Pesca)
 
-
 Exit Sub
 
 errhandler:
@@ -772,7 +752,6 @@ errhandler:
 End Sub
 
 Public Sub DoRobar(ByVal LadrOnIndex As Integer, ByVal VictimaIndex As Integer)
-'Call LogTarea("Sub DoRobar")
 
 If MapInfo(UserList(VictimaIndex).Pos.Map).Pk = 1 Then Exit Sub
 
@@ -780,7 +759,6 @@ If UserList(VictimaIndex).Flags.Privilegios < 2 Then
     Dim Suerte As Integer
     Dim res As Integer
     
-       
     If UserList(LadrOnIndex).Stats.UserSkills(Robar) <= 10 _
        And UserList(LadrOnIndex).Stats.UserSkills(Robar) >= -1 Then
                         Suerte = 35
@@ -855,9 +833,7 @@ If UserList(VictimaIndex).Flags.Privilegios < 2 Then
 
 End If
 
-
 End Sub
-
 
 Public Function ObjEsRobable(ByVal VictimaIndex As Integer, ByVal SLOT As Integer) As Boolean
 ' Agreguï¿½ los barcos
@@ -877,7 +853,6 @@ ObjData(OI).ObjType <> OBJTYPE_BARCOSARMADA
 End Function
 
 Public Sub RobarObjeto(ByVal LadrOnIndex As Integer, ByVal VictimaIndex As Integer)
-'Call LogTarea("Sub RobarObjeto")
 Dim flag As Boolean
 Dim i As Integer
 flag = False
@@ -1005,7 +980,6 @@ On Error GoTo errhandler
 Dim Suerte As Integer
 Dim res As Integer
 
-
 If UserList(UserIndex).Clase = "Leñador" Or UserList(UserIndex).Clase = "Aldeano" Then 'Neptuno
     Call QuitarSta(UserIndex, EsfuerzoTalarLEÑADOR)
 Else
@@ -1059,7 +1033,6 @@ If res < 6 Then
     
     MiObj.ObjIndex = Leña
     
-    
     If Not MeterItemEnInventario(UserIndex, MiObj) Then
         
         Call TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
@@ -1098,11 +1071,6 @@ UserList(UserIndex).Reputacion.LadronesRep = 0
 UserList(UserIndex).Reputacion.BandidoRep = 0
 UserList(UserIndex).Reputacion.AsesinoRep = 0
 Call AddtoVar(UserList(UserIndex).Reputacion.PlebeRep, vlASALTO, MAXREP)
-End Sub
-
-
-Public Sub DoPlayInstrumento(ByVal UserIndex As Integer)
-
 End Sub
 
 Public Sub DoMineria(ByVal UserIndex As Integer)
@@ -1179,15 +1147,12 @@ End If
 
 Call SubirSkill(UserIndex, Mineria)
 
-
 Exit Sub
 
 errhandler:
     Call LogError("Error en Sub DoMineria")
 
 End Sub
-
-
 
 Public Sub DoMeditar(ByVal UserIndex As Integer)
 
@@ -1232,35 +1197,24 @@ End If
 '[Efestos]
 'If UserList(UserIndex).Stats.UserSkills(Meditar) <= 10 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= -1 Then
-'                    Suerte = 35
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 20 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 11 Then
-'                    Suerte = 30
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 30 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 21 Then
-'                    Suerte = 28
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 40 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 31 Then
-'                    Suerte = 24
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 50 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 41 Then
-'                    Suerte = 22
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 60 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 51 Then
-'                    Suerte = 20
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 70 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 61 Then
-'                    Suerte = 18
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 80 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 71 Then
-'                    Suerte = 15
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 90 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 81 Then
-'                    Suerte = 10
 'ElseIf UserList(UserIndex).Stats.UserSkills(Meditar) <= 100 _
 '   And UserList(UserIndex).Stats.UserSkills(Meditar) >= 91 Then
-'                    Suerte = 5
-'End If
 
 For pinga = 1 To 5
 If UserList(UserIndex).Stats.MinMAN >= UserList(UserIndex).Stats.MaxMAN Then
@@ -1283,7 +1237,3 @@ If res = 1 Then
 End If
 Next
 End Sub
-
-
-
-

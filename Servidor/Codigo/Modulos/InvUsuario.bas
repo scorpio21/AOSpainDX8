@@ -53,13 +53,10 @@ For i = 1 To MAX_INVENTORY_SLOTS
     End If
 Next i
 
-
 End Function
 
 Function ClasePuedeUsarItem(ByVal UserIndex As Integer, ByVal ObjIndex As Integer) As Boolean
 On Error GoTo manejador
-
-'Call LogTarea("ClasePuedeUsarItem")
 
 Dim flag As Boolean
 
@@ -75,8 +72,6 @@ If ObjData(ObjIndex).ClaseProhibida(1) <> "" Then
     
 Else
     
-    
-
 End If
 
 ClasePuedeUsarItem = True
@@ -136,7 +131,6 @@ Next
 
 End Sub
 Sub LimpiarInventario(ByVal UserIndex As Integer)
-
 
 Dim j As Integer
 For j = 1 To MAX_INVENTORY_SLOTS
@@ -221,8 +215,6 @@ errhandler:
 
 End Sub
 
-
-
 Sub QuitarUserInvItem(ByVal UserIndex As Integer, ByVal SLOT As Byte, ByVal Cantidad As Integer)
 
 Dim MiObj As Obj
@@ -290,11 +282,6 @@ If num > 0 Then
         If UserList(UserIndex).Invent.Object(SLOT).Equipped = 1 Then Call Desequipar(UserIndex, SLOT)
         Obj.ObjIndex = UserList(UserIndex).Invent.Object(SLOT).ObjIndex
         
-'        If ObjData(Obj.ObjIndex).Newbie = 1 And EsNewbie(UserIndex) Then
-'            Call SendData(ToIndex, UserIndex, 0, "||No podes tirar el objeto." & FONTTYPE_INFO)
-'            Exit Sub
-'        End If
-        
         Obj.Amount = num
         
         Call MakeObj(ToMap, 0, Map, Obj, Map, X, Y)
@@ -339,8 +326,6 @@ End Sub
 Function MeterItemEnInventario(ByVal UserIndex As Integer, ByRef MiObj As Obj) As Boolean
 On Error GoTo errhandler
 
-'Call LogTarea("MeterItemEnInventario")
- 
 Dim X As Integer
 Dim Y As Integer
 Dim SLOT As Byte
@@ -382,12 +367,10 @@ MeterItemEnInventario = True
        
 Call UpdateUserInv(False, UserIndex, SLOT)
 
-
 Exit Function
 errhandler:
 
 End Function
-
 
 Sub GetObj(ByVal UserIndex As Integer)
 
@@ -426,7 +409,6 @@ End Sub
 Sub Desequipar(ByVal UserIndex As Integer, ByVal SLOT As Byte)
 'Desequipa el item slot del inventario
 
-
 Dim Obj As ObjData
 If SLOT = 0 Then Exit Sub
 If UserList(UserIndex).Invent.Object(SLOT).ObjIndex = 0 Then Exit Sub
@@ -434,7 +416,6 @@ If UserList(UserIndex).Invent.Object(SLOT).ObjIndex = 0 Then Exit Sub
 Obj = ObjData(UserList(UserIndex).Invent.Object(SLOT).ObjIndex)
 
 Select Case Obj.ObjType
-
 
     Case OBJTYPE_WEAPON
 
@@ -482,7 +463,6 @@ Select Case Obj.ObjType
                 Call ChangeUserChar(ToMap, 0, UserList(UserIndex).Pos.Map, UserIndex, UserList(UserIndex).Char.Body, UserList(UserIndex).Char.Head, UserList(UserIndex).Char.Heading, UserList(UserIndex).Char.WeaponAnim, UserList(UserIndex).Char.ShieldAnim, UserList(UserIndex).Char.CascoAnim)
         End Select
         
-    
 End Select
 
 Call SendUserStatsBox(UserIndex)
@@ -504,7 +484,6 @@ Exit Function
 errhandler:
     Call LogError("SexoPuedeUsarItem")
 End Function
-
 
 Function FaccionPuedeUsarItem(ByVal UserIndex As Integer, ByVal ObjIndex As Integer) As Boolean
 
@@ -646,8 +625,6 @@ Select Case Obj.ObjType
                         
                     Call ChangeUserChar(ToMap, 0, UserList(UserIndex).Pos.Map, UserIndex, UserList(UserIndex).Char.Body, UserList(UserIndex).Char.Head, UserList(UserIndex).Char.Heading, UserList(UserIndex).Char.WeaponAnim, UserList(UserIndex).Char.ShieldAnim, UserList(UserIndex).Char.CascoAnim)
                     
-                    
-
                 Else
                     Call SendData(ToIndex, UserIndex, 0, "||Tu clase,genero o raza no puede usar este objeto." & FONTTYPE_INFO)
                 End If
@@ -711,7 +688,6 @@ End Select
 'Actualiza
 Call UpdateUserInv(True, UserIndex, 0)
 
-
 Exit Sub
 errhandler:
 Call LogError("ULISES: Alguien Jodio un SLOT al EquiparInvItem Slot:" & SLOT)
@@ -728,8 +704,6 @@ If UserList(UserIndex).Raza = "Humano" Or _
 Else
         CheckRazaUsaRopa = (ObjData(ItemIndex).RazaEnana = 1)
 End If
-
-
 
 Exit Function
 errhandler:
@@ -774,8 +748,6 @@ Select Case Obj.ObjType
         'Quitamos del inv el item
         Call QuitarUserInvItem(UserIndex, SLOT, 1)
         
-
-            
     Case OBJTYPE_GUITA
     
         If UserList(UserIndex).Flags.Muerto = 1 Then
@@ -795,13 +767,10 @@ Select Case Obj.ObjType
                 Exit Sub
         End If
 
-    
         If ObjData(ObjIndex).proyectil = 1 Then
-            
             
             Call SendData(ToIndex, UserIndex, 0, "T01" & Proyectiles)
 
-           
         Else
         
             If UserList(UserIndex).Flags.TargetObj = 0 Then Exit Sub
@@ -871,6 +840,16 @@ Select Case Obj.ObjType
                 Call QuitarUserInvItem(UserIndex, SLOT, 1)
                 Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_BEBER)
                 
+            Case 15 'Gran pocion azul: lo que diga obj.dat, y nunca menos del 10% del mana
+                Dim Mana As Long
+                Mana = Int(RandomNumber(Obj.MinModificador, Obj.MaxModificador))
+                If Mana < Porcentaje(UserList(UserIndex).Stats.MaxMAN, 10) Then Mana = Porcentaje(UserList(UserIndex).Stats.MaxMAN, 10)
+                Call AddtoVar(UserList(UserIndex).Stats.MinMAN, Mana, UserList(UserIndex).Stats.MaxMAN)
+                
+                'Quitamos del inv el item
+                Call QuitarUserInvItem(UserIndex, SLOT, 1)
+                Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_BEBER)
+                
             Case 5 ' Pocion violeta
                 If UserList(UserIndex).Flags.Envenenado = 1 Then
                     UserList(UserIndex).Flags.Envenenado = 0
@@ -924,7 +903,6 @@ Select Case Obj.ObjType
         
         Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_BEBER)
         
-    
     Case OBJTYPE_LLAVES
         
         If UserList(UserIndex).Flags.Muerto = 1 Then
@@ -986,7 +964,6 @@ Select Case Obj.ObjType
                 Call TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
             End If
             
-            
         Case OBJTYPE_BOTELLALLENA
             If UserList(UserIndex).Flags.Muerto = 1 Then
                 Call SendData(ToIndex, UserIndex, 0, "||¡¡Estas muerto!! Solo podes usar items cuando estas vivo. " & FONTTYPE_INFO)
@@ -1001,7 +978,6 @@ Select Case Obj.ObjType
             If Not MeterItemEnInventario(UserIndex, MiObj) Then
                 Call TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
             End If
-            
             
         Case OBJTYPE_HERRAMIENTAS
             
@@ -1036,6 +1012,13 @@ Select Case Obj.ObjType
 
             End Select
         
+        Case OBJTYPE_VALE
+            If UserList(UserIndex).Flags.Muerto = 1 Then
+                Call SendData(ToIndex, UserIndex, 0, "||¡¡Estas muerto!! Solo podes usar items cuando estas vivo. " & FONTTYPE_INFO)
+                Exit Sub
+            End If
+            Call UsarVale(UserIndex, ObjIndex)
+
         Case OBJTYPE_PERGAMINOS
             If UserList(UserIndex).Flags.Muerto = 1 Then
                 Call SendData(ToIndex, UserIndex, 0, "||¡¡Estas muerto!! Solo podes usar items cuando estas vivo. " & FONTTYPE_INFO)
@@ -1132,8 +1115,6 @@ Call SendData(ToIndex, UserIndex, 0, "LAR" & cad$)
 
 End Sub
 
-                   
-
 Sub TirarTodo(ByVal UserIndex As Integer)
 On Error Resume Next
 
@@ -1151,12 +1132,9 @@ ItemSeCae = ObjData(Index).Real <> 1 And _
             ObjData(Index).ObjType <> OBJTYPE_BARCOSARMADA And _
             ObjData(Index).ObjType <> OBJTYPE_CABALLOS
 
-
 End Function
 
 Sub TirarTodosLosItems(ByVal UserIndex As Integer)
-
-'Call LogTarea("Sub TirarTodosLosItems")
 
 Dim i As Byte
 Dim NuevaPos As WorldPos
@@ -1181,7 +1159,6 @@ For i = 1 To MAX_INVENTORY_SLOTS
 Next i
 
 End Sub
-
 
 Function ItemNewbie(ByVal ItemIndex As Integer) As Boolean
 

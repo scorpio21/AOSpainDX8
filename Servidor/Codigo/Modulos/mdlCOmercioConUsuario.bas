@@ -21,29 +21,9 @@ End Type
 
 'origen: origen de la transaccion, originador del comando
 'destino: receptor de la transaccion
-Public Sub IniciarComercioConUsuario(Origen As Integer, Destino As Integer)
-On Error GoTo errhandler
-
-'Actualiza el inventario del usuario
-Call UpdateUserInv(True, Origen, 0)
-'Decirle al origen que abra la ventanita.
-Call SendData(ToIndex, Origen, 0, "INITCOMUSU")
-UserList(Origen).Flags.Comerciando = True
-
-'si es el receptor, enviamos el objeto del otro usu
-'If UserList(UserList(Origen).ComUsu.DestUsu).ComUsu.DestUsu = Origen Then
-If UserList(Origen).ComUsu.DestUsu = Destino Then
-    Call EnviarObjetoTransaccion(Origen)
-End If
-
-Exit Sub
-errhandler:
-
-End Sub
 
 'envia a AQuien el objeto del otro
 Public Sub EnviarObjetoTransaccion(AQuien As Integer)
-'Dim Object As UserOBJ
 Dim ObjInd As Integer
 Dim ObjCant As Long
 
@@ -51,24 +31,13 @@ Dim ObjCant As Long
 '         de no poder comerciar con mas de 32k de oro.
 '         Ahora si funciona!!!
 
-'Object.Amount = UserList(UserList(AQuien).ComUsu.DestUsu).ComUsu.Cant
 ObjCant = UserList(UserList(AQuien).ComUsu.DestUsu).ComUsu.Cant
 If UserList(UserList(AQuien).ComUsu.DestUsu).ComUsu.Objeto = FLAGORO Then
-    'Object.ObjIndex = iORO
     ObjInd = iORO
 Else
-    'Object.ObjIndex = UserList(UserList(AQuien).ComUsu.DestUsu).Invent.Object(UserList(UserList(AQuien).ComUsu.DestUsu).ComUsu.Objeto).ObjIndex
     ObjInd = UserList(UserList(AQuien).ComUsu.DestUsu).Invent.Object(UserList(UserList(AQuien).ComUsu.DestUsu).ComUsu.Objeto).ObjIndex
 End If
 
-'If Object.ObjIndex > 0 And Object.Amount > 0 Then
-'    Call SendData(ToIndex, AQuien, 0, "COMUSUINV" & 1 & "," & Object.ObjIndex & "," & ObjData(Object.ObjIndex).Name & "," & Object.Amount & "," & Object.Equipped & "," & ObjData(Object.ObjIndex).GrhIndex & "," _
-'    & ObjData(Object.ObjIndex).ObjType & "," _
-'    & ObjData(Object.ObjIndex).MaxHIT & "," _
-'    & ObjData(Object.ObjIndex).MinHIT & "," _
-'    & ObjData(Object.ObjIndex).MaxDef & "," _
-'    & ObjData(Object.ObjIndex).Valor \ 3)
-'End If
 If ObjInd > 0 And ObjCant > 0 Then
     Call SendData(ToIndex, AQuien, 0, "COMUSUINV" & 1 & "," & ObjInd & "," & ObjData(ObjInd).Name & "," & ObjCant & "," & 0 & "," & ObjData(ObjInd).GrhIndex & "," _
     & ObjData(ObjInd).ObjType & "," _
@@ -118,9 +87,7 @@ OtroUserIndex = UserList(UserIndex).ComUsu.DestUsu
 '         que originaban el problema.
 
 If UserList(UserIndex).ComUsu.Objeto = FLAGORO Then
-    'Obj1.Amount = UserList(UserIndex).ComUsu.Cant
     Obj1.ObjIndex = iORO
-    'If Obj1.Amount > UserList(UserIndex).Stats.GLD Then
     If UserList(UserIndex).ComUsu.Cant > UserList(UserIndex).Stats.GLD Then
         Call SendData(ToIndex, UserIndex, 0, "||No tienes esa cantidad." & FONTTYPE_TALK)
         TerminarAhora = True
@@ -134,9 +101,7 @@ Else
     End If
 End If
 If UserList(OtroUserIndex).ComUsu.Objeto = FLAGORO Then
-    'Obj2.Amount = UserList(OtroUserIndex).ComUsu.Cant
     Obj2.ObjIndex = iORO
-    'If Obj2.Amount > UserList(OtroUserIndex).Stats.GLD Then
     If UserList(OtroUserIndex).ComUsu.Cant > UserList(OtroUserIndex).Stats.GLD Then
         Call SendData(ToIndex, OtroUserIndex, 0, "||No tienes esa cantidad." & FONTTYPE_TALK)
         TerminarAhora = True
@@ -204,4 +169,3 @@ Call FinComerciarUsu(OtroUserIndex)
 End Sub
 
 '[/Alejo]
-

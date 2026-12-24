@@ -29,7 +29,6 @@ Attribute VB_Name = "InvNpc"
 'Código Postal 1900
 'Pablo Ignacio Márquez
 
-
 Option Explicit
 '?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿
 '?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿
@@ -85,7 +84,6 @@ End Sub
 
 Function QuedanItems(ByVal NpcIndex As Integer, ByVal objIndex As Integer) As Boolean
 On Error Resume Next
-'Call LogTarea("Function QuedanItems npcindex:" & NpcIndex & " objindex:" & ObjIndex)
 
 Dim i As Integer
 If Npclist(NpcIndex).Invent.NroItems > 0 Then
@@ -141,8 +139,6 @@ End Sub
 
 Sub QuitarNpcInvItem(ByVal NpcIndex As Integer, ByVal Slot As Byte, ByVal Cantidad As Integer)
 
-
-
 Dim objIndex As Integer
 objIndex = Npclist(NpcIndex).Invent.Object(Slot).objIndex
 
@@ -179,8 +175,6 @@ objIndex = Npclist(NpcIndex).Invent.Object(Slot).objIndex
             End If
         End If
     
-    
-    
     End If
 End Sub
 
@@ -208,5 +202,3 @@ For LoopC = 1 To Npclist(NpcIndex).Invent.NroItems
 Next LoopC
 
 End Sub
-
-

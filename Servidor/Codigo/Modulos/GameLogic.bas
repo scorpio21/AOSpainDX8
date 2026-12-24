@@ -29,7 +29,6 @@ Attribute VB_Name = "Extra"
 'Código Postal 1900
 'Pablo Ignacio Márquez
 
-
 Option Explicit
 
 Public Function EsNewbie(ByVal UserIndex As Integer) As Boolean
@@ -39,7 +38,6 @@ End Function
 Public Function EsCasado(ByVal UserIndex As Integer) As Boolean
 EsCasado = UserList(UserIndex).Stats.ELV <> ""
 End Function
-
 
 Public Sub DoTileEvents(ByVal UserIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer)
 
@@ -111,7 +109,6 @@ errhandler:
     Call LogError("Error en DotileEvents")
 
 End Sub
-
 
 Function InMapBounds(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer) As Boolean
 
@@ -190,7 +187,6 @@ Do Until UCase$(Left$(UserList(UserIndex).Name, Len(Name))) = UCase$(Name)
 Loop
 NameIndex = UserIndex
 End Function
-
 
 Function IP_Index(ByVal inIP As String) As Integer
 On Error GoTo local_errHand
@@ -310,8 +306,6 @@ End If
 
 End Function
 
-
-
 Function LegalPosNPC(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer, ByVal AguaValida As Byte) As Boolean
 
 If (Map <= 0 Or Map > NumMaps) Or _
@@ -333,7 +327,6 @@ Else
  End If
  
 End If
-
 
 ' Un NPC no entra en un margen que se ve desde el vecino: atacaria sin verse
 If LegalPosNPC Then LegalPosNPC = Not EnMargenCubierto(Map, X, Y)
@@ -435,7 +428,6 @@ If InMapBounds(Map, X, Y) Then
         End If
     End If
     
-    
     'Reaccion al personaje
     If FoundChar = 1 Then '  ¿Encontro un Usuario?
             
@@ -472,7 +464,6 @@ If InMapBounds(Map, X, Y) Then
             
             Call SendData(ToIndex, UserIndex, 0, Stat)
                 
-            
             FoundSomething = 1
             UserList(UserIndex).Flags.TargetUser = TempCharIndex
             UserList(UserIndex).Flags.TargetNpc = 0
@@ -532,7 +523,6 @@ Else
         Call SendData(ToIndex, UserIndex, 0, "||No ves nada interesante." & FONTTYPE_INFO)
     End If
 End If
-
 
 End Sub
 
@@ -602,6 +592,3 @@ If Sgn(X) = 0 And Sgn(Y) = 0 Then
 End If
 
 End Function
-
-
-

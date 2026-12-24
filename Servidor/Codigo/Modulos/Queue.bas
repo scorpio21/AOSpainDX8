@@ -90,4 +90,3 @@ m_lastelem = 0
 m_firstelem = 0
 m_size = 0
 End Sub
-

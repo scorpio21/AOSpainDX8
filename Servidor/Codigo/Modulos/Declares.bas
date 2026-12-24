@@ -47,12 +47,10 @@ Public aDos As New clsAntiDoS
 Public aClon As New clsAntiMassClon
 Public TrashCollector As New Collection
 
-
 Public Const MAXSPAWNATTEMPS = 60
 Public Const MAXUSERMATADOS = 9000000
 Public Const LoopAdEternum = 999
 Public Const FXSANGRE = 14
-
 
 Public Const iFragataFantasmal = 87
 
@@ -116,7 +114,6 @@ Public Const MAX_MENSAJES_FORO = 35
 
 Public Const MAXUSERHECHIZOS = 35
 
-
 Public Const EsfuerzoTalarGeneral = 4
 Public Const EsfuerzoTalarLEÑADOR = 2
 
@@ -125,7 +122,6 @@ Public Const EsfuerzoPescarGeneral = 3
 
 Public Const EsfuerzoExcavarMinero = 2
 Public Const EsfuerzoExcavarGeneral = 5
-
 
 Public Const bCabeza = 1
 Public Const bPiernaIzquierda = 2
@@ -147,7 +143,6 @@ Public Const LingoteHierro = 386
 Public Const LingotePlata = 387
 Public Const LingoteOro = 388
 Public Const Leña = 58
-
 
 Public Const MAXNPCS = 10000
 Public Const MAXCHARS = 10000
@@ -173,10 +168,7 @@ Public Const NPCTYPE_BANQUERO = 4
 Public Const NPCTYPE_GUARDIASMALVADOS = 8
 Public Const NPCTYPE_GUARDIACAOS = 17   ' NPCs.dat: "Guardia Del Caos"
 
-
-
 Public Const FX_TELEPORT_INDEX = 1
-
 
 Public Const MIN_APUÑALAR = 10
 
@@ -195,7 +187,6 @@ Public Const EAST = 2
 Public Const SOUTH = 3
 Public Const WEST = 4
 
-
 Public Const MAXMASCOTAS = 3
 
 '%%%%%%%%%% CONSTANTES DE INDICES %%%%%%%%%%%%%%%
@@ -206,16 +197,12 @@ Public Const vlNoble = 5
 Public Const vlLadron = 25
 Public Const vlProleta = 2
 
-
-
 '%%%%%%%%%% CONSTANTES DE INDICES %%%%%%%%%%%%%%%
 Public Const iCuerpoMuerto = 8
 Public Const iCabezaMuerto = 500
 
-
 Public Const iORO = 12
 Public Const Pescado = 1191
-
 
 '%%%%%%%%%% CONSTANTES DE INDICES -> reemplazadas por Enum eSkill %%%%%%%%%%%
 'Public Const Equitacion = 1
@@ -278,7 +265,6 @@ Public Const Agilidad = 2
 Public Const Inteligencia = 3
 Public Const Carisma = 4
 Public Const Constitucion = 5
-
 
 Public Const AdicionalHPGuerrero = 2 'HP adicionales cuando sube de nivel
 Public Const AdicionalSTLadron = 3
@@ -352,6 +338,7 @@ Public Const OBJTYPE_FOGATA = 15
 Public Const OBJTYPE_HERRAMIENTAS = 18
 Public Const OBJTYPE_YACIMIENTO = 22
 Public Const OBJTYPE_PERGAMINOS = 24
+Public Const OBJTYPE_VALE = 57
 Public Const OBJTYPE_TELEPORT = 19
 Public Const OBJTYPE_YUNQUE = 27
 Public Const OBJTYPE_FRAGUA = 28
@@ -375,8 +362,6 @@ Public Const OBJTYPE_ARMADURA = 0
 Public Const OBJTYPE_CASCO = 1
 Public Const OBJTYPE_ESCUDO = 2
 Public Const OBJTYPE_CAÑA = 138
-
-
 
 'Tipo de posicones
 '1 Modifica la Agilidad
@@ -533,7 +518,6 @@ Type Inventario
     NroItems As Integer
 End Type
 
-
 Type Position
     X As Integer
     Y As Integer
@@ -593,10 +577,8 @@ Public Type ObjData
     MinHP As Integer ' Minimo puntos de vida
     MaxHP As Integer ' Maximo puntos de vida
     
-    
     MineralIndex As Integer
     LingoteInex As Integer
-    
     
     proyectil As Integer
     Municion As Integer
@@ -649,7 +631,6 @@ Public Type ObjData
     Resistencia As Long
     Agarrable As Byte
     
-    
     LingH As Integer
     LingO As Integer
     LingP As Integer
@@ -690,7 +671,6 @@ Type BancoInventario
 End Type
 '[/KEVIN]
 
-
 '*********************************************************
 '*********************************************************
 '*********************************************************
@@ -710,8 +690,6 @@ Type tReputacion 'Fama del usuario
     AsesinoRep As Double
     Promedio As Double
 End Type
-
-
 
 'Estadisticas de los usuarios
 Type UserStats
@@ -754,6 +732,7 @@ End Type
 
 'Flags
 Type UserFlags
+    EstadoEnviado As Byte   ' color del nombre que ya saben los clientes
     Muerto As Byte 'ï¿½Esta muerto?
     Escondido As Byte 'ï¿½Esta escondido?
     Comerciando As Boolean 'ï¿½Esta comerciando?
@@ -843,6 +822,7 @@ Type UserCounters
     Invisibilidad As Integer
     PiqueteC As Long
     Pena As Long
+    Salir As Integer        ' segundos que quedan para salir (/SALIR)
     SendMapCounter As WorldPos
     Pasos As Integer
 End Type
@@ -895,11 +875,9 @@ Type User
     Email As String
     Hogar As String
     
-    
     Invent As Inventario
     
     Pos As WorldPos
-    
     
     ConnID As Integer 'ID
     RDBuffer As String 'Buffer roto
@@ -909,7 +887,6 @@ Type User
     '[KEVIN]
     BancoInvent As BancoInventario
     '[/KEVIN]
-    
     
     Counters As UserCounters
     
@@ -943,9 +920,6 @@ Type User
     CuentaSesion As String     ' solo la pone ALOGIN
     CuentaRecuperar As String  ' correo acertado, falta la respuesta
 End Type
-
-
-
 
 '*********************************************************
 '*********************************************************
@@ -1039,7 +1013,6 @@ Type NpcPathFindingInfo
 End Type
 '<--------- New type for holding the pathfinding info ------>
 
-
 Type npc
     Name As String
     Char As Char 'Define como se vera
@@ -1097,7 +1070,6 @@ Type npc
     '<---------New!! Needed for pathfindig----------->
     PFINFO As NpcPathFindingInfo
 
-    
 End Type
 
 '**********************************************************
@@ -1131,8 +1103,6 @@ Type MapInfo
     BackUp As Byte
 End Type
 
-
-
 '********** V A R I A B L E S     P U B L I C A S ***********
 
 Public SERVERONLINE As Boolean
@@ -1142,7 +1112,6 @@ Public BackUp As Boolean
 Public ListaRazas() As String
 Public SkillsNames() As String
 Public ListaClases() As String
-
 
 Public ENDL As String
 Public ENDC As String
@@ -1167,7 +1136,6 @@ Public MaxYBorder As Byte
 Public ResPos As WorldPos
 Public StartPos As WorldPos 'Posicion de comienzo
 
-
 Public NumUsers As Integer 'Numero de usuarios actual
 Public LastUser As Integer
 Public LastChar As Integer
@@ -1187,7 +1155,6 @@ Public Minutos As String
 Public haciendoBK As Boolean
 Public Oscuridad As Integer
 Public NocheDia As Integer
-
 
 '*****************ARRAYS PUBLICOS*************************
 Public UserList() As User 'USUARIOS
@@ -1216,9 +1183,7 @@ Public Lindos As WorldPos
 Public Prision As WorldPos
 Public Libertad As WorldPos
 
-
 Public Ayuda As New cCola
-
 
 Public Declare Function writeprivateprofilestring Lib "kernel32" Alias "WritePrivateProfileStringA" (ByVal lpApplicationname As String, ByVal lpKeyname As Any, ByVal lpString As String, ByVal lpfilename As String) As Long
 Public Declare Function GetPrivateProfileString Lib "kernel32" Alias "GetPrivateProfileStringA" (ByVal lpApplicationname As String, ByVal lpKeyname As Any, ByVal lpdefault As String, ByVal lpreturnedstring As String, ByVal nsize As Long, ByVal lpfilename As String) As Long
@@ -1235,4 +1200,3 @@ Dim rc As Integer
 rc = sndPlaySound(file, SND_ASYNC)
 
 End Sub
-

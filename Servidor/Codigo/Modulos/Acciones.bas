@@ -30,8 +30,6 @@ Attribute VB_Name = "Acciones"
 'Pablo Ignacio Márquez
 Option Explicit
 
-
-
 Sub Accion(ByVal UserIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer)
 On Error Resume Next
 
@@ -114,7 +112,6 @@ Dim exito As Byte
 Dim Obj As Obj
 Dim raise As Integer
 
-
 If UserList(UserIndex).Stats.UserSkills(Supervivencia) > 1 And UserList(UserIndex).Stats.UserSkills(Supervivencia) < 6 Then
             Suerte = 3
 ElseIf UserList(UserIndex).Stats.UserSkills(Supervivencia) >= 6 And UserList(UserIndex).Stats.UserSkills(Supervivencia) <= 10 Then
@@ -133,7 +130,6 @@ If exito = 1 Then
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "FO")
     
     Call MakeObj(ToMap, 0, Map, Obj, Map, X, Y)
-    
     
 Else
     Call SendData(ToIndex, UserIndex, 0, "||No has podido hacer fuego." & FONTTYPE_INFO)
@@ -177,7 +173,6 @@ End If
 Call SendData(ToIndex, UserIndex, 0, "MFOR")
 End Sub
 
-
 Sub AccionParaPuerta(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer, ByVal UserIndex As Integer)
 On Error Resume Next
 
@@ -202,7 +197,6 @@ If Not (Distance(UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y, X, Y) > 2
                      Call Bloquear(ToMap, 0, Map, Map, X, Y, 0)
                      Call Bloquear(ToMap, 0, Map, Map, X - 1, Y, 0)
                      
-                       
                      'Sonido
                      SendData ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_PUERTA
                     
@@ -215,10 +209,8 @@ If Not (Distance(UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y, X, Y) > 2
                 
                 Call MakeObj(ToMap, 0, Map, MapData(Map, X, Y).OBJInfo, Map, X, Y)
                 
-                
                 MapData(Map, X, Y).Blocked = 1
                 MapData(Map, X - 1, Y).Blocked = 1
-                
                 
                 Call Bloquear(ToMap, 0, Map, Map, X - 1, Y, 1)
                 Call Bloquear(ToMap, 0, Map, Map, X, Y, 1)
@@ -238,7 +230,6 @@ End Sub
 
 Sub AccionParaCartel(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer, ByVal UserIndex As Integer)
 On Error Resume Next
-
 
 Dim MiObj As Obj
 

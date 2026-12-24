@@ -78,7 +78,6 @@ Attribute VB_Name = "PathFinding"
 '
 '#######################################################
 
-
 Option Explicit
 
 Private Const ROWS = 100
@@ -184,9 +183,7 @@ Private Sub ProcessAdjacents(ByVal MapIndex As Integer, ByRef t() As tIntermidia
             End If
     End If
    
-   
 End Sub
-
 
 Public Sub SeekPath(ByVal NpcIndex As Integer, Optional ByVal MaxSteps As Integer = 30)
 '############################################################
@@ -241,7 +238,6 @@ Dim i As Integer
 Pasos = TmpArray(Npclist(NpcIndex).PFINFO.Target.Y, Npclist(NpcIndex).PFINFO.Target.X).DistV
 Npclist(NpcIndex).PFINFO.PathLenght = Pasos
 
-
 If Pasos = MAXINT Then
     'MsgBox "There is no path."
     Npclist(NpcIndex).PFINFO.NoPath = True
@@ -286,4 +282,3 @@ t(s.Y, s.X).Known = False
 t(s.Y, s.X).DistV = 0
 
 End Sub
-

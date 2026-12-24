@@ -41,7 +41,6 @@ Public Horas As Long
 Public Dias As Long
 Public MinsRunning As Long
 
-
 Public SanaIntervaloSinDescansar As Integer
 Public StaminaIntervaloSinDescansar As Integer
 Public SanaIntervaloDescansar As Integer
@@ -82,7 +81,6 @@ Function VersionOK(ByVal Ver As String) As Boolean
 VersionOK = (Ver = ULTIMAVERSION)
 End Function
 
-
 Public Function ValidarLoginMSG(ByVal n As Integer) As Integer
 On Error Resume Next
 Dim AuxInteger As Integer
@@ -91,7 +89,6 @@ AuxInteger = SD(n)
 AuxInteger2 = SDM(n)
 ValidarLoginMSG = Complex(AuxInteger + AuxInteger2)
 End Function
-
 
 Sub ReSpawnOrigPosNpcs()
 On Error Resume Next
@@ -120,7 +117,6 @@ End Sub
 
 Sub WorldSave()
 On Error Resume Next
-'Call LogTarea("Sub WorldSave")
 
 Dim loopX As Integer
 Dim Porc As Long
@@ -163,7 +159,6 @@ Next
 
 Call SendData(ToAll, 0, 0, "||%%%%CONFIGURACION DE AOSPAIN GUARDADA%%%%" & FONTTYPE_INFO)
 
-
 End Sub
 
 Public Sub PurgarPenas()
@@ -187,12 +182,10 @@ For i = 1 To LastUser
 Next i
 End Sub
 
-
 Public Sub Encarcelar(ByVal UserIndex As Integer, ByVal Minutos As Long, Optional ByVal GmName As String = "")
         
         UserList(UserIndex).Counters.Pena = Minutos
        
-        
         Call WarpUserChar(UserIndex, Prision.Map, Prision.X, Prision.Y, True)
         
         If GmName = "" Then
@@ -202,7 +195,6 @@ Public Sub Encarcelar(ByVal UserIndex As Integer, ByVal Minutos As Long, Optiona
         End If
         
 End Sub
-
 
 Public Sub BorrarUsuario(ByVal UserName As String)
 On Error Resume Next

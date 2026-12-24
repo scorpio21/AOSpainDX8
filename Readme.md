@@ -60,14 +60,14 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 ```
 ├── cli/                 Cliente
 │   ├── Client.vbp       Proyecto VB6
-│   ├── codigo/          Código fuente
+│   ├── codigo/          Código fuente: formularios, Modulos y modulos_de_clases
 │   ├── Init/            Configuración e índices gráficos
 │   ├── Graficos/        Imágenes
 │   ├── Wav/             Sonidos, voces y pasos
 │   └── Mapas/           Mapas del cliente
 ├── Servidor/            Servidor
 │   ├── SERVER.VBP       Proyecto VB6
-│   ├── Codigo/          Código fuente
+│   ├── Codigo/          Código fuente: formularios, Modulos y modulos_de_clases
 │   ├── Dat/             Datos del juego (objetos, criaturas, ciudades)
 │   ├── Maps/            Mapas del servidor
 │   └── Server.ini       Configuración

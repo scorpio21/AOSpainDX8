@@ -115,7 +115,7 @@
 
 
 [INIT]
-NumObjs=2058
+NumObjs=2066
 
 [OBJ1]
 Name=Manzana Roja
@@ -28046,3 +28046,50 @@ Info=Altar
 GrhIndex=6816
 ObjType=58
 
+[OBJ2059]
+Name=Vale: Destino Darks
+GrhIndex=609
+ObjType=57
+Valor=2000
+
+[OBJ2060]
+Name=Vale: Destino Catacumbas
+GrhIndex=609
+ObjType=57
+Valor=1000
+
+[OBJ2061]
+Name=Vale: Destino Minas Thyr
+GrhIndex=609
+ObjType=57
+Valor=1500
+
+[OBJ2062]
+Name=Vale: Destino Dungeon de Hadas
+GrhIndex=609
+ObjType=57
+Valor=2000
+
+[OBJ2063]
+Name=Vale: Destino Dungeon Dragones
+GrhIndex=609
+ObjType=57
+Valor=5000
+
+[OBJ2064]
+Name=Vale: Destino Cueva Oscura
+GrhIndex=609
+ObjType=57
+Valor=4000
+
+[OBJ2065]
+Name=Vale: Destino Dungeon Veriil
+GrhIndex=609
+ObjType=57
+Valor=6000
+
+[OBJ2066]
+Name=Vale: Destino Dungeon de Hielo
+GrhIndex=609
+ObjType=57
+Valor=6000

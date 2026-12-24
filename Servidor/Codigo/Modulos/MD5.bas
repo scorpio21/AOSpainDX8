@@ -29,7 +29,6 @@ Attribute VB_Name = "MD5"
 'Código Postal 1900
 'Pablo Ignacio Márquez
 
-
 ' MD5.bas - wrapper for RSA MD5 DLL
 '   derived from the RSA Data Security, Inc. MD5 Message-Digest Algorithm
 ' Functions:
@@ -45,7 +44,6 @@ Attribute VB_Name = "MD5"
 ' Contains public domain RSA C-code for MD5 digest (see MD5-original.txt file)
 ' The aamd532.dll DLL MUST be somewhere in your search path
 '   for this to work
-
 
 Private Declare Sub MDFile Lib "aamd532.dll" (ByVal f As String, ByVal r As String)
 Private Declare Sub MDStringFix Lib "aamd532.dll" (ByVal f As String, ByVal t As Long, ByVal r As String)
@@ -66,4 +64,3 @@ Public Function MD5File(f As String) As String
     MDFile f, r
     MD5File = r
 End Function
-

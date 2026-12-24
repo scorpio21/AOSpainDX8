@@ -89,7 +89,6 @@ If Hechizos(Spell).Paraliza = 1 Then
      End If
 End If
 
-
 End Sub
 
 'ULISES CONTROL PARA SABER SI TENEMOS YA EL HECHIZO
@@ -113,12 +112,6 @@ End Function
 'ULISES: AQUI SE CONTROLA LOS HECHIZOS KE SE AÑADEN
 'Ejem. OBJ.DAT Olocausto HECHIZOINDEX = 2
 '[OBJ199]
-'Name = Olocausto
-'GrhIndex = 609
-'Valor = 356
-'Crucial = 1
-'HechizoIndex = 2
-'ObjType = 24
 Sub AgregarHechizo(ByVal UserIndex As Integer, ByVal SLOT As Integer)
 Dim hIndex As Integer
 Dim j As Integer
@@ -147,13 +140,19 @@ End Sub
 Sub DecirPalabrasMagicas(ByVal s As String, ByVal UserIndex As Integer)
 On Error Resume Next
 
-    Dim ind As String
+    Dim ind As String, Color As Long
     ind = UserList(UserIndex).Char.CharIndex
-    Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "||" & vbCyan & "°" & s & "°" & ind)
+    ' el mismo color que el nombre. El cliente lo lee como &HRRGGBB, no como RGB() de VB
+    Select Case EstadoNombre(UserIndex)
+        Case 0: Color = &H3C96FF     ' ciudadano: azul
+        Case 1: Color = &HFF2828     ' criminal: rojo
+        Case 2: Color = &HFFFFFF     ' newbie: blanco
+        Case 3: Color = &HFFFF00     ' GM: amarillo
+    End Select
+    Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "||" & Color & "°" & s & "°" & ind)
     Exit Sub
 End Sub
 Function PuedeLanzar(ByVal UserIndex As Integer, ByVal HechizoIndex As Integer) As Boolean
-
 
 If UserList(UserIndex).Flags.Muerto = 0 Then
     Dim wp2 As WorldPos
@@ -162,8 +161,6 @@ If UserList(UserIndex).Flags.Muerto = 0 Then
     wp2.Y = UserList(UserIndex).Flags.TargetY
     
     If Distancia(UserList(UserIndex).Pos, wp2) > 18 Then
-            'UserList(UserIndex).Flags.AdministrativeBan = 1
-            'Call SendData(ToAll, 0, 0, "||Los Dioses han desterrado a " & UserList(UserIndex).Name & FONTTYPE_INFO)
             Call LogHackAttemp(UserList(UserIndex).Name & " IP:" & UserList(UserIndex).ip & " trato de lanzar un spell desde otro mapa.")
             Call CloseSocket(UserIndex)
             Exit Function
@@ -190,18 +187,14 @@ End Function
 
 Sub HechizoInvocacion(ByVal UserIndex As Integer, ByRef b As Boolean)
 
-'Call LogTarea("HechizoInvocacion")
-
 Dim H As Integer, j As Integer, ind As Integer, Index As Integer
 Dim TargetPos As WorldPos
-
 
 TargetPos.Map = UserList(UserIndex).Flags.TargetMap
 TargetPos.X = UserList(UserIndex).Flags.TargetX
 TargetPos.Y = UserList(UserIndex).Flags.TargetY
 
 H = UserList(UserIndex).Stats.UserHechizos(UserList(UserIndex).Flags.Hechizo)
-    
     
 For j = 1 To Hechizos(H).Cant
     
@@ -228,10 +221,8 @@ For j = 1 To Hechizos(H).Cant
     
 Next j
 
-
 Call InfoHechizo(UserIndex)
 b = True
-
 
 End Sub
 
@@ -246,12 +237,10 @@ End Select
 
 If b Then
     Call SubirSkill(UserIndex, Magia)
-    'If Hechizos(uh).Resis = 1 Then Call SubirSkill(UserList(UserIndex).Flags.TargetUser, Resis)
     UserList(UserIndex).Stats.MinMAN = UserList(UserIndex).Stats.MinMAN - Hechizos(uh).ManaRequerido
     If UserList(UserIndex).Stats.MinMAN < 0 Then UserList(UserIndex).Stats.MinMAN = 0
     Call SendUserStatsBox(UserIndex)
 End If
-
 
 End Sub
 
@@ -267,7 +256,6 @@ End Select
 
 If b Then
     Call SubirSkill(UserIndex, Magia)
-    'If Hechizos(uh).Resis = 1 Then Call SubirSkill(UserList(UserIndex).Flags.TargetUser, Resis)
     UserList(UserIndex).Stats.MinMAN = UserList(UserIndex).Stats.MinMAN - Hechizos(uh).ManaRequerido
     If UserList(UserIndex).Stats.MinMAN < 0 Then UserList(UserIndex).Stats.MinMAN = 0
     Call SendUserStatsBox(UserIndex)
@@ -278,8 +266,6 @@ End If
 End Sub
 
 Sub HandleHechizoNPC(ByVal UserIndex As Integer, ByVal uh As Integer)
-
-
 
 Dim b As Boolean
 
@@ -302,8 +288,6 @@ End Sub
 
 'ULISES: SELECCIONA EL HECHIZO Y LO LANZA
 Sub LanzarHechizo(Index As Integer, UserIndex As Integer)
-
-
 
 On Error Resume Next
 Dim exito As Boolean
@@ -340,11 +324,8 @@ If PuedeLanzar(UserIndex, uh) Then
     
 End If
                 
-
 End Sub
 Sub HechizoEstadoUsuario(ByVal UserIndex As Integer, ByRef b As Boolean)
-
-
 
 Dim H As Integer, TU As Integer
 H = UserList(UserIndex).Stats.UserHechizos(UserList(UserIndex).Flags.Hechizo)
@@ -462,14 +443,11 @@ End If
 End Sub
 Sub HechizoEstadoNPC(ByVal NpcIndex As Integer, ByVal hIndex As Integer, ByRef b As Boolean, ByVal UserIndex As Integer)
 
-
-
 If Hechizos(hIndex).Invisibilidad = 1 Then
    Call InfoHechizo(UserIndex)
    Npclist(NpcIndex).Flags.Invisible = 1
    b = True
 End If
-
 
 If Hechizos(hIndex).Envenena = 1 Then
    If Npclist(NpcIndex).Attackable = 0 Then
@@ -531,15 +509,11 @@ If Hechizos(hIndex).RemoverParalisis = 1 Then
    End If
 End If
 
- 
-
-
 End Sub
 
 Sub HechizoPropNPC(ByVal hIndex As Integer, ByVal NpcIndex As Integer, ByVal UserIndex As Integer, ByRef b As Boolean)
 
 Dim daño As Integer
-
 
 'Salud
 If Hechizos(hIndex).SubeHP = 1 Then
@@ -568,8 +542,6 @@ ElseIf Hechizos(hIndex).SubeHP = 2 Then
     Npclist(NpcIndex).Stats.MinHP = Npclist(NpcIndex).Stats.MinHP - _
     daño
     
-      
-      
     'Indica la vida restante del npc :) (by LiQuiD)
     If Npclist(NpcIndex).Stats.MinHP < 1 Then Npclist(NpcIndex).Stats.MinHP = 0 'Esto es pa ke no tire numeros menores a 0
     Call AvisarVidaNPC(NpcIndex)
@@ -599,10 +571,8 @@ End Function
 
 Sub InfoHechizo(ByVal UserIndex As Integer)
 
-
     Dim H As Integer
     H = UserList(UserIndex).Stats.UserHechizos(UserList(UserIndex).Flags.Hechizo)
-    
     
     Call DecirPalabrasMagicas(Hechizos(H).PalabrasMagicas, UserIndex)
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & Hechizos(H).WAV)
@@ -931,12 +901,9 @@ ElseIf Hechizos(H).SubeMana = 2 Then
     b = True
 End If
 
-
 End Sub
 
 Sub UpdateUserHechizos(ByVal UpdateAll As Boolean, ByVal UserIndex As Integer, ByVal SLOT As Byte)
-
-'Call LogTarea("Sub UpdateUserHechizos")
 
 Dim LoopC As Byte
 
@@ -970,10 +937,7 @@ End Sub
 
 Sub ChangeUserHechizo(ByVal UserIndex As Integer, ByVal SLOT As Byte, ByVal Hechizo As Integer)
 
-'Call LogTarea("ChangeUserHechizo")
-
 UserList(UserIndex).Stats.UserHechizos(SLOT) = Hechizo
-
 
 If Hechizo > 0 And Hechizo < NumeroHechizos + 1 Then
 
@@ -984,6 +948,5 @@ Else
     Call SendData(ToIndex, UserIndex, 0, "SHS" & SLOT & "," & "0" & "," & "(None)")
 
 End If
-
 
 End Sub

@@ -29,7 +29,6 @@ Attribute VB_Name = "NPCs"
 'Código Postal 1900
 'Pablo Ignacio Márquez
 
-
 '?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿
 '?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿
 '?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿?¿
@@ -66,21 +65,11 @@ Dim i As Integer
 
 Npclist(Maestro).Mascotas = Npclist(Maestro).Mascotas - 1
 
-'For i = 1 To UBound(Npclist(Maestro).Criaturas)
-'  If Npclist(Maestro).Criaturas(i).NpcIndex = Mascota Then
-'     Npclist(Maestro).Criaturas(i).NpcIndex = 0
-'     Npclist(Maestro).Criaturas(i).NpcName = ""
-'     Exit For
-'  End If
-'Next i
-
 End Sub
 
 Sub MuereNpc(ByVal NpcIndex As Integer, ByVal UserIndex As Integer)
 On Error GoTo errhandler
 
-'   Call LogTarea("Sub MuereNpc")
-   
    Dim MiNPC As Npc
    MiNPC = Npclist(NpcIndex)
    Dim MapaCasa As Integer
@@ -89,8 +78,6 @@ On Error GoTo errhandler
    'Quitamos el npc
    Call QuitarNPC(NpcIndex)
    
-   
-    
    If UserIndex > 0 Then ' Lo mato un usuario?
         If MiNPC.Flags.Snd3 > 0 Then Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & MiNPC.Flags.Snd3)
         UserList(UserIndex).Flags.TargetNpc = 0
@@ -127,13 +114,11 @@ On Error GoTo errhandler
           Call AddtoVar(UserList(UserIndex).Reputacion.PlebeRep, vlCAZADOR, MAXREP)
         End If
     
-        
         'Controla el nivel del usuario
         Call CheckUserLevel(UserIndex)
        
    End If ' Userindex > 0
 
-   
    If MiNPC.MaestroUser = 0 Then
         'Tiramos el oro
         Call NPCTirarOro(MiNPC)
@@ -202,12 +187,9 @@ Npclist(NpcIndex).Char.loops = 0
 Npclist(NpcIndex).Char.ShieldAnim = 0
 Npclist(NpcIndex).Char.WeaponAnim = 0
 
-
 End Sub
 
-
 Sub ResetNpcCriatures(ByVal NpcIndex As Integer)
-
 
 Dim j As Integer
 For j = 1 To Npclist(NpcIndex).NroCriaturas
@@ -227,7 +209,6 @@ For j = 1 To Npclist(NpcIndex).NroExpresiones: Npclist(NpcIndex).Expresiones(j) 
 Npclist(NpcIndex).NroExpresiones = 0
 
 End Sub
-
 
 Sub ResetNpcMainInfo(ByVal NpcIndex As Integer)
 
@@ -305,7 +286,6 @@ If NpcIndex = LastNPC Then
     Loop
 End If
     
-  
 If NumNPCs <> 0 Then
     NumNPCs = NumNPCs - 1
 End If
@@ -320,7 +300,6 @@ End Sub
 
 Function TestSpawnTrigger(Pos As WorldPos) As Boolean
 
-
 If LegalPos(Pos.Map, Pos.X, Pos.Y) Then
     TestSpawnTrigger = _
     MapData(Pos.Map, Pos.X, Pos.Y).Trigger <> 3 And _
@@ -331,7 +310,6 @@ End If
 End Function
 
 Sub CrearNPC(NroNPC As Integer, mapa As Integer, OrigPos As WorldPos)
-'Call LogTarea("Sub CrearNPC")
 'Crea un NPC del tipo NRONPC
 On Error GoTo errhandler 'ULISES AQUI PETABA EL SERVER
 
@@ -340,7 +318,6 @@ Dim newpos As WorldPos
 Dim NIndex As Integer
 Dim PosicionValida As Boolean
 Dim Iteraciones As Long
-
 
 Dim Map As Integer
 Dim X As Integer
@@ -441,7 +418,6 @@ End Function
 
 Sub MakeNPCChar(sndRoute As Byte, sndIndex As Integer, sndMap As Integer, NpcIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer)
 
-
 Dim CharIndex As Integer
 
 If Npclist(NpcIndex).Char.CharIndex = 0 Then
@@ -449,7 +425,6 @@ If Npclist(NpcIndex).Char.CharIndex = 0 Then
     Npclist(NpcIndex).Char.CharIndex = CharIndex
     CharList(CharIndex) = NpcIndex
 End If
-
 
 MapData(Map, X, Y).NpcIndex = NpcIndex
 
@@ -495,10 +470,8 @@ Call SendData(ToMap, 0, Npclist(NpcIndex).Pos.Map, "BP" & Npclist(NpcIndex).Char
 'Update la lista npc
 Npclist(NpcIndex).Char.CharIndex = 0
 
-
 'update NumChars
 NumChars = NumChars - 1
-
 
 End Sub
 
@@ -554,11 +527,9 @@ Exit Sub
 errh:
     LogError ("Error en move npc " & NpcIndex)
 
-
 End Sub
 
 Function NextOpenNPC() As Integer
-'Call LogTarea("Sub NextOpenNPC")
 
 On Error GoTo errhandler
 
@@ -570,7 +541,6 @@ For LoopC = 1 To MAXNPCS + 1
 Next LoopC
   
 NextOpenNPC = LoopC
-
 
 Exit Function
 errhandler:
@@ -590,12 +560,10 @@ End Sub
 
 Function SpawnNpc(ByVal NpcIndex As Integer, Pos As WorldPos, ByVal FX As Boolean, ByVal Respawn As Boolean) As Integer
 'Crea un NPC del tipo Npcindex
-'Call LogTarea("Sub SpawnNpc")
 
 Dim newpos As WorldPos
 Dim NIndex As Integer
 Dim PosicionValida As Boolean
-
 
 Dim Map As Integer
 Dim X As Integer
@@ -696,8 +664,6 @@ End If
 
 End Sub
 
-
-
 ' NPCs.dat y NPCs-HOSTILES.dat se leen una vez y se consultan en memoria: al
 ' arrancar se crean miles de criaturas. Si el archivo cambia, se vuelve a leer.
 Public Function DatosNpc(ByVal Archivo As String) As clsLeerInis
@@ -726,7 +692,6 @@ If NpcNumber > 499 Then
 Else
         npcfile = DatPath & "NPCs.dat"
 End If
-
 
 Set Dat = DatosNpc(npcfile)
 
@@ -765,14 +730,12 @@ Npclist(NpcIndex).Veneno = val(Dat.DarValor("NPC" & NpcNumber, "Veneno"))
 
 Npclist(NpcIndex).Flags.Domable = val(Dat.DarValor("NPC" & NpcNumber, "Domable"))
 
-
 Npclist(NpcIndex).GiveGLD = val(Dat.DarValor("NPC" & NpcNumber, "GiveGLD"))
 
 Npclist(NpcIndex).PoderAtaque = val(Dat.DarValor("NPC" & NpcNumber, "PoderAtaque"))
 Npclist(NpcIndex).PoderEvasion = val(Dat.DarValor("NPC" & NpcNumber, "PoderEvasion"))
 
 Npclist(NpcIndex).InvReSpawn = val(Dat.DarValor("NPC" & NpcNumber, "InvReSpawn"))
-
 
 Npclist(NpcIndex).Stats.MaxHP = val(Dat.DarValor("NPC" & NpcNumber, "MaxHP"))
 Npclist(NpcIndex).Stats.MinHP = val(Dat.DarValor("NPC" & NpcNumber, "MinHP"))
@@ -781,7 +744,6 @@ Npclist(NpcIndex).Stats.MinHIT = val(Dat.DarValor("NPC" & NpcNumber, "MinHIT"))
 Npclist(NpcIndex).Stats.Def = val(Dat.DarValor("NPC" & NpcNumber, "DEF"))
 Npclist(NpcIndex).Stats.Alineacion = val(Dat.DarValor("NPC" & NpcNumber, "Alineacion"))
 Npclist(NpcIndex).Stats.ImpactRate = val(Dat.DarValor("NPC" & NpcNumber, "ImpactRate"))
-
 
 Dim LoopC As Integer
 Dim ln As String
@@ -798,7 +760,6 @@ For LoopC = 1 To Npclist(NpcIndex).Flags.LanzaSpells
     Npclist(NpcIndex).Spells(LoopC) = val(Dat.DarValor("NPC" & NpcNumber, "Sp" & LoopC))
 Next LoopC
 
-
 If Npclist(NpcIndex).NPCtype = NPCTYPE_ENTRENADOR Then
     Npclist(NpcIndex).NroCriaturas = val(Dat.DarValor("NPC" & NpcNumber, "NroCriaturas"))
     ReDim Npclist(NpcIndex).Criaturas(1 To Npclist(NpcIndex).NroCriaturas) As tCriaturasEntrenador
@@ -807,7 +768,6 @@ If Npclist(NpcIndex).NPCtype = NPCTYPE_ENTRENADOR Then
         Npclist(NpcIndex).Criaturas(LoopC).NpcName = Dat.DarValor("NPC" & NpcNumber, "CN" & LoopC)
     Next LoopC
 End If
-
 
 Npclist(NpcIndex).Inflacion = val(Dat.DarValor("NPC" & NpcNumber, "Inflacion"))
 
@@ -824,7 +784,6 @@ Npclist(NpcIndex).Flags.BackUp = val(Dat.DarValor("NPC" & NpcNumber, "BackUp"))
 Npclist(NpcIndex).Flags.RespawnOrigPos = val(Dat.DarValor("NPC" & NpcNumber, "OrigPos"))
 Npclist(NpcIndex).Flags.AfectaParalisis = val(Dat.DarValor("NPC" & NpcNumber, "AfectaParalisis"))
 Npclist(NpcIndex).Flags.GolpeExacto = val(Dat.DarValor("NPC" & NpcNumber, "GolpeExacto"))
-
 
 Npclist(NpcIndex).Flags.Snd1 = val(Dat.DarValor("NPC" & NpcNumber, "Snd1"))
 Npclist(NpcIndex).Flags.Snd2 = val(Dat.DarValor("NPC" & NpcNumber, "Snd2"))
@@ -854,7 +813,6 @@ Npclist(NpcIndex).TipoItems = val(Dat.DarValor("NPC" & NpcNumber, "TipoItems"))
 If NpcIndex > LastNPC Then LastNPC = NpcIndex
 NumNPCs = NumNPCs + 1
 
-
 'Devuelve el nuevo Indice
 OpenNPC = NpcIndex
 
@@ -869,7 +827,6 @@ Sub EnviarListaCriaturas(ByVal UserIndex As Integer, ByVal NpcIndex)
   SD = "LSTCRI" & SD
   Call SendData(ToIndex, UserIndex, 0, SD)
 End Sub
-
 
 Sub DoFollow(ByVal NpcIndex As Integer, ByVal UserName As String)
 
@@ -896,4 +853,3 @@ Sub FollowAmo(ByVal NpcIndex As Integer)
   Npclist(NpcIndex).TargetNpc = 0
 
 End Sub
-

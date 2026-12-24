@@ -29,7 +29,6 @@ Attribute VB_Name = "ModFacciones"
 'Código Postal 1900
 'Pablo Ignacio Márquez
 
-
 Option Explicit
 
 Public ArmaduraPaladinImperial As Integer  '[Neptuno]
@@ -51,7 +50,6 @@ Public TunicaMagoCaosMujer As Integer '[Neptuno]
 
 Public Const ExpAlUnirse = 100000 '[Neptuno]
 Public Const ExpX100 = 100000 '[Neptuno]
-
 
 Public Sub EnlistarArmadaReal(ByVal UserIndex As Integer)
 
@@ -138,7 +136,6 @@ If UserList(UserIndex).Faccion.RecibioExpInicialReal = 0 Then
     UserList(UserIndex).Faccion.RecibioExpInicialReal = 1
     Call CheckUserLevel(UserIndex)
 End If
-
 
 Call LogEjercitoReal(UserList(UserIndex).Name)
 
@@ -348,7 +345,6 @@ If UserList(UserIndex).Faccion.RecibioExpInicialCaos = 0 Then
     Call CheckUserLevel(UserIndex)
 End If
 
-
 Call LogEjercitoCaos(UserList(UserIndex).Name)
 
 End Sub
@@ -426,7 +422,6 @@ Else
 End If
 '[Efestos]
 
-
 End Sub
 '[efestos]
 Public Sub SubirJerarquiaCaos(ByVal UserIndex As Integer)
@@ -439,10 +434,6 @@ Call CheckUserLevel(UserIndex)
 
 End Sub
 '[efestos]
-Public Sub ExpulsarCaos(ByVal UserIndex As Integer)
-UserList(UserIndex).Faccion.FuerzasCaos = 0
-Call SendData(ToIndex, UserIndex, 0, "||Has sido expulsado del ejercito del caos!!!." & FONTTYPE_FIGHT)
-End Sub
 
 Public Function TituloCaos(ByVal UserIndex As Integer) As String
 Select Case UserList(UserIndex).Faccion.RecompensasCaos
@@ -468,6 +459,4 @@ Select Case UserList(UserIndex).Faccion.RecompensasCaos
         TituloCaos = "Alma del demonio"
 End Select
 
-
 End Function
-

@@ -72,4 +72,3 @@ Public Function AppHook(ByVal idHook As Long, ByVal wParam As Long, ByVal lParam
     End Select
     AppHook = CallNextHookEx(hHook, idHook, wParam, ByVal lParam)
 End Function
-

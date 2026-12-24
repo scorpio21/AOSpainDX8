@@ -12,12 +12,9 @@ Option Explicit
 'consiguen el mismo efecto saliendo y volviendo a entrar
 'en el juego.
 '3) Agregué el MOTD, el servidor levanta el mensaje del archivo
-'motd.ini del directorio dat del servidor, les envia el motd
 'a los usuarios cuando entran al juego.
 
 '12-2-2003
 '---------
 '1) Limité a tres la máxima cantidad de mascotas
 '2) A los newbies se les caen los objetos no newbies
-
-

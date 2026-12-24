@@ -29,7 +29,6 @@ Attribute VB_Name = "General"
 'Cï¿½digo Postal 1900
 'Pablo Ignacio Márquez
 
-
 Option Explicit
 
 Sub DarCuerpoDesnudo(ByVal UserIndex As Integer)
@@ -85,23 +84,17 @@ Select Case UCase$(UserList(UserIndex).Raza)
                      UserList(UserIndex).Char.Body = 39
       End Select
 
-
-    
 End Select
 
 UserList(UserIndex).Flags.Desnudo = 1
 
 End Sub
 
-
 Sub Bloquear(ByVal sndRoute As Byte, ByVal sndIndex As Integer, ByVal sndMap As Integer, Map As Integer, ByVal X As Integer, ByVal Y As Integer, b As Byte)
-'b=1 bloquea el tile en (x,y)
-'b=0 desbloquea el tile indicado
 
 Call SendData(sndRoute, sndIndex, sndMap, "BQ" & X & "," & Y & "," & b)
 
 End Sub
-
 
 Function HayAgua(Map As Integer, X As Integer, Y As Integer) As Boolean
 
@@ -119,9 +112,6 @@ End If
 
 End Function
 
-
-
-
 Sub LimpiarMundo()
 
 On Error Resume Next
@@ -135,8 +125,6 @@ For i = 1 To TrashCollector.Count
     Call TrashCollector.Remove(1)
     Set d = Nothing
 Next i
-
-
 
 End Sub
 
@@ -165,12 +153,8 @@ Obj.Listen
 
 End Sub
 
-
-
-
 Sub Main()
 On Error Resume Next
-
 
 Call LoadMotd
 
@@ -182,20 +166,14 @@ Prision.Y = 47
 Libertad.X = 75
 Libertad.Y = 65
 
-
 LastBackup = Format(Now, "Short Time")
 Minutos = Format(Now, "Short Time")
-
-
 
 ReDim Npclist(1 To MAXNPCS) As npc 'NPCS
 ReDim CharList(1 To MAXCHARS) As Integer
 
-
 IniPath = App.Path & "\"
 DatPath = App.Path & "\Dat\"
-
-
 
 LevelSkill(1).LevelValue = 3
 LevelSkill(2).LevelValue = 5
@@ -248,7 +226,6 @@ LevelSkill(48).LevelValue = 100
 LevelSkill(49).LevelValue = 100
 LevelSkill(50).LevelValue = 100
 
-
 ReDim ListaRazas(1 To NUMRAZAS) As String
 ListaRazas(1) = "Humano"
 ListaRazas(2) = "Elfo"
@@ -279,13 +256,7 @@ ListaClases(16) = "Pirata"
 ListaClases(17) = "Gladiador" 'Neptuno
 ListaClases(18) = "Arquero" 'Neptuno
 ListaClases(19) = "Chaman" 'Neptuno
-'ListaClases(20) = "Wilord" 'Neptuno
 ListaClases(21) = "Aldeano" 'Neptuno
-'ListaClases(22) = "Sastre" 'Neptuno
-'ListaClases(22) = "Cocinero" 'Neptuno
-'ListaClases(22) = "Camarero" 'Neptuno
-
-
 
 ReDim SkillsNames(1 To NUMSKILLS) As String
 
@@ -312,7 +283,6 @@ SkillsNames(20) = "Wresterling"
 SkillsNames(21) = "Navegacion"
 SkillsNames(22) = "Resistencia Magica" '[Efestos]
 
-
 ReDim UserSkills(1 To NUMSKILLS) As Integer
 
 ReDim UserAtributos(1 To NUMATRIBUTOS) As Integer
@@ -323,10 +293,7 @@ AtributosNames(3) = "Inteligencia"
 AtributosNames(4) = "Carisma"
 AtributosNames(5) = "Constitucion"
 
-
 frmCargando.Show
-
-
 
 Call PlayWaveAPI(App.Path & "\wav\harp3.wav")
 
@@ -348,7 +315,6 @@ frmCargando.Label1(2).Caption = "Iniciando Arrays..."
 
 Call LoadGuildsDB
 
-
 Call CargarSpawnList
 Call CargarForbidenWords
 'ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½ CARGAMOS DATOS DESDE ARCHIVOS ï¿½??ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½
@@ -361,7 +327,6 @@ Call LoadOBJData
     
 frmCargando.Label1(2).Caption = "Cargando Hechizos.Dat"
 Call CargarHechizos
-    
     
 Call LoadArmasHerreria
 Call LoadArmadurasHerreria
@@ -379,6 +344,8 @@ End If
 
 ' Mundo continuo: que mapa hay al otro lado de cada borde (sin el archivo, como siempre)
 Call CargarVecinos(DatPath & "vecinos.ini", NumMaps)
+' despues de los mapas: necesita NumMaps
+Call CargarVales(DatPath & "Vales.dat")
 
 'ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½
 
@@ -391,9 +358,6 @@ Next LoopC
 
 frmMain.AutoSave.Enabled = True
 
-
-
-
 'ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½
 'Configuracion de los sockets
 frmCargando.Label1(2).Caption = "Configurando Sockets"
@@ -405,19 +369,12 @@ frmMain.Socket2(0).Binary = False
 frmMain.Socket2(0).Blocking = False
 frmMain.Socket2(0).BufferSize = 2048
 
-
-
 Call ConfigListeningSocket(frmMain.Socket1, puerto)
-
 
 If frmMain.Visible Then frmMain.txStatus.Caption = "Escuchando conexiones entrantes ..."
 'ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½?ï¿½
 
-
-
-
 Unload frmCargando
-
 
 'Log
 Dim n As Integer
@@ -433,14 +390,7 @@ Else
     Call frmMain.InitMain(0)
 End If
 
-'ResetThread.CreateNewThread AddressOf ThreadResetActions, tpNormal
-
-'Call MainThread
-
-
 End Sub
-
-
 
 Function FileExist(file As String, FileType As VbFileAttribute) As Boolean
 
@@ -503,7 +453,6 @@ frmMain.CantUsuarios.Caption = "Users Online: " & NumUsers + especial
 
 End Sub
 
-
 Public Sub LogCriticEvent(Desc As String)
 On Error GoTo errhandler
 
@@ -549,7 +498,6 @@ errhandler:
 
 End Sub
 
-
 Public Sub LogError(Desc As String)
 On Error GoTo errhandler
 
@@ -562,37 +510,6 @@ Close #nfile
 Exit Sub
 
 errhandler:
-
-End Sub
-
-Public Sub LogStatic(Desc As String)
-On Error GoTo errhandler
-
-Dim nfile As Integer
-nfile = FreeFile ' obtenemos un canal
-Open App.Path & "\logs\Stats.log" For Append Shared As #nfile
-Print #nfile, Date & " " & Time & " " & Desc
-Close #nfile
-
-Exit Sub
-
-errhandler:
-
-End Sub
-
-Public Sub LogTarea(Desc As String)
-On Error GoTo errhandler
-
-Dim nfile As Integer
-nfile = FreeFile(1) ' obtenemos un canal
-Open App.Path & "\logs\haciendo.log" For Append Shared As #nfile
-Print #nfile, Date & " " & Time & " " & Desc
-Close #nfile
-
-Exit Sub
-
-errhandler:
-
 
 End Sub
 
@@ -627,7 +544,6 @@ Print #nfile, "<max_user>" & DayStats.MaxUsuarios & "</max_user>"
 Print #nfile, "</ao>"
 Print #nfile, "</stats>"
 
-
 Close #nfile
 
 Exit Sub
@@ -635,7 +551,6 @@ Exit Sub
 errhandler:
 
 End Sub
-
 
 Public Sub LogAsesinato(texto As String)
 On Error GoTo errhandler
@@ -668,7 +583,6 @@ Exit Sub
 
 errhandler:
 
-
 End Sub
 Public Sub LogHackAttemp(texto As String)
 On Error GoTo errhandler
@@ -687,26 +601,9 @@ errhandler:
 
 End Sub
 
-Public Sub LogCriticalHackAttemp(texto As String)
-On Error GoTo errhandler
-
-Dim nfile As Integer
-nfile = FreeFile ' obtenemos un canal
-Open App.Path & "\logs\CriticalHackAttemps.log" For Append Shared As #nfile
-Print #nfile, "----------------------------------------------------------"
-Print #nfile, Date & " " & Time & " " & texto
-Print #nfile, "----------------------------------------------------------"
-Close #nfile
-
-Exit Sub
-
-errhandler:
-
-End Sub
 Function ValidInputNP(ByVal cad As String) As Boolean
 Dim Arg As String
 Dim i As Integer
-
 
 For i = 1 To 33
 
@@ -720,9 +617,7 @@ ValidInputNP = True
 
 End Function
 
-
 Sub Restart()
-
 
 'Se asegura de que los sockets estan cerrados e ignora cualquier err
 On Error Resume Next
@@ -741,7 +636,6 @@ For LoopC = 1 To MaxUsers
     Call CloseSocket(LoopC)
 Next
   
-
 LastUser = 0
 NumUsers = 0
 
@@ -754,7 +648,6 @@ Call LoadOBJData
 Call LoadMapData
 
 Call CargarHechizos
-
 
 '*****************Setup socket
 frmMain.Socket1.AddressFamily = AF_INET
@@ -791,9 +684,7 @@ Else
     Call frmMain.InitMain(0)
 End If
 
-  
 End Sub
-
 
 ' Minutos del dia en el mundo, de 0 a 1439. Sale del reloj del equipo, asi que no se
 ' pierde al reiniciar el servidor. Con HorasPorDia=24 coincide con la hora real.
@@ -834,7 +725,6 @@ End Function
 Public Sub EfectoLluvia(ByVal UserIndex As Integer)
 On Error GoTo errhandler
 
-
 If UserList(UserIndex).Flags.UserLogged Then
     If Intemperie(UserIndex) Then
                 Dim modifi As Long
@@ -849,7 +739,6 @@ Exit Sub
 errhandler:
  LogError ("Error en EfectoLluvia")
 End Sub
-
 
 Public Sub TiempoInvocacion(ByVal UserIndex As Integer)
 Dim i As Integer
@@ -892,7 +781,6 @@ End If
 
 End Sub
 
-
 Public Sub EfectoInvisibilidad(ByVal UserIndex As Integer)
 
 If UserList(UserIndex).Counters.Invisibilidad < IntervaloInvisible Then
@@ -905,7 +793,6 @@ Else
 End If
             
 End Sub
-
 
 Public Sub EfectoParalisisNpc(ByVal NpcIndex As Integer)
 
@@ -932,9 +819,7 @@ Else
     
 End If
 
-
 End Sub
-
 
 Public Sub EfectoParalisisUser(ByVal UserIndex As Integer)
 
@@ -942,7 +827,6 @@ If UserList(UserIndex).Counters.Paralisis > 0 Then
     UserList(UserIndex).Counters.Paralisis = UserList(UserIndex).Counters.Paralisis - 1
 Else
     UserList(UserIndex).Flags.Paralizado = 0
-    'UserList(UserIndex).Flags.AdministrativeParalisis = 0
     Call SendData(ToIndex, UserIndex, 0, "PARADOK")
 End If
 
@@ -953,7 +837,6 @@ If MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(User
    MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).trigger = 2 And _
    MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).trigger = 4 Then Exit Sub
        
-      
 Dim massta As Integer
 If UserList(UserIndex).Stats.MinSta < UserList(UserIndex).Stats.MaxSta Then
    If UserList(UserIndex).Counters.STACounter < Intervalo Then
@@ -1046,7 +929,6 @@ If MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(User
    MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).trigger = 2 And _
    MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).trigger = 4 Then Exit Sub
        
-
 Dim mashit As Integer
 'con el paso del tiempo va sanando....pero muy lentamente ;-)
 If UserList(UserIndex).Stats.MinHP < UserList(UserIndex).Stats.MaxHP Then
@@ -1064,7 +946,3 @@ If UserList(UserIndex).Stats.MinHP < UserList(UserIndex).Stats.MaxHP Then
 End If
 
 End Sub
-
-
-
-

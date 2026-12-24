@@ -40,7 +40,6 @@ Public Sub CargarSpawnList()
         SpawnList(LoopC).NpcName = GetVar(App.Path & "\Dat\Invokar.dat", "LIST", "NN" & LoopC)
     Next LoopC
 
-
 End Sub
 
 Function EsDios(ByVal Name As String) As Boolean
@@ -174,7 +173,6 @@ For Hechizo = 1 To NumeroHechizos
     Hechizos(Hechizo).MinCarisma = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "MinCA"))
     Hechizos(Hechizo).MaxCarisma = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "MaxCA"))
     
-    
     Hechizos(Hechizo).Invisibilidad = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Invisibilidad"))
     Hechizos(Hechizo).Paraliza = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Paraliza"))
     Hechizos(Hechizo).RemoverParalisis = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "RemoverParalisis"))
@@ -192,7 +190,6 @@ For Hechizo = 1 To NumeroHechizos
     Hechizos(Hechizo).Invoca = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Invoca"))
     Hechizos(Hechizo).NumNpc = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "NumNpc"))
     Hechizos(Hechizo).Cant = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Cant"))
-    
     
     Hechizos(Hechizo).Materializa = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "Materializa"))
     Hechizos(Hechizo).ItemIndex = val(GetVar(DatPath & "hechizos.dat", "Hechizo" & Hechizo, "ItemIndex"))
@@ -221,9 +218,7 @@ Next i
 End Sub
 
 Public Sub DoBackUp()
-'Call LogTarea("Sub DoBackUp")
 haciendoBK = True
-
 
 Call SendData(ToAll, 0, 0, "BKW")
 
@@ -244,10 +239,7 @@ Print #nfile, Date & " " & Time
 Close #nfile
 End Sub
 
-
 Public Sub SaveMapData(ByVal n As Integer)
-
-'Call LogTarea("Sub SaveMapData N:" & n)
 
 Dim LoopC As Integer
 Dim TempInt As Integer
@@ -324,10 +316,6 @@ For Y = YMinMapSize To YMaxMapSize
                 MapData(n, X, Y).OBJInfo.ObjIndex = 0
                 MapData(n, X, Y).OBJInfo.Amount = 0
             End If
-'            If ObjData(MapData(n, X, Y).OBJInfo.ObjIndex).ObjType = OBJTYPE_MANCHAS Then
-'                MapData(n, X, Y).OBJInfo.ObjIndex = 0
-'                MapData(n, X, Y).OBJInfo.Amount = 0
-'            End If
         End If
         
         Put #2, , MapData(n, X, Y).OBJInfo.ObjIndex
@@ -377,7 +365,6 @@ For lc = 1 To n
     ArmasHerrero(lc) = val(GetVar(DatPath & "ArmasHerrero.dat", "Arma" & lc, "Index"))
 Next lc
 
-
 End Sub
 
 Sub LoadArmadurasHerreria()
@@ -424,8 +411,6 @@ Sub LoadOBJData()
 '
 '###################################################
 
-'Call LogTarea("Sub LoadOBJData")
-
 On Error GoTo errhandler
 
 If frmMain.Visible Then frmMain.txStatus.Caption = "Cargando base de datos de los objetos."
@@ -445,7 +430,6 @@ frmCargando.cargar.Min = 0
 frmCargando.cargar.max = NumObjDatas
 frmCargando.cargar.Value = 0
 
-
 ReDim Preserve ObjData(1 To NumObjDatas) As ObjData
   
 'Llena la lista
@@ -454,12 +438,7 @@ For Object = 1 To NumObjDatas
     ObjData(Object).Name = Leer.DarValor("OBJ" & Object, "Name")
     ObjData(Object).Caos = val(Leer.DarValor("OBJ" & Object, "Caos"))
     ObjData(Object).Real = val(Leer.DarValor("OBJ" & Object, "Real"))
-    'ObjData(Object).templ = val(Leer.DarValor("OBJ" & Object, "Templ"))
-    'ObjData(Object).Nemes = val(Leer.DarValor("OBJ" & Object, "Nemes"))
-    'ObjData(Object).Cae = val(Leer.DarValor("OBJ" & Object, "Cae"))
 
-    
-    
     ObjData(Object).GrhIndex = val(Leer.DarValor("OBJ" & Object, "GrhIndex"))
     
     ObjData(Object).ObjType = val(Leer.DarValor("OBJ" & Object, "ObjType"))
@@ -473,11 +452,7 @@ For Object = 1 To NumObjDatas
         ObjData(Object).LingP = val(Leer.DarValor("OBJ" & Object, "LingP"))
         ObjData(Object).LingO = val(Leer.DarValor("OBJ" & Object, "LingO"))
         ObjData(Object).SkHerreria = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
-        'ObjData(Object).Drena = val(Leer.DarValor("OBJ" & Object, "Drena"))
         '[Helios:6]
-        'ObjData(Object).SkHerreriaMagica = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
-        'ObjData(Object).Gemas = val(Leer.DarValor("OBJ" & Object, "Gemas"))
-        'ObjData(Object).Diamantes = val(Leer.DarValor("OBJ" & Object, "Diamantes"))
         '[\END]
     End If
     
@@ -488,41 +463,20 @@ For Object = 1 To NumObjDatas
         ObjData(Object).LingO = val(Leer.DarValor("OBJ" & Object, "LingO"))
         ObjData(Object).SkHerreria = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
         '[Helios:6]
-'        ObjData(Object).SkHerreriaMagica = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
-'        ObjData(Object).Gemas = val(Leer.DarValor("OBJ" & Object, "Gemas"))
-'        ObjData(Object).Diamantes = val(Leer.DarValor("OBJ" & Object, "Diamantes"))
         '[\END]
     End If
      '[GAU]
-'    If ObjData(Object).SubTipo = OBJTYPE_BOTA Then
-'        ObjData(Object).Botas = val(Leer.DarValor("OBJ" & Object, "Anim"))
-'        ObjData(Object).LingH = val(Leer.DarValor("OBJ" & Object, "LingH"))
-'        ObjData(Object).LingP = val(Leer.DarValor("OBJ" & Object, "LingP"))
-'        ObjData(Object).LingO = val(Leer.DarValor("OBJ" & Object, "LingO"))
-'        ObjData(Object).SkHerreria = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
-'    End If
     '[GAU]
     ObjData(Object).Ropaje = val(Leer.DarValor("OBJ" & Object, "NumRopaje"))
     ObjData(Object).HechizoIndex = val(Leer.DarValor("OBJ" & Object, "HechizoIndex"))
     'Helios
     'amuletos
-    'If ObjData(Object).ObjType = OBJTYPE_AMULETOS Then
-    '    ObjData(Object).TipoAmuleto = val(Leer.DarValor("OBJ" & Object, "Tipoamuleto"))
-    'End If
     
     'anillos
-   ' If ObjData(Object).ObjType = OBJTYPE_ANILLO Then
-   '     ObjData(Object).TipoAnillo = val(Leer.DarValor("OBJ" & Object, "Tipoanillo"))
-    'End If
     'Helios
     If ObjData(Object).ObjType = OBJTYPE_WEAPON Then
             ObjData(Object).WeaponAnim = val(Leer.DarValor("OBJ" & Object, "Anim"))
             ObjData(Object).Apuñala = val(Leer.DarValor("OBJ" & Object, "Apuñala"))
-'            ObjData(Object).Paraliza = val(Leer.DarValor("OBJ" & Object, "Paraliza")) 'Helios
-'            ObjData(Object).Ceguera = val(Leer.DarValor("OBJ" & Object, "Ceguera")) 'Helios
-'            ObjData(Object).Estupidez = val(Leer.DarValor("OBJ" & Object, "Estupidez")) 'Helios
-'            ObjData(Object).Vida = val(Leer.DarValor("OBJ" & Object, "Vida")) 'Helios
-'            ObjData(Object).Mana = val(Leer.DarValor("OBJ" & Object, "Mana")) 'Helios
             ObjData(Object).Envenena = val(Leer.DarValor("OBJ" & Object, "Envenena"))
             ObjData(Object).MaxHIT = val(Leer.DarValor("OBJ" & Object, "MaxHIT"))
             ObjData(Object).MinHIT = val(Leer.DarValor("OBJ" & Object, "MinHIT"))
@@ -531,17 +485,10 @@ For Object = 1 To NumObjDatas
             ObjData(Object).LingO = val(Leer.DarValor("OBJ" & Object, "LingO"))
             ObjData(Object).Real = val(Leer.DarValor("OBJ" & Object, "Real"))
             ObjData(Object).Caos = val(Leer.DarValor("OBJ" & Object, "Caos"))
-'            ObjData(Object).templ = val(Leer.DarValor("OBJ" & Object, "Templ"))
-'            ObjData(Object).Nemes = val(Leer.DarValor("OBJ" & Object, "Nemes"))
             ObjData(Object).SkHerreria = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
             ObjData(Object).proyectil = val(Leer.DarValor("OBJ" & Object, "Proyectil"))
             ObjData(Object).Municion = val(Leer.DarValor("OBJ" & Object, "Municiones"))
-'            ObjData(Object).TipoProyectil = val(Leer.DarValor("OBJ" & Object, "TipoProyectil"))
-'            ObjData(Object).DosManos = val(Leer.DarValor("OBJ" & Object, "DosManos"))
             '[Helios:6]
-'            ObjData(Object).SkHerreriaMagica = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
-'            ObjData(Object).Gemas = val(Leer.DarValor("OBJ" & Object, "Gemas"))
-'            ObjData(Object).Diamantes = val(Leer.DarValor("OBJ" & Object, "Diamantes"))
             '[\END]
     End If
     
@@ -552,16 +499,11 @@ For Object = 1 To NumObjDatas
             ObjData(Object).SkHerreria = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
             ObjData(Object).Real = val(Leer.DarValor("OBJ" & Object, "Real"))
             ObjData(Object).Caos = val(Leer.DarValor("OBJ" & Object, "Caos"))
-'            ObjData(Object).templ = val(Leer.DarValor("OBJ" & Object, "Templ"))
-'            ObjData(Object).Nemes = val(Leer.DarValor("OBJ" & Object, "Nemes"))
             'Defensa magica
             ObjData(Object).MinDef = val(Leer.DarValor("OBJ" & Object, "MINDEF"))
             ObjData(Object).MaxDef = val(Leer.DarValor("OBJ" & Object, "MAXDEF"))
             ObjData(Object).Resistencia = val(Leer.DarValor("OBJ" & Object, "Resistencia"))
             '[Helios:6]
-'            ObjData(Object).SkHerreriaMagica = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
-'            ObjData(Object).Gemas = val(Leer.DarValor("OBJ" & Object, "Gemas"))
-'            ObjData(Object).Diamantes = val(Leer.DarValor("OBJ" & Object, "Diamantes"))
             '[\END]
     End If
     If ObjData(Object).ObjType = OBJTYPE_HERRAMIENTAS Then
@@ -570,9 +512,6 @@ For Object = 1 To NumObjDatas
             ObjData(Object).LingO = val(Leer.DarValor("OBJ" & Object, "LingO"))
             ObjData(Object).SkHerreria = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
             '[Helios:6]
-'            ObjData(Object).SkHerreriaMagica = val(Leer.DarValor("OBJ" & Object, "SkHerreria"))
-'            ObjData(Object).Gemas = val(Leer.DarValor("OBJ" & Object, "Gemas"))
-'            ObjData(Object).Diamantes = val(Leer.DarValor("OBJ" & Object, "Diamantes"))
             '[\END]
     
     End If
@@ -595,31 +534,21 @@ For Object = 1 To NumObjDatas
     ObjData(Object).MaxHP = val(Leer.DarValor("OBJ" & Object, "MaxHP"))
     ObjData(Object).MinHP = val(Leer.DarValor("OBJ" & Object, "MinHP"))
   
-    
     ObjData(Object).Mujer = val(Leer.DarValor("OBJ" & Object, "Mujer"))
     ObjData(Object).Hombre = val(Leer.DarValor("OBJ" & Object, "Hombre"))
     
     ObjData(Object).MinHam = val(Leer.DarValor("OBJ" & Object, "MinHam"))
     ObjData(Object).MinSed = val(Leer.DarValor("OBJ" & Object, "MinAgu"))
     
-    
     ObjData(Object).MinDef = val(Leer.DarValor("OBJ" & Object, "MINDEF"))
     ObjData(Object).MaxDef = val(Leer.DarValor("OBJ" & Object, "MAXDEF"))
-    
-'    ObjData(Object).Vendible = val(Leer.DarValor("OBJ" & Object, "Vendible")) 'Helios
     
     ObjData(Object).Respawn = val(Leer.DarValor("OBJ" & Object, "ReSpawn"))
     
     ObjData(Object).RazaEnana = val(Leer.DarValor("OBJ" & Object, "RazaEnana"))
-'    ObjData(Object).razaelfa = val(Leer.DarValor("OBJ" & Object, "RazaElfa"))
-'    ObjData(Object).razavampiro = val(Leer.DarValor("OBJ" & Object, "Razavampiro"))
-'    ObjData(Object).claseasesino = val(Leer.DarValor("OBJ" & Object, "Claseasesino"))
-'    ObjData(Object).razahumana = val(Leer.DarValor("OBJ" & Object, "Razahumana"))
-    'ObjData(Object).RazaHobbit = val(Leer.DarValor("OBJ" & Object, "Razahobbit"))
     
     ObjData(Object).Valor = val(Leer.DarValor("OBJ" & Object, "Valor"))
     '[Helios6]Objetos especiales
-'    ObjData(Object).objetoespecial = val(Leer.DarValor("OBJ" & Object, "objetoespecial"))
     '[/END]
     ObjData(Object).Crucial = val(Leer.DarValor("OBJ" & Object, "Crucial"))
     
@@ -629,13 +558,11 @@ For Object = 1 To NumObjDatas
             ObjData(Object).Clave = val(Leer.DarValor("OBJ" & Object, "Clave"))
     End If
     
-    
     If ObjData(Object).ObjType = OBJTYPE_PUERTAS Or ObjData(Object).ObjType = OBJTYPE_BOTELLAVACIA Or ObjData(Object).ObjType = OBJTYPE_BOTELLALLENA Then
         ObjData(Object).IndexAbierta = val(Leer.DarValor("OBJ" & Object, "IndexAbierta"))
         ObjData(Object).IndexCerrada = val(Leer.DarValor("OBJ" & Object, "IndexCerrada"))
         ObjData(Object).IndexCerradaLlave = val(Leer.DarValor("OBJ" & Object, "IndexCerradaLlave"))
     End If
-    
     
     'Puertas y llaves
     ObjData(Object).Clave = val(Leer.DarValor("OBJ" & Object, "Clave"))
@@ -645,7 +572,6 @@ For Object = 1 To NumObjDatas
     
     ObjData(Object).Agarrable = val(Leer.DarValor("OBJ" & Object, "Agarrable"))
     ObjData(Object).ForoID = Leer.DarValor("OBJ" & Object, "ID")
-    
     
     Dim i As Integer
     For i = 1 To NUMCLASES
@@ -662,26 +588,10 @@ For Object = 1 To NumObjDatas
         ObjData(Object).DuracionEfecto = val(Leer.DarValor("OBJ" & Object, "DuracionEfecto"))
     End If
     
-'    ObjData(Object).SkSastreria = val(Leer.DarValor("OBJ" & Object, "SkSastreria"))
     ObjData(Object).SkCarpinteria = val(Leer.DarValor("OBJ" & Object, "SkCarpinteria"))
-'    ObjData(Object).SkHechizeria = val(Leer.DarValor("OBJ" & Object, "SkHechizeria"))
     
     If ObjData(Object).SkCarpinteria > 0 Then _
         ObjData(Object).Madera = val(Leer.DarValor("OBJ" & Object, "Madera"))
-    
-'    If ObjData(Object).SkSastreria > 0 Then
-'        ObjData(Object).Lana = val(Leer.DarValor("OBJ" & Object, "Lana"))
-'        ObjData(Object).Lobos = val(Leer.DarValor("OBJ" & Object, "Lobos"))
-'        ObjData(Object).Osos = val(Leer.DarValor("OBJ" & Object, "Osos"))
-'        ObjData(Object).Tigre = val(Leer.DarValor("OBJ" & Object, "Tigre")) '[Helios]
-'        ObjData(Object).OsoPolar = val(Leer.DarValor("OBJ" & Object, "OsoPolar")) '[Helios]
-'        ObjData(Object).Vaca = val(Leer.DarValor("OBJ" & Object, "Vaca")) '[Helios]
-'        ObjData(Object).Jabali = val(Leer.DarValor("OBJ" & Object, "Jabali")) '[Helios]
-        'ObjData(Object).LoboPolar = val(Leer.DarValor("OBJ" & Object, "LoboPolar")) '[Helios]
-'    End If
-    
-'    If ObjData(Object).SkHechizeria > 0 Then _
-'        ObjData(Object).ObjHierba = val(Leer.DarValor("OBJ" & Object, "ObjHierba"))
     
     '[Helios]
       If ObjData(Object).ObjType = OBJTYPE_BARCOS Then
@@ -695,23 +605,11 @@ For Object = 1 To NumObjDatas
             ObjData(Object).MinHIT = val(Leer.DarValor("OBJ" & Object, "MinHIT"))
             ObjData(Object).Caos = val(Leer.DarValor("OBJ" & Object, "Caos"))
             ObjData(Object).Real = val(Leer.DarValor("OBJ" & Object, "Real"))
-'            ObjData(Object).templ = val(Leer.DarValor("OBJ" & Object, "Templ"))
-'            ObjData(Object).Nemes = val(Leer.DarValor("OBJ" & Object, "Nemes"))
     End If
 '[Helios]
-    'If ObjData(Object).ObjType = OBJTYPE_BARCOS Then
-     '       ObjData(Object).MaxHIT = val(Leer.DarValor("OBJ" & Object, "MaxHIT"))
-     '       ObjData(Object).MinHIT = val(Leer.DarValor("OBJ" & Object, "MinHIT"))
-      '      ObjData(Object).Real = val(Leer.DarValor("OBJ" & Object, "Real"))
-      '      ObjData(Object).Caos = val(Leer.DarValor("OBJ" & Object, "Caos"))
-   ' End If
-'    If ObjData(Object).ObjType = OBJTYPE_PASES Then
-'            ObjData(Object).Zona = val(Leer.DarValor("OBJ" & Object, "Zona"))
-'    End If
     If ObjData(Object).ObjType = OBJTYPE_FLECHAS Then
             ObjData(Object).MaxHIT = val(Leer.DarValor("OBJ" & Object, "MaxHIT"))
             ObjData(Object).MinHIT = val(Leer.DarValor("OBJ" & Object, "MinHIT"))
-'            ObjData(Object).TipoMunicion = val(Leer.DarValor("OBJ" & Object, "TipoMunicion"))
 
     End If
     
@@ -720,7 +618,6 @@ For Object = 1 To NumObjDatas
     
     frmCargando.cargar.Value = frmCargando.cargar.Value + 1
 
-    
     DoEvents
 Next Object
 
@@ -729,12 +626,9 @@ Exit Sub
 errhandler:
     MsgBox "error cargando objetos"
 
-
 End Sub
 
 Sub LoadUserStats(UserIndex As Integer, UserFile As String)
-
-
 
 Dim LoopC As Integer
 
@@ -780,7 +674,6 @@ UserList(UserIndex).Stats.Exp = val(GetVar(UserFile, "STATS", "EXP"))
 UserList(UserIndex).Stats.ELU = val(GetVar(UserFile, "STATS", "ELU"))
 UserList(UserIndex).Stats.ELV = val(GetVar(UserFile, "STATS", "ELV"))
 
-
 UserList(UserIndex).Stats.UsuariosMatados = val(GetVar(UserFile, "MUERTES", "UserMuertes"))
 UserList(UserIndex).Stats.CriminalesMatados = val(GetVar(UserFile, "MUERTES", "CrimMuertes"))
 UserList(UserIndex).Stats.NPCsMuertos = val(GetVar(UserFile, "MUERTES", "NpcsMuertes"))
@@ -798,7 +691,6 @@ UserList(UserIndex).Reputacion.PlebeRep = val(GetVar(UserFile, "REP", "Plebe"))
 UserList(UserIndex).Reputacion.Promedio = val(GetVar(UserFile, "REP", "Promedio"))
 
 End Sub
-
 
 Sub LoadUserAccount(ByVal PJinit As String)
     On Error Resume Next
@@ -844,7 +736,6 @@ End Function
 
 Sub LoadUserInit(UserIndex As Integer, UserFile As String)
 
-
 Dim LoopC As Integer
 Dim ln As String
 Dim ln2 As String
@@ -873,8 +764,6 @@ UserList(UserIndex).Flags.Navegando = val(GetVar(UserFile, "FLAGS", "Navegando")
 '[Efestos]
 UserList(UserIndex).Flags.Cabalgando = val(GetVar(UserFile, "FLAGS", "Cabalgando"))
 
-
-
 UserList(UserIndex).Counters.Pena = val(GetVar(UserFile, "COUNTERS", "Pena"))
 
 UserList(UserIndex).Email = GetVar(UserFile, "CONTACTO", "Email")
@@ -884,7 +773,6 @@ UserList(UserIndex).Clase = GetVar(UserFile, "INIT", "Clase")
 UserList(UserIndex).Raza = GetVar(UserFile, "INIT", "Raza")
 UserList(UserIndex).Hogar = GetVar(UserFile, "INIT", "Hogar")
 UserList(UserIndex).Char.Heading = val(GetVar(UserFile, "INIT", "Heading"))
-
 
 UserList(UserIndex).OrigChar.Head = val(GetVar(UserFile, "INIT", "Head"))
 UserList(UserIndex).OrigChar.Body = val(GetVar(UserFile, "INIT", "Body"))
@@ -903,12 +791,10 @@ Else
         UserList(UserIndex).Char.CascoAnim = NingunCasco
 End If
 
-
 UserList(UserIndex).Desc = GetVar(UserFile, "INIT", "Desc")
 
 UserList(UserIndex).Char.Account = GetVar(UserFile, "CHAR", "Cuenta")
 UserList(UserIndex).Accounted = UserList(UserIndex).Char.Account
-
 
 UserList(UserIndex).Pos.Map = val(ReadField(1, GetVar(UserFile, "INIT", "Position"), 45))
 UserList(UserIndex).Pos.X = val(ReadField(2, GetVar(UserFile, "INIT", "Position"), 45))
@@ -929,7 +815,6 @@ For loopd = 1 To MAX_BANCOINVENTORY_SLOTS
 Next loopd
 '------------------------------------------------------------------------------------
 '[/KEVIN]*****************************************************************************
-
 
 'Lista de objetos
 For LoopC = 1 To MAX_INVENTORY_SLOTS
@@ -1009,10 +894,6 @@ UserList(UserIndex).GuildInfo.GuildName = GetVar(UserFile, "Guild", "GuildName")
 
 End Sub
 
-
-
-
-
 Function GetVar(file As String, Main As String, Var As String) As String
 
 Dim sSpaces As String ' This will hold the input that the program will retrieve
@@ -1022,7 +903,6 @@ szReturn = ""
   
 sSpaces = Space(5000) ' This tells the computer how long the longest string can be
   
-  
 GetPrivateProfileString Main, Var, szReturn, sSpaces, Len(sSpaces), file
   
 GetVar = RTrim(sSpaces)
@@ -1030,8 +910,6 @@ GetVar = Left$(GetVar, Len(GetVar) - 1)
   
 End Function
 Sub CargarBackUp_Nuevo2()
-
-'Call LogTarea("Sub CargarBackUp")
 
 If frmMain.Visible Then frmMain.txStatus.Caption = "Cargando backup."
 
@@ -1049,7 +927,6 @@ Dim c$
     
 On Error GoTo man
 
- 
 NumMaps = val(GetVar(DatPath & "Map.dat", "INIT", "NumMaps"))
 frmCargando.cargar.Min = 0
 frmCargando.cargar.max = NumMaps
@@ -1097,7 +974,6 @@ For Map = 1 To NumMaps
                    
     Get #1, , buffer
     Get #2, , buffer2
-    
     
     idx = 1
     For Y = YMinMapSize To YMaxMapSize
@@ -1157,10 +1033,7 @@ For Map = 1 To NumMaps
     Close #2
     MapInfo(Map).Name = GetVar(c$, "Mapa" & Map, "Name")
     MapInfo(Map).Music = GetVar(c$, "Mapa" & Map, "MusicNum")
-'    MapInfo(Map).MinLevel = val(GetVar(c$, "Mapa" & Map, "MinLevel"))
-'    MapInfo(Map).PuedeMascotas = CByte(val(GetVar(c$, "Mapa" & Map, "PuedeMascotas")))
 
-'    MapInfo(Map).MagiaSinEfecto = val(GetVar(c$, "Mapa" & Map, "MagiaSinEfecto"))
     Dim tmps As String
     tmps = GetVar(c$, "Mapa" & Map, "StartPos")
 If (tmps <> "") Then
@@ -1191,12 +1064,8 @@ man:
     MsgBox ("Error durante la carga de mapas.")
     Call LogError(Date & " " & Err.Description & " " & Err.HelpContext & " " & Err.HelpFile & " " & Err.Source)
 
-  
-
 End Sub
 Sub CargarBackUp()
-
-'Call LogTarea("Sub CargarBackUp")
 
 If frmMain.Visible Then frmMain.txStatus.Caption = "Cargando backup."
 
@@ -1214,7 +1083,6 @@ Dim c$
     
 On Error GoTo man
 
- 
 NumMaps = val(GetVar(DatPath & "Map.dat", "INIT", "NumMaps"))
 frmCargando.cargar.Min = 0
 frmCargando.cargar.max = NumMaps
@@ -1270,7 +1138,6 @@ For Map = 1 To NumMaps
                     Get #1, , MapData(Map, X, Y).trigger
                     Get #1, , TempInt
                     
-                                        
                     '.inf file
                     Get #2, , MapData(Map, X, Y).TileExit.Map
                     Get #2, , MapData(Map, X, Y).TileExit.X
@@ -1305,7 +1172,6 @@ For Map = 1 To NumMaps
                         Npclist(MapData(Map, X, Y).NpcIndex).Pos.X = X
                         Npclist(MapData(Map, X, Y).NpcIndex).Pos.Y = Y
                         
-                        
                         'Si existe el backup lo cargamos
                         If Npclist(MapData(Map, X, Y).NpcIndex).Flags.BackUp = 1 Then
                                 'cargamos el nuevo del backup
@@ -1329,9 +1195,6 @@ For Map = 1 To NumMaps
         Close #2
           MapInfo(Map).Name = GetVar(c$, "Mapa" & Map, "Name")
           MapInfo(Map).Music = GetVar(c$, "Mapa" & Map, "MusicNum")
-'          MapInfo(Map).MinLevel = val(GetVar(c$, "Mapa" & Map, "MinLevel"))
-'          MapInfo(Map).PuedeMascotas = CByte(val(GetVar(c$, "Mapa" & Map, "PuedeMascotas")))
-'          MapInfo(Map).MagiaSinEfecto = val(GetVar(c$, "Mapa" & Map, "MagiaSinEfecto"))
           MapInfo(Map).StartPos.Map = val(ReadField(1, GetVar(c$, "Mapa" & Map, "StartPos"), 45))
           MapInfo(Map).StartPos.X = val(ReadField(2, GetVar(c$, "Mapa" & Map, "StartPos"), 45))
           MapInfo(Map).StartPos.Y = val(ReadField(3, GetVar(c$, "Mapa" & Map, "StartPos"), 45))
@@ -1358,14 +1221,9 @@ man:
     MsgBox ("Error durante la carga de mapas.")
     Call LogError(Date & " " & Err.Description & " " & Err.HelpContext & " " & Err.HelpFile & " " & Err.Source)
 
-  
-
 End Sub
 
 Sub LoadMapData()
-
-
-'Call LogTarea("Sub LoadMapData")
 
 If frmMain.Visible Then frmMain.txStatus.Caption = "Cargando mapas."
 
@@ -1392,7 +1250,6 @@ ReDim MapInfo(1 To NumMaps) As MapInfo
   
 For Map = 1 To NumMaps
     DoEvents
-    
     
     Open App.Path & MapPath & "Mapa" & Map & ".map" For Binary As #1
     Seek #1, 1
@@ -1428,7 +1285,6 @@ For Map = 1 To NumMaps
             Get #1, , MapData(Map, X, Y).trigger
             Get #1, , TempInt
             
-                                
             '.inf file
             Get #2, , MapData(Map, X, Y).TileExit.Map
             Get #2, , MapData(Map, X, Y).TileExit.X
@@ -1473,26 +1329,20 @@ For Map = 1 To NumMaps
         Next X
     Next Y
 
-   
     Close #1
     Close #2
 
-  
     MapInfo(Map).Name = GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "Name")
     MapInfo(Map).Music = GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "MusicNum")
-'    MapInfo(Map).MinLevel = val(GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "MinLevel"))
-'    MapInfo(Map).PuedeMascotas = CByte(val(GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "PuedeMascotas")))
     MapInfo(Map).StartPos.Map = val(ReadField(1, GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "StartPos"), 45))
     MapInfo(Map).StartPos.X = val(ReadField(2, GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "StartPos"), 45))
     MapInfo(Map).StartPos.Y = val(ReadField(3, GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "StartPos"), 45))
-'    MapInfo(Map).MagiaSinEfecto = val(GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "MagiaSinEfecto"))
     
     If val(GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "Pk")) = 0 Then
         MapInfo(Map).Pk = True
     Else
         MapInfo(Map).Pk = False
     End If
-    
     
     MapInfo(Map).Terreno = GetVar(App.Path & MapPath & "Mapa" & Map & ".dat", "Mapa" & Map, "Terreno")
 
@@ -1511,9 +1361,7 @@ man:
     MsgBox ("Error durante la carga de mapas, el mapa " & Map & " contiene errores")
     Call LogError(Date & " " & Err.Description & " " & Err.HelpContext & " " & Err.HelpFile & " " & Err.Source)
 
-    
 End Sub
-
 
 Sub LoadSini()
 
@@ -1546,7 +1394,6 @@ MapasDesierto = "," & Trim$(GetVar(DatPath & "climas.ini", "INIT", "Desierto")) 
 'Lee la version correcta del cliente
 ULTIMAVERSION = GetVar(IniPath & "Server.ini", "INIT", "Version")
 
-
 ArmaduraPaladinImperial = val(GetVar(IniPath & "Server.ini", "INIT", "ArmaduraPaladinImperial")) '[Neptuno]
 ArmaduraClerigoImperial = val(GetVar(IniPath & "Server.ini", "INIT", "ArmaduraClerigoImperial")) '[Neptuno]
 ArmaduraEnanoImperial = val(GetVar(IniPath & "Server.ini", "INIT", "ArmaduraEnanoImperial")) '[Neptuno]
@@ -1563,7 +1410,6 @@ TunicaMagoCaos = val(GetVar(IniPath & "Server.ini", "INIT", "TunicaMagoCaos")) '
 TunicaMagoCaosEnanos = val(GetVar(IniPath & "Server.ini", "INIT", "TunicaMagoCaosEnanos")) '[Neptuno]
 TunicaMagoCaosHobbits = val(GetVar(IniPath & "Server.ini", "INIT", "TunicaMagoCaosHobbits")) '[Neptuno]
 TunicaMagoCaosMujer = val(GetVar(IniPath & "Server.ini", "INIT", "TunicaMagoCaosMujer")) '[Neptuno]
-
 
 ClientsCommandsQueue = val(GetVar(IniPath & "Server.ini", "INIT", "ClientsCommandsQueue"))
 
@@ -1620,7 +1466,6 @@ FrmInterv.txtIntervaloParaConexion.Text = IntervaloParaConexion
 
 '&&&&&&&&&&&&&&&&&&&&& TIMERS &&&&&&&&&&&&&&&&&&&&&&&
 
-
 IntervaloUserPuedeCastear = val(GetVar(IniPath & "Server.ini", "INTERVALOS", "IntervaloLanzaHechizo"))
 FrmInterv.txtIntervaloLanzaHechizo.Text = IntervaloUserPuedeCastear
 
@@ -1656,7 +1501,6 @@ recordusuarios = val(GetVar(IniPath & "Server.ini", "INIT", "Record"))
 MaxUsers = val(GetVar(IniPath & "Server.ini", "INIT", "MaxUsers"))
 ReDim UserList(1 To MaxUsers) As User
 
-
 Arcadia.Map = GetVar(DatPath & "Ciudades.dat", "Arcadia", "Mapa")
 Arcadia.X = GetVar(DatPath & "Ciudades.dat", "Arcadia", "X")
 Arcadia.Y = GetVar(DatPath & "Ciudades.dat", "Arcadia", "Y")
@@ -1673,7 +1517,6 @@ Lindos.Map = GetVar(DatPath & "Ciudades.dat", "Lindos", "Mapa")
 Lindos.X = GetVar(DatPath & "Ciudades.dat", "Lindos", "X")
 Lindos.Y = GetVar(DatPath & "Ciudades.dat", "Lindos", "Y")
 
-
 End Sub
 
 Sub WriteVar(file As String, Main As String, Var As String, Value As String)
@@ -1688,14 +1531,12 @@ End Sub
 Sub SaveUser(UserIndex As Integer, UserFile As String)
 On Error GoTo errhandler
 
-
 If FileExist(UserFile, vbNormal) Then
        If UserList(UserIndex).Flags.Muerto = 1 Then UserList(UserIndex).Char.Head = val(GetVar(UserFile, "INIT", "Head"))
        Kill UserFile
 End If
 
 Dim LoopC As Integer
-
 
 Call QuestsGuardar(UserIndex, UserFile)
 
@@ -1730,7 +1571,6 @@ Call WriteVar(UserFile, "FACCIONES", "rExReal", val(UserList(UserIndex).Faccion.
 Call WriteVar(UserFile, "FACCIONES", "recCaos", val(UserList(UserIndex).Faccion.RecompensasCaos))
 Call WriteVar(UserFile, "FACCIONES", "recReal", val(UserList(UserIndex).Faccion.RecompensasReal))
 
-
 Call WriteVar(UserFile, "GUILD", "EsGuildLeader", val(UserList(UserIndex).GuildInfo.EsGuildLeader))
 Call WriteVar(UserFile, "GUILD", "Echadas", val(UserList(UserIndex).GuildInfo.Echadas))
 Call WriteVar(UserFile, "GUILD", "Renuncias", val(UserList(UserIndex).GuildInfo.Renuncias))
@@ -1761,7 +1601,6 @@ For LoopC = 1 To UBound(UserList(UserIndex).Stats.UserSkills)
     Call WriteVar(UserFile, "SKILLS", "SK" & LoopC, val(UserList(UserIndex).Stats.UserSkills(LoopC)))
 Next
 
-
 Call WriteVar(UserFile, "CONTACTO", "Email", UserList(UserIndex).Email)
 
 Call WriteVar(UserFile, "INIT", "Genero", UserList(UserIndex).Genero)
@@ -1787,7 +1626,6 @@ Call WriteVar(UserFile, "INIT", "Casco", Str(UserList(UserIndex).Char.CascoAnim)
 
 Call WriteVar(UserFile, "INIT", "LastIP", UserList(UserIndex).ip)
 Call WriteVar(UserFile, "INIT", "Position", UserList(UserIndex).Pos.Map & "-" & UserList(UserIndex).Pos.X & "-" & UserList(UserIndex).Pos.Y)
-
 
 Call WriteVar(UserFile, "STATS", "GLD", Str(UserList(UserIndex).Stats.GLD))
 Call WriteVar(UserFile, "STATS", "BANCO", Str(UserList(UserIndex).Stats.Banco))
@@ -1848,8 +1686,6 @@ Call WriteVar(UserFile, "Inventory", "CaballoSlot", Str(UserList(UserIndex).Inve
 '[Efestos]
 Call WriteVar(UserFile, "Inventory", "MunicionSlot", Str(UserList(UserIndex).Invent.MunicionEqpSlot))
 
-
-
 'Reputacion
 Call WriteVar(UserFile, "REP", "Asesino", val(UserList(UserIndex).Reputacion.AsesinoRep))
 Call WriteVar(UserFile, "REP", "Bandido", val(UserList(UserIndex).Reputacion.BandidoRep))
@@ -1874,7 +1710,6 @@ For LoopC = 1 To MAXUSERHECHIZOS
     cad = UserList(UserIndex).Stats.UserHechizos(LoopC)
     Call WriteVar(UserFile, "HECHIZOS", "H" & LoopC, cad)
 Next
-
 
 For LoopC = 1 To MAXMASCOTAS
     ' Mascota valida?
@@ -1914,17 +1749,11 @@ Criminal = (l < 0)
 
 End Function
 
-
-
-
 Sub BackUPnPc(NpcIndex As Integer)
-
-'Call LogTarea("Sub BackUPnPc NpcIndex:" & NpcIndex)
 
 Dim NpcNumero As Integer
 Dim npcfile As String
 Dim LoopC As Integer
-
 
 NpcNumero = Npclist(NpcIndex).Numero
 
@@ -1952,7 +1781,6 @@ Call WriteVar(npcfile, "NPC" & NpcNumero, "Inflacion", val(Npclist(NpcIndex).Inf
 Call WriteVar(npcfile, "NPC" & NpcNumero, "InvReSpawn", val(Npclist(NpcIndex).InvReSpawn))
 Call WriteVar(npcfile, "NPC" & NpcNumero, "NpcType", val(Npclist(NpcIndex).NPCtype))
 
-
 'Stats
 Call WriteVar(npcfile, "NPC" & NpcNumero, "Alineacion", val(Npclist(NpcIndex).Stats.Alineacion))
 Call WriteVar(npcfile, "NPC" & NpcNumero, "DEF", val(Npclist(NpcIndex).Stats.Def))
@@ -1961,9 +1789,6 @@ Call WriteVar(npcfile, "NPC" & NpcNumero, "MaxHp", val(Npclist(NpcIndex).Stats.M
 Call WriteVar(npcfile, "NPC" & NpcNumero, "MinHit", val(Npclist(NpcIndex).Stats.MinHIT))
 Call WriteVar(npcfile, "NPC" & NpcNumero, "MinHp", val(Npclist(NpcIndex).Stats.MinHP))
 Call WriteVar(npcfile, "NPC" & NpcNumero, "DEF", val(Npclist(NpcIndex).Stats.UsuariosMatados))
-
-
-
 
 'Flags
 Call WriteVar(npcfile, "NPC" & NpcNumero, "ReSpawn", val(Npclist(NpcIndex).Flags.Respawn))
@@ -1978,18 +1803,12 @@ If Npclist(NpcIndex).Invent.NroItems > 0 Then
    Next
 End If
 
-
 End Sub
-
-
 
 Sub CargarNpcBackUp(NpcIndex As Integer, ByVal NpcNumber As Integer)
 
-'Call LogTarea("Sub CargarNpcBackUp NpcIndex:" & NpcIndex & " NpcNumber:" & NpcNumber)
-
 'Status
 If frmMain.Visible Then frmMain.txStatus.Caption = "Cargando backup Npc"
-
 
 Dim npcfile As String
 
@@ -2014,7 +1833,6 @@ Npclist(NpcIndex).Comercia = val(GetVar(npcfile, "NPC" & NpcNumber, "Comercia"))
 Npclist(NpcIndex).Hostile = val(GetVar(npcfile, "NPC" & NpcNumber, "Hostile"))
 Npclist(NpcIndex).GiveEXP = val(GetVar(npcfile, "NPC" & NpcNumber, "GiveEXP"))
 
-
 Npclist(NpcIndex).GiveGLD = val(GetVar(npcfile, "NPC" & NpcNumber, "GiveGLD"))
 
 Npclist(NpcIndex).InvReSpawn = val(GetVar(npcfile, "NPC" & NpcNumber, "InvReSpawn"))
@@ -2026,7 +1844,6 @@ Npclist(NpcIndex).Stats.MinHIT = val(GetVar(npcfile, "NPC" & NpcNumber, "MinHIT"
 Npclist(NpcIndex).Stats.Def = val(GetVar(npcfile, "NPC" & NpcNumber, "DEF"))
 Npclist(NpcIndex).Stats.Alineacion = val(GetVar(npcfile, "NPC" & NpcNumber, "Alineacion"))
 Npclist(NpcIndex).Stats.ImpactRate = val(GetVar(npcfile, "NPC" & NpcNumber, "ImpactRate"))
-
 
 Dim LoopC As Integer
 Dim ln As String
@@ -2047,7 +1864,6 @@ End If
 
 Npclist(NpcIndex).Inflacion = val(GetVar(npcfile, "NPC" & NpcNumber, "Inflacion"))
 
-
 Npclist(NpcIndex).Flags.NPCActive = True
 Npclist(NpcIndex).Flags.UseAINow = False
 Npclist(NpcIndex).Flags.Respawn = val(GetVar(npcfile, "NPC" & NpcNumber, "ReSpawn"))
@@ -2059,7 +1875,6 @@ Npclist(NpcIndex).Flags.RespawnOrigPos = val(GetVar(npcfile, "NPC" & NpcNumber, 
 Npclist(NpcIndex).TipoItems = val(GetVar(npcfile, "NPC" & NpcNumber, "TipoItems"))
 
 End Sub
-
 
 Sub LogBan(ByVal BannedIndex As Integer, ByVal UserIndex As Integer, ByVal motivo As String)
 
@@ -2074,5 +1889,3 @@ Print #mifile, UserList(BannedIndex).Name
 Close #mifile
 
 End Sub
-
-

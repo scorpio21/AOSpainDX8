@@ -45,13 +45,11 @@ End If
 
 End Sub
 
-
 Public Function Porcentaje(ByVal Total As Long, ByVal Porc As Long) As Long
 Porcentaje = (Total * Porc) / 100
 End Function
 
 Public Function SD(ByVal n As Integer) As Integer
-'Call LogTarea("Function SD n:" & n)
 'Suma digitos
 Dim auxint As Integer
 Dim digit As Integer
@@ -72,14 +70,12 @@ SD = suma
 End Function
 
 Public Function SDM(ByVal n As Integer) As Integer
-'Call LogTarea("Function SDM n:" & n)
 'Suma digitos cada digito menos dos
 Dim auxint As Integer
 Dim digit As Integer
 Dim suma As Integer
 
 auxint = n
-'If auxint < 0 Then auxint = Abs(auxint)
 
 Do
     
@@ -88,7 +84,6 @@ Do
     suma = suma + digit
     auxint = auxint \ 10
     
-   
 Loop While (auxint > 0)
 
 SDM = suma
@@ -96,7 +91,6 @@ SDM = suma
 End Function
 
 Public Function Complex(ByVal n As Integer) As Integer
-'Call LogTarea("Complex")
 
 If n Mod 2 <> 0 Then
     Complex = n * SD(n)
@@ -130,4 +124,3 @@ RandomNumber = (UpperBound - LowerBound + 1) * Rnd + LowerBound
 If RandomNumber > UpperBound Then RandomNumber = UpperBound
 
 End Function
-

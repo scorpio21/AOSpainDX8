@@ -14,7 +14,7 @@ from generar_crear_personaje import ARTE, GRAF, NOCHE, ORO, SUAVE, boton, campo,
 
 SALIDA = GRAF / "Ventanas"
 ILUSTRACIONES = GRAF.parent.parent / "Herramientas" / "arte"
-CODIGO = GRAF.parent / "codigo"
+CODIGO = GRAF.parent / "codigo" / "formularios"
 VENTANAS = {}
 
 

@@ -22,7 +22,6 @@ End Sub
 
 Sub SendBanObj(UserIndex As Integer, SLOT As Byte, Object As UserOBJ)
 
-
 UserList(UserIndex).BancoInvent.Object(SLOT) = Object
 
 If Object.ObjIndex > 0 Then
@@ -38,7 +37,6 @@ Else
     Call SendData(ToIndex, UserIndex, 0, "SBO" & SLOT & "," & "0" & "," & "(None)" & "," & "0" & "," & "0")
 
 End If
-
 
 End Sub
 
@@ -80,13 +78,10 @@ End Sub
 Sub UserRetiraItem(ByVal UserIndex As Integer, ByVal i As Integer, ByVal Cantidad As Integer)
 On Error GoTo errhandler
 
-
 If Cantidad < 1 Then Exit Sub
-
 
 Call SendUserStatsBox(UserIndex)
 
-   
        If UserList(UserIndex).BancoInvent.Object(i).Amount > 0 Then
          
             If Cantidad > UserList(UserIndex).BancoInvent.Object(i).Amount Then Cantidad = UserList(UserIndex).BancoInvent.Object(i).Amount
@@ -100,8 +95,6 @@ Call SendUserStatsBox(UserIndex)
             Call UpdateVentanaBanco(i, 0, UserIndex)
        End If
 
-
-
 errhandler:
 
 End Sub
@@ -111,11 +104,9 @@ Sub UserReciveObj(ByVal UserIndex As Integer, ByVal ObjIndex As Integer, ByVal C
 Dim SLOT As Integer
 Dim obji As Integer
 
-
 If UserList(UserIndex).BancoInvent.Object(ObjIndex).Amount <= 0 Then Exit Sub
 
 obji = UserList(UserIndex).BancoInvent.Object(ObjIndex).ObjIndex
-
 
 '¿Ya tiene un objeto de este tipo?
 SLOT = 1
@@ -142,8 +133,6 @@ If SLOT > MAX_INVENTORY_SLOTS Then
         UserList(UserIndex).Invent.NroItems = UserList(UserIndex).Invent.NroItems + 1
 End If
 
-
-
 'Mete el obj en el slot
 If UserList(UserIndex).Invent.Object(SLOT).Amount + Cantidad <= MAX_INVENTORY_OBJS Then
     
@@ -156,12 +145,9 @@ Else
     Call SendData(ToIndex, UserIndex, 0, "||No puedes tener mas objetos." & FONTTYPE_INFO)
 End If
 
-
 End Sub
 
 Sub QuitarBancoInvItem(ByVal UserIndex As Integer, ByVal SLOT As Byte, ByVal Cantidad As Integer)
-
-
 
 Dim ObjIndex As Integer
 ObjIndex = UserList(UserIndex).BancoInvent.Object(SLOT).ObjIndex
@@ -176,12 +162,9 @@ ObjIndex = UserList(UserIndex).BancoInvent.Object(SLOT).ObjIndex
             UserList(UserIndex).BancoInvent.Object(SLOT).Amount = 0
         End If
 
-    
-    
 End Sub
 
 Sub UpdateVentanaBanco(ByVal SLOT As Integer, ByVal NpcInv As Byte, ByVal UserIndex As Integer)
- 
  
  Call SendData(ToIndex, UserIndex, 0, "BANCOOK" & SLOT & "," & NpcInv)
  
@@ -253,7 +236,6 @@ If SLOT > MAX_BANCOINVENTORY_SLOTS Then
         Loop
         If SLOT <= MAX_BANCOINVENTORY_SLOTS Then UserList(UserIndex).BancoInvent.NroItems = UserList(UserIndex).BancoInvent.NroItems + 1
         
-        
 End If
 
 If SLOT <= MAX_BANCOINVENTORY_SLOTS Then 'Slot valido
@@ -275,5 +257,3 @@ Else
 End If
 
 End Sub
-
-

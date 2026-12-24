@@ -40,7 +40,6 @@ Option Explicit
 '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-
 Sub UserCompraObj(ByVal UserIndex As Integer, ByVal ObjIndex As Integer, ByVal NpcIndex As Integer, ByVal Cantidad As Integer)
 Dim infla As Integer
 Dim Descuento As String
@@ -52,7 +51,6 @@ Dim Encontre As Boolean
 If (Npclist(UserList(UserIndex).Flags.TargetNpc).Invent.Object(ObjIndex).Amount <= 0) Then Exit Sub
 
 obji = Npclist(UserList(UserIndex).Flags.TargetNpc).Invent.Object(ObjIndex).ObjIndex
-
 
 '¿Ya tiene un objeto de este tipo?
 SLOT = 1
@@ -79,8 +77,6 @@ If SLOT > MAX_INVENTORY_SLOTS Then
         UserList(UserIndex).Invent.NroItems = UserList(UserIndex).Invent.NroItems + 1
 End If
 
-
-
 'Mete el obj en el slot
 If UserList(UserIndex).Invent.Object(SLOT).Amount + Cantidad <= MAX_INVENTORY_OBJS Then
     
@@ -101,16 +97,12 @@ If UserList(UserIndex).Invent.Object(SLOT).Amount + Cantidad <= MAX_INVENTORY_OB
     
     If ObjData(obji).ObjType = OBJTYPE_LLAVES Then Call logVentaCasa(UserList(UserIndex).Name & " compro " & ObjData(obji).Name)
 
-'    If UserList(UserIndex).Stats.GLD < 0 Then UserList(UserIndex).Stats.GLD = 0
-    
     Call QuitarNpcInvItem(UserList(UserIndex).Flags.TargetNpc, CByte(ObjIndex), Cantidad)
 Else
     Call SendData(ToIndex, UserIndex, 0, "||No puedes tener mas objetos." & FONTTYPE_INFO)
 End If
 
-
 End Sub
-
 
 Sub NpcCompraObj(ByVal UserIndex As Integer, ByVal ObjIndex As Integer, ByVal Cantidad As Integer)
 
@@ -140,7 +132,6 @@ End If
             Exit Sub
     End If
 
-
 '¿Ya tiene un objeto de este tipo?
 SLOT = 1
 Do Until Npclist(NpcIndex).Invent.Object(SLOT).ObjIndex = obji And _
@@ -159,13 +150,10 @@ If SLOT > MAX_INVENTORY_SLOTS Then
             SLOT = SLOT + 1
 
             If SLOT > MAX_INVENTORY_SLOTS Then
-'                Call SendData(ToIndex, NpcIndex, 0, "||El npc no puede cargar mas objetos." & FONTTYPE_INFO)
-'                Exit Sub
                 Exit Do
             End If
         Loop
         If SLOT <= MAX_INVENTORY_SLOTS Then Npclist(NpcIndex).Invent.NroItems = Npclist(NpcIndex).Invent.NroItems + 1
-        
         
 End If
 
@@ -232,8 +220,6 @@ Desc = Descuento(UserIndex)
 If Desc = 0 Then Desc = 1 'evitamos dividir por 0!
 val = (ObjData(Npclist(NpcIndex).Invent.Object(i).ObjIndex).Valor + infla) / Desc
         
-
-
 If UserList(UserIndex).Stats.GLD >= (val * Cantidad) Then
        
        If Npclist(UserList(UserIndex).Flags.TargetNpc).Invent.Object(i).Amount > 0 Then
@@ -253,7 +239,6 @@ Else
     Call SendData(ToIndex, UserIndex, 0, "||No tenes suficiente dinero." & FONTTYPE_INFO)
     Exit Sub
 End If
-
 
 errhandler:
 
@@ -285,9 +270,7 @@ errhandler:
 
 End Sub
 
-
 Sub UpdateVentanaComercio(ByVal SLOT As Integer, ByVal NpcInv As Byte, ByVal UserIndex As Integer)
- 
  
  Call SendData(ToIndex, UserIndex, 0, "TRANSOK" & SLOT & "," & NpcInv)
  
@@ -335,8 +318,6 @@ Else
 End If
 
 End Function
-
-
 
 Sub EnviarNpcInv(ByVal UserIndex As Integer, ByVal NpcIndex As Integer)
 
@@ -393,5 +374,3 @@ For i = 1 To MAX_INVENTORY_SLOTS
   
 Next
 End Sub
-
-

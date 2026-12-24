@@ -30,6 +30,8 @@ Attribute VB_Name = "TCP"
 'Pablo Ignacio Márquez
 Option Explicit
 
+Private Const SEGUNDOS_SALIR As Integer = 10
+
 'Buffer en bytes de cada socket
 Public Const SOCKET_BUFFER_SIZE = 2048
 
@@ -55,7 +57,6 @@ Public Const ToAdmins = 10
 Public Const INVALID_HANDLE = -1
 Public Const CONTROL_ERRIGNORE = 0
 Public Const CONTROL_ERRDISPLAY = 1
-
 
 ' SocietWrench Control Actions
 Public Const SOCKET_OPEN = 1
@@ -101,7 +102,6 @@ Public Const IPPROTO_IDP = 22
 Public Const IPPROTO_ND = 77
 Public Const IPPROTO_RAW = 255
 Public Const IPPROTO_MAX = 256
-
 
 ' Network Addpesses
 Public Const INADDR_ANY = "0.0.0.0"
@@ -178,7 +178,6 @@ Public Function GenCrC(ByVal Key As Long, ByVal sdData As String) As Long
 
 End Function
 
-
 Sub DarCuerpoYCabeza(UserBody As Integer, UserHead As Integer, Raza As String, Gen As String)
 
 Select Case Gen
@@ -253,7 +252,6 @@ Select Case Gen
         End Select
 End Select
 
-   
 End Sub
 
 Function AsciiValidos(ByVal cad As String) As Boolean
@@ -296,7 +294,6 @@ Numeric = True
 
 End Function
 
-
 Function NombrePermitido(ByVal Nombre As String) As Boolean
 Dim i As Integer
 
@@ -335,7 +332,6 @@ Next LoopC
 
 ValidateSkills = True
     
-
 End Function
 
 Function ConnectNewUser(UserIndex As Integer, Name As String, Password As String, Body As Integer, Head As Integer, UserRaza As String, UserSexo As String, UserClase As String, _
@@ -385,8 +381,6 @@ End If
 UserList(UserIndex).Flags.Muerto = 0
 UserList(UserIndex).Flags.Escondido = 0
 
-
-
 UserList(UserIndex).Reputacion.AsesinoRep = 0
 UserList(UserIndex).Reputacion.BandidoRep = 0
 UserList(UserIndex).Reputacion.BurguesRep = 0
@@ -395,7 +389,6 @@ UserList(UserIndex).Reputacion.NobleRep = 1000
 UserList(UserIndex).Reputacion.PlebeRep = 30
 
 UserList(UserIndex).Reputacion.Promedio = 30 / 6
-
 
 UserList(UserIndex).Name = Name
 UserList(UserIndex).Clase = UserClase
@@ -412,7 +405,6 @@ UserList(UserIndex).Stats.UserAtributos(Inteligencia) = Abs(CInt(UA2))
 UserList(UserIndex).Stats.UserAtributos(Agilidad) = Abs(CInt(UA3))
 UserList(UserIndex).Stats.UserAtributos(Carisma) = Abs(CInt(UA4))
 UserList(UserIndex).Stats.UserAtributos(Constitucion) = Abs(CInt(UA5))
-
 
 '%%%%%%%%%%%%% PREVENIR HACKEO DE LOS ATRIBUTOS %%%%%%%%%%%%%
 If Not ValidateAtrib(UserIndex) Then
@@ -459,8 +451,6 @@ Select Case UCase$(UserRaza)
         UserList(UserIndex).Stats.UserAtributos(Carisma) = UserList(UserIndex).Stats.UserAtributos(Carisma) + 2
 End Select
 
-
-
 UserList(UserIndex).Stats.UserSkills(1) = val(US1)
 UserList(UserIndex).Stats.UserSkills(2) = val(US2)
 UserList(UserIndex).Stats.UserSkills(3) = val(US3)
@@ -491,7 +481,6 @@ For LoopC = 1 To NUMSKILLS
     totalskpts = totalskpts + Abs(UserList(UserIndex).Stats.UserSkills(LoopC))
 Next LoopC
 
-
 If totalskpts > 10 Then
     Call LogHackAttemp(UserList(UserIndex).Name & " intento hackear los skills.")
     Call BorrarUsuario(UserList(UserIndex).Name)
@@ -508,7 +497,6 @@ Call Randomize(Timer)
 Call DarCuerpoYCabeza(UserList(UserIndex).Char.Body, UserList(UserIndex).Char.Head, UserList(UserIndex).Raza, UserList(UserIndex).Genero)
 UserList(UserIndex).OrigChar = UserList(UserIndex).Char
    
- 
 UserList(UserIndex).Char.WeaponAnim = NingunArma
 UserList(UserIndex).Char.ShieldAnim = NingunEscudo
 UserList(UserIndex).Char.CascoAnim = NingunCasco
@@ -522,20 +510,17 @@ UserList(UserIndex).Stats.MinHP = 15 + MiInt
 
 UserList(UserIndex).Stats.FIT = 1
 
-
 MiInt = RandomNumber(1, UserList(UserIndex).Stats.UserAtributos(Agilidad) \ 6)
 If MiInt = 1 Then MiInt = 2
 
 UserList(UserIndex).Stats.MaxSta = 20 * MiInt
 UserList(UserIndex).Stats.MinSta = 20 * MiInt
 
-
 UserList(UserIndex).Stats.MaxAGU = 100
 UserList(UserIndex).Stats.MinAGU = 100
 
 UserList(UserIndex).Stats.MaxHam = 100
 UserList(UserIndex).Stats.MinHam = 100
-
 
 '<-----------------MANA----------------------->
 If UserClase = "Mago" Then
@@ -563,13 +548,9 @@ UserList(UserIndex).Stats.MinHIT = 1
 
 UserList(UserIndex).Stats.GLD = 0
 
-
-
-
 UserList(UserIndex).Stats.Exp = 0
 UserList(UserIndex).Stats.ELU = 300
 UserList(UserIndex).Stats.ELV = 1
-
 
 '???????????????? INVENTARIO ¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿
 UserList(UserIndex).Invent.NroItems = 6
@@ -616,9 +597,6 @@ UserList(UserIndex).Invent.ArmourEqpObjIndex = UserList(UserIndex).Invent.Object
 UserList(UserIndex).Invent.WeaponEqpObjIndex = UserList(UserIndex).Invent.Object(3).ObjIndex
 UserList(UserIndex).Invent.WeaponEqpSlot = 3
 
-
-
-  
 Call SaveUser(UserIndex, CharPath & UCase$(Name) & ".chr")
 'Open User (en modo cuenta no se conecta al mundo: NLOGIN vuelve al panel de cuentas)
 If Cuenta = "" Then
@@ -876,11 +854,7 @@ Sub CloseSocket(ByVal UserIndex As Integer)
 '<<<<<<<<<<<<<<<<<< NO TOCAR >>>>>>>>>>>>>>>>>>>>>>
 '<<<<<<<<<<<<<<<<<< NO TOCAR >>>>>>>>>>>>>>>>>>>>>>
 
-'Call LogTarea("Close Socket")
-
 On Error GoTo errhandler
-    
-
     
     Call aDos.RestarConexion(frmMain.Socket2(UserIndex).PeerAddress)
     
@@ -897,14 +871,12 @@ On Error GoTo errhandler
     Unload frmMain.Socket2(UserIndex)
     Call ResetUserSlot(UserIndex)
     
-
 Exit Sub
 
 errhandler:
     UserList(UserIndex).ConnID = -1
     UserList(UserIndex).NumeroPaquetesPorMiliSec = 0
 '    Unload frmMain.Socket2(UserIndex) OJOOOOOOOOOOOOOOOOO
-'    If NumUsers > 0 Then NumUsers = NumUsers - 1
     Call ResetUserSlot(UserIndex)
     
 '<<<<<<<<<<<<<<<<<< NO TOCAR >>>>>>>>>>>>>>>>>>>>>>
@@ -913,12 +885,9 @@ errhandler:
     
 End Sub
 
-
 Sub SendData(sndRoute As Byte, sndIndex As Integer, sndMap As Integer, sndData As String)
 
-
 On Error Resume Next
-
 
 Dim LoopC As Integer
 Dim X As Integer
@@ -942,10 +911,7 @@ End If
 
 sndData = sndData & ENDC
 
-
-
 Select Case sndRoute
-
 
     Case ToNone
         Exit Sub
@@ -954,7 +920,6 @@ Select Case sndRoute
         For LoopC = 1 To LastUser
             If UserList(LoopC).ConnID > -1 Then
                If EsDios(UserList(LoopC).Name) Or EsSemiDios(UserList(LoopC).Name) Then
-                       'Call AddtoVar(UserList(LoopC).BytesTransmitidosSvr, LenB(sndData), 100000)
                         frmMain.Socket2(LoopC).Write sndData, Len(sndData)
                End If
             End If
@@ -965,7 +930,6 @@ Select Case sndRoute
         For LoopC = 1 To LastUser
             If UserList(LoopC).ConnID > -1 Then
                 If UserList(LoopC).Flags.UserLogged Then 'Esta logeado como usuario?
-                    'Call AddtoVar(UserList(LoopC).BytesTransmitidosSvr, LenB(sndData), 100000)
                     frmMain.Socket2(LoopC).Write sndData, Len(sndData)
                 End If
             End If
@@ -976,7 +940,6 @@ Select Case sndRoute
         For LoopC = 1 To LastUser
             If (UserList(LoopC).ConnID > -1) And (LoopC <> sndIndex) Then
                 If UserList(LoopC).Flags.UserLogged Then 'Esta logeado como usuario?
-                    'Call AddtoVar(UserList(LoopC).BytesTransmitidosSvr, LenB(sndData), 100000)
                     frmMain.Socket2(LoopC).Write sndData, Len(sndData)
                 End If
             End If
@@ -988,7 +951,6 @@ Select Case sndRoute
             If (UserList(LoopC).ConnID > -1) Then
                 If frmMain.Socket2(LoopC).Connected Then
                     If UserList(LoopC).Pos.Map = sndMap Then
-                        'Call AddtoVar(UserList(LoopC).BytesTransmitidosSvr, LenB(sndData), 100000)
                         frmMain.Socket2(LoopC).Write sndData, Len(sndData)
                     End If
                 End If
@@ -1000,7 +962,6 @@ Select Case sndRoute
         For LoopC = 1 To LastUser
             If (UserList(LoopC).ConnID > -1) And LoopC <> sndIndex Then
                 If UserList(LoopC).Pos.Map = sndMap Then
-                    'Call AddtoVar(UserList(LoopC).BytesTransmitidosSvr, LenB(sndData), 100000)
                     frmMain.Socket2(LoopC).Write sndData, Len(sndData)
                 End If
             End If
@@ -1022,7 +983,6 @@ Select Case sndRoute
                If InMapBounds(sndMap, X, Y) Then
                     If MapData(sndMap, X, Y).UserIndex > 0 Then
                        If UserList(MapData(sndMap, X, Y).UserIndex).ConnID > -1 Then
-                            'Call AddtoVar(UserList(MapData(sndMap, X, Y).UserIndex).BytesTransmitidosSvr, LenB(sndData), 100000)
                             frmMain.Socket2(MapData(sndMap, X, Y).UserIndex).Write sndData, Len(sndData)
                        End If
                     End If
@@ -1037,7 +997,6 @@ Select Case sndRoute
                If InMapBounds(sndMap, X, Y) Then
                     If MapData(sndMap, X, Y).UserIndex > 0 Then
                        If UserList(MapData(sndMap, X, Y).UserIndex).ConnID > -1 Then
-                            'Call AddtoVar(UserList(MapData(sndMap, X, Y).UserIndex).BytesTransmitidosSvr, LenB(sndData), 100000)
                             frmMain.Socket2(MapData(sndMap, X, Y).UserIndex).Write sndData, Len(sndData)
                        End If
                     End If
@@ -1048,7 +1007,6 @@ Select Case sndRoute
 
     Case ToIndex
         If UserList(sndIndex).ConnID > -1 Then
-             'Call AddtoVar(UserList(sndIndex).BytesTransmitidosSvr, LenB(sndData), 100000)
              frmMain.Socket2(sndIndex).Write sndData, Len(sndData)
              Exit Sub
         End If
@@ -1057,7 +1015,6 @@ End Select
 
 End Sub
 Function EstaPCarea(Index As Integer, Index2 As Integer) As Boolean
-
 
 Dim X As Integer, Y As Integer
 For Y = UserList(Index).Pos.Y - MinYBorder + 1 To UserList(Index).Pos.Y + MinYBorder - 1
@@ -1075,7 +1032,6 @@ End Function
 
 Function HayPCarea(Pos As WorldPos) As Boolean
 
-
 Dim X As Integer, Y As Integer
 For Y = Pos.Y - MinYBorder + 1 To Pos.Y + MinYBorder - 1
         For X = Pos.X - MinXBorder + 1 To Pos.X + MinXBorder - 1
@@ -1092,7 +1048,6 @@ End Function
 
 Function HayOBJarea(Pos As WorldPos, ObjIndex As Integer) As Boolean
 
-
 Dim X As Integer, Y As Integer
 For Y = Pos.Y - MinYBorder + 1 To Pos.Y + MinYBorder - 1
         For X = Pos.X - MinXBorder + 1 To Pos.X + MinXBorder - 1
@@ -1105,23 +1060,6 @@ For Y = Pos.Y - MinYBorder + 1 To Pos.Y + MinYBorder - 1
 Next Y
 HayOBJarea = False
 End Function
-
-Sub CorregirSkills(ByVal UserIndex As Integer)
-Dim k As Integer
-
-For k = 1 To NUMSKILLS
-  If UserList(UserIndex).Stats.UserSkills(k) > MAXSKILLPOINTS Then UserList(UserIndex).Stats.UserSkills(k) = MAXSKILLPOINTS
-Next
-
-For k = 1 To NUMATRIBUTOS
- If UserList(UserIndex).Stats.UserAtributos(k) > MAXATRIBUTOS Then
-    Call SendData(ToIndex, UserIndex, 0, "ERREl personaje tiene atributos invalidos.")
-    Exit Sub
- End If
-Next k
- 
-End Sub
-
 
 Function ValidateChr(ByVal UserIndex As Integer) As Boolean
 
@@ -1144,8 +1082,6 @@ UserList(UserIndex).Char.FX = 0
 UserList(UserIndex).Char.Account = Cuenta
 UserList(UserIndex).Accounted = Cuenta
 UserList(UserIndex).AccountedPass = Password
-
-
 
 'ï¿½Loguio mas de un personaje por cuenta?
 If Cuenta <> "" Then
@@ -1205,7 +1141,6 @@ Guardada = GetVar(CharPath & UCase$(Name) & ".chr", "INIT", "Password")
 If Not ClaveCoincide(Password, Guardada) Then
     Call IntentoFallido(Ip, Name)
     Call SendData(ToIndex, UserIndex, 0, "ERRPassword incorrecto.")
-    'Call frmMain.Socket2(UserIndex).Disconnect
     Call CloseSocket(UserIndex)
     Exit Sub
 End If
@@ -1214,7 +1149,6 @@ End If
 Call LoadUserInit(UserIndex, CharPath & UCase$(Name) & ".chr")
 Call LoadUserStats(UserIndex, CharPath & UCase$(Name) & ".chr")
 Call QuestsCargar(UserIndex, CharPath & UCase$(Name) & ".chr")
-'Call CorregirSkills(UserIndex)
 
 If Not ValidateChr(UserIndex) Then
     Call SendData(ToIndex, UserIndex, 0, "ERRError en el personaje.")
@@ -1224,11 +1158,9 @@ End If
 
 Call LoadUserReputacion(UserIndex, CharPath & UCase$(Name) & ".chr")
 
-
 If UserList(UserIndex).Invent.EscudoEqpSlot = 0 Then UserList(UserIndex).Char.ShieldAnim = NingunEscudo
 If UserList(UserIndex).Invent.CascoEqpSlot = 0 Then UserList(UserIndex).Char.CascoAnim = NingunCasco
 If UserList(UserIndex).Invent.WeaponEqpSlot = 0 Then UserList(UserIndex).Char.WeaponAnim = NingunArma
-
 
 Call UpdateUserInv(True, UserIndex, 0)
 Call UpdateUserHechizos(True, UserIndex, 0)
@@ -1303,7 +1235,6 @@ If UserIndex > LastUser Then LastUser = UserIndex
 
 NumUsers = NumUsers + 1
 
-
 MapInfo(UserList(UserIndex).Pos.Map).NumUsers = MapInfo(UserList(UserIndex).Pos.Map).NumUsers + 1
 
 If UserList(UserIndex).Stats.SkillPts > 0 Then
@@ -1352,11 +1283,9 @@ If UserList(UserIndex).NroMacotas > 0 Then
     Next i
 End If
 
-
 If UserList(UserIndex).Flags.Navegando = 1 Then Call SendData(ToIndex, UserIndex, 0, "NAVEG")
 '[Efestos]
 If UserList(UserIndex).Flags.Cabalgando = 1 Then Call SendData(ToIndex, UserIndex, 0, "CABAL")
-
 
 UserList(UserIndex).Flags.Seguro = True
 
@@ -1369,7 +1298,6 @@ UserList(UserIndex).Flags.UserLogged = True
 Call QuestsEnviarTodo(UserIndex)
 
 Call SendGuildNews(UserIndex)
-
 
 Call MostrarNumUsers
 
@@ -1423,6 +1351,7 @@ UserList(UserIndex).Counters.Invisibilidad = 0
 UserList(UserIndex).Counters.Paralisis = 0
 UserList(UserIndex).Counters.Pasos = 0
 UserList(UserIndex).Counters.Pena = 0
+UserList(UserIndex).Counters.Salir = 0
 UserList(UserIndex).Counters.PiqueteC = 0
 UserList(UserIndex).Counters.STACounter = 0
 UserList(UserIndex).Counters.Veneno = 0
@@ -1445,6 +1374,26 @@ UserList(UserIndex).Char.WeaponAnim = 0
 End Sub
 
 ' Saca el personaje del mundo sin cortar la conexion ni la sesion de cuenta.
+' Cada segundo: cuenta atras de /SALIR
+Public Sub ContarSalida(ByVal UserIndex As Integer)
+    With UserList(UserIndex)
+        If .Counters.Salir = 0 Or Not .Flags.UserLogged Then Exit Sub
+        .Counters.Salir = .Counters.Salir - 1
+        If .Counters.Salir > 0 Then
+            Call SendData(ToIndex, UserIndex, 0, "||Saliendo en " & .Counters.Salir & "..." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+    End With
+
+    Call SendData(ToIndex, UserIndex, 0, "FINOK")
+    ' con sesion de cuenta la conexion sigue abierta: el personaje sale del mundo
+    ' y el panel es el de la cuenta en la que se entro, no el de su ficha
+    If UserList(UserIndex).CuentaSesion <> "" Then
+        Call SalirAlPanel(UserIndex)
+        Call EnviarListaPJs(UserIndex, UserList(UserIndex).CuentaSesion)
+    End If
+End Sub
+
 Private Sub SalirAlPanel(ByVal UserIndex As Integer)
     Dim Codigo As Integer
     Codigo = UserList(UserIndex).Flags.ValCoDe  ' hace falta para crear otro personaje
@@ -1619,19 +1568,9 @@ Call ResetUserSpells(UserIndex)
 Call ResetUserPets(UserIndex)
 Call ResetUserBanco(UserIndex)
 
-'UserList(UserIndex).NumeroPaquetesPorMiliSec = 0
-'UserList(UserIndex).BytesTransmitidosUser = 0
-'UserList(UserIndex).BytesTransmitidosSvr = 0
-
-
-
-
-
 End Sub
 
-
 Sub CloseUser(ByVal UserIndex As Integer)
-'Call LogTarea("CloseUser " & UserIndex)
 
 On Error GoTo errhandler
 
@@ -1665,7 +1604,6 @@ UserList(UserIndex).Char.FX = 0
 UserList(UserIndex).Char.loops = 0
 Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "CFX" & UserList(UserIndex).Char.CharIndex & "," & 0 & "," & 0)
    
-
 UserList(UserIndex).Flags.UserLogged = False
 
 'Le devolvemos el body y head originales
@@ -1699,10 +1637,6 @@ If UserIndex = LastUser Then
     Loop
 End If
   
-'If NumUsers <> 0 Then
-'    NumUsers = NumUsers - 1
-'End If
-
 'Update Map Users
 MapInfo(Map).NumUsers = MapInfo(Map).NumUsers - 1
 
@@ -1727,18 +1661,11 @@ Exit Sub
 errhandler:
 Call LogError("Error en CloseUser")
 
-
 End Sub
-
 
 Sub HandleData(ByVal UserIndex As Integer, ByVal rdata As String)
 
-'Call LogTarea("Sub HandleData :" & Rdata & " " & UserList(UserIndex).name)
-
 On Error GoTo ErrorHandler:
-
-
-
 
 Dim sndData As String
 Dim CadenaOriginal As String
@@ -1767,7 +1694,6 @@ Dim wpaux As WorldPos
 Dim mifile As Integer
 Dim X As Integer
 Dim Y As Integer
-
 
 Dim ClientCRC As String
 Dim ServerSideCRC As Long
@@ -1821,7 +1747,6 @@ Else
    ClientCRC = ReadField(2, rdata, 126)
    tStr = Left$(rdata, Len(rdata) - Len(ClientCRC) - 1)
    ServerSideCRC = GenCrC(UserList(UserIndex).PrevCRC, tStr)
-'   If CLng(ClientCRC) <> ServerSideCRC Then Call CloseSocket(UserIndex)
    UserList(UserIndex).PrevCRC = ServerSideCRC
    rdata = tStr
    tStr = ""
@@ -1875,7 +1800,6 @@ If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" And Left$(r
                     
                 Else
                      Call SendData(ToIndex, UserIndex, 0, "ERRAtento si quieres jugar en AOSPain, tienes que bajarte el cliente Propio de AOSpain en www.aospain.com, y podras disfrutar de nuestros mas de 250 mapas, 1000 graficos nuevos, caballos, unicornios, torneos automaticos, sistema antimacros y antichetos, 9 razas y 24 profesiones te esperan en nuestras tierras, entra ya en www.aospain.com")
-                     'Call CloseSocket(UserIndex)
                      Exit Sub
                 End If
                 Exit Sub
@@ -1893,7 +1817,6 @@ If UserList(UserIndex).Flags.UserLogged And Left$(rdata, 3) <> "ZQG" And Left$(r
                 End If
                 
                 rdata = Right$(rdata, Len(rdata) - 6)
-'                If Not ValidInputNP(rdata) Then Exit Sub
                 
                 Ver = ReadField(5, rdata, 44)
                 If VersionOK(Ver) Then
@@ -2151,7 +2074,6 @@ Select Case Left$(rdata, 4)
             Exit Sub
         End If
 
-        'If FileExist(CharPath & ucase$(Arg1) & ".chr", vbNormal) Then
             Dim rt$
             rt$ = App.Path & "\ChrBackUp\" & UCase$(Arg1) & ".bak"
             If FileExist(rt$, vbNormal) Then Kill rt$
@@ -2161,7 +2083,6 @@ Select Case Left$(rdata, 4)
 ExitErr1:
     Call LogError(Err.Description & " " & rdata)
     Exit Sub
-        'End If
     Case "BRCU" ' <<< eliminar una cuenta con todos sus personajes
         On Error GoTo ErrBrcu
         rdata = Right$(rdata, Len(rdata) - 4)
@@ -2207,7 +2128,6 @@ If Not UserList(UserIndex).Flags.UserLogged Then
     ' en el panel de cuentas pueden llegar mensajes rezagados del juego: se ignoran
     If UserList(UserIndex).CuentaSesion <> "" Then Exit Sub
     Call LogHackAttemp("Mesaje enviado sin logearse:" & rdata)
-    'Call frmMain.Socket2(UserIndex).Disconnect
     Call CloseSocket(UserIndex)
     Exit Sub
 End If
@@ -2367,13 +2287,6 @@ Select Case UCase$(rdata)
         Call SendData(ToIndex, UserIndex, 0, "PU" & UserList(UserIndex).Pos.X & "," & UserList(UserIndex).Pos.Y)
         Exit Sub
     Case "/ONLINE"
-        'For LoopC = 1 To LastUser
-         '   If (UserList(LoopC).Name <> "") Then
-          '      tStr = tStr & UserList(LoopC).Name & ", "
-         '   End If
-      ' Next LoopC
-       ' tStr = Left$(tStr, Len(tStr) - 2)
-       ' Call SendData(ToIndex, UserIndex, 0, "||" & tStr & FONTTYPE_INFO)
         
         Call SendData(ToIndex, UserIndex, 0, "||Número de usuarios: " & NumUsers + especial & FONTTYPE_INFO)
         Exit Sub
@@ -2392,12 +2305,9 @@ Select Case UCase$(rdata)
             Call SendData(ToIndex, UserIndex, 0, "||No puedes salir porque estas afectado por un hechizo que te lo impide." & FONTTYPE_INFO)
             Exit Sub
         Else
-            Call SendData(ToIndex, UserIndex, 0, "FINOK")
-            ' con sesion de cuenta la conexion sigue abierta: el personaje sale del mundo
-            ' y el panel es el de la cuenta en la que se entro, no el de su ficha
-            If UserList(UserIndex).CuentaSesion <> "" Then
-                Call SalirAlPanel(UserIndex)
-                Call EnviarListaPJs(UserIndex, UserList(UserIndex).CuentaSesion)
+            If UserList(UserIndex).Counters.Salir = 0 Then
+                UserList(UserIndex).Counters.Salir = SEGUNDOS_SALIR
+                Call SendData(ToIndex, UserIndex, 0, "||Saliendo en " & SEGUNDOS_SALIR & " segundos. Muevete para cancelar." & FONTTYPE_INFO)
             End If
         End If
         Exit Sub
@@ -2691,7 +2601,6 @@ On Error GoTo errhandler
 errhandler:
         Exit Sub
          
-      
       'ULISES: MUEVE HECHIZO SELECCIONADO
     Case "/MOVER"
     'Es muy importante el control de errores este saca al server del proceso
@@ -2731,7 +2640,6 @@ On Error GoTo errhandler2
 
 End If
  
-  
     UserList(UserIndex).Invent.Object(SLOTS).ObjIndex = OBJETOS 'ULISES: Pone el numero del objeto
     UserList(UserIndex).Invent.Object(SLOTS).Amount = 1 'ULISES: Pone a 1 la Cantidad de Objetos
     UserList(UserIndex).Stats.UserHechizos(MueveEso) = BORRAR
@@ -2743,10 +2651,6 @@ errhandler2:
 
 Call LogError("Error en /MOVER," & Err.Description)
 Exit Sub
-    
-    
-    
-    
     
     Case "/COMERCIAR"
         '¿Esta el user muerto? Si es asi no puede comerciar
@@ -2768,41 +2672,17 @@ Exit Sub
               'Iniciamos la rutina pa' comerciar.
               Call IniciarCOmercioNPC(UserIndex)
         
-
-         
-         
          '[Alejo]
-'        ElseIf UserList(UserIndex).Flags.TargetUser > 0 Then
 '            'Comercio con otro usuario
 '            'Puede comerciar ?
-'            If UserList(UserList(UserIndex).Flags.TargetUser).Flags.Muerto = 1 Then
-'                Call SendData(ToIndex, UserIndex, 0, "||¡¡No puedes comerciar con los muertos!!" & FONTTYPE_INFO)
-'                Exit Sub
-'            End If
 '            'soy yo ?
-'            If UserList(UserIndex).Flags.TargetUser = UserIndex Then
-'                Call SendData(ToIndex, UserIndex, 0, "||No puedes comerciar con vos mismo..." & FONTTYPE_INFO)
-'                Exit Sub
-'            End If
 '            'ta muy lejos ?
-'            If Distancia(UserList(UserList(UserIndex).Flags.TargetUser).Pos, UserList(UserIndex).Pos) > 3 Then
-'                Call SendData(ToIndex, UserIndex, 0, "||Estas demasiado lejos del usuario." & FONTTYPE_INFO)
-'                Exit Sub
-'            End If
 '            'Ya ta comerciando ? es con migo o con otro ?
 '            If UserList(UserList(UserIndex).Flags.TargetUser).Flags.Comerciando = True And _
 '                UserList(UserList(UserIndex).Flags.TargetUser).ComUsu.DestUsu <> UserIndex Then
-'                Call SendData(ToIndex, UserIndex, 0, "||No puedes comerciar con el usuario en este momento." & FONTTYPE_INFO)
-'                Exit Sub
-'            End If
 '            'inicializa unas variables...
-'            UserList(UserIndex).ComUsu.DestUsu = UserList(UserIndex).Flags.TargetUser
-'            UserList(UserIndex).ComUsu.Cant = 0
-'            UserList(UserIndex).ComUsu.Objeto = 0
-'            UserList(UserIndex).ComUsu.Acepto = False
 '
 '            'Rutina para comerciar con otro usuario
-'            Call IniciarComercioConUsuario(UserIndex, UserList(UserIndex).Flags.TargetUser)
         Else
             Call SendData(ToIndex, UserIndex, 0, "||Primero hace click izquierdo sobre el personaje." & FONTTYPE_INFO)
         End If
@@ -2832,7 +2712,6 @@ Exit Sub
              
                 Exit Sub
              
-      
           Call SendData(ToIndex, UserIndex, 0, "||Haz click izquierdo sobre el personaje." & FONTTYPE_INFO)
         End If
         Exit Sub
@@ -2955,7 +2834,6 @@ Exit Sub
        End If
        Exit Sub
 End Select
-
 
 Select Case UCase$(Left$(rdata, 2))
     
@@ -3142,7 +3020,6 @@ Select Case UCase$(Left$(rdata, 3))
            UserList(UserIndex).Flags.Meditando Or _
            Not InMapBounds(UserList(UserIndex).Pos.Map, X, Y) Then Exit Sub
                           
-        
         Select Case tLong
         
         Case Proyectiles
@@ -3169,7 +3046,6 @@ Select Case UCase$(Left$(rdata, 3))
             
             TU = UserList(UserIndex).Flags.TargetUser
             tN = UserList(UserIndex).Flags.TargetNpc
-            
             
             If tN > 0 Then
                 If Npclist(tN).Attackable = 0 Then Exit Sub
@@ -3456,7 +3332,6 @@ Select Case UCase$(Left$(rdata, 4))
             incremento = val(ReadField(i, rdata, 44))
             
             If incremento < 0 Then
-                'Call SendData(ToAll, 0, 0, "||Los Dioses han desterrado a " & UserList(UserIndex).Name & FONTTYPE_INFO)
                 Call LogHackAttemp(UserList(UserIndex).Name & " IP:" & UserList(UserIndex).ip & " trato de hackear los skills.")
                 UserList(UserIndex).Stats.SkillPts = 0
                 Call CloseSocket(UserIndex)
@@ -3467,8 +3342,6 @@ Select Case UCase$(Left$(rdata, 4))
         Next i
         
         If sumatoria > UserList(UserIndex).Stats.SkillPts Then
-            'UserList(UserIndex).Flags.AdministrativeBan = 1
-            'Call SendData(ToAll, 0, 0, "||Los Dioses han desterrado a " & UserList(UserIndex).Name & FONTTYPE_INFO)
             Call LogHackAttemp(UserList(UserIndex).Name & " IP:" & UserList(UserIndex).ip & " trato de hackear los skills.")
             Call CloseSocket(UserIndex)
             Exit Sub
@@ -3653,7 +3526,6 @@ Select Case UCase$(Left$(rdata, 5))
         Exit Sub
 End Select
 
-
 Select Case UCase$(Left$(rdata, 6))
     Case "/DESC "
         rdata = Right$(rdata, Len(rdata) - 6)
@@ -3794,7 +3666,6 @@ Select Case UCase$(Left$(rdata, 8))
         Exit Sub
 End Select
 
-
 Select Case UCase$(Left$(rdata, 9))
     Case "SOLICITUD"
          rdata = Right$(rdata, Len(rdata) - 9)
@@ -3834,7 +3705,6 @@ Select Case UCase$(Left$(rdata, 9))
          Exit Sub
 End Select
 
-
 Select Case UCase$(Left$(rdata, 11))
     Case "/DEPOSITAR " 'DEPOSITAR ORO EN EL BANCO
         '¿Esta el user muerto? Si es asi no puede comerciar
@@ -3873,12 +3743,9 @@ Select Case UCase$(Left$(rdata, 11))
         Exit Sub
 End Select
 
-
-
 '>>>>>>>>>>>>>>>>>>>>>> SOLO ADMINISTRADORES <<<<<<<<<<<<<<<<<<<
  If UserList(UserIndex).Flags.Privilegios = 0 Then Exit Sub
 '>>>>>>>>>>>>>>>>>>>>>> SOLO ADMINISTRADORES <<<<<<<<<<<<<<<<<<<
-
 
 '<<<<<<<<<<<<<<<<<<<< Consejeros <<<<<<<<<<<<<<<<<<<<
 
@@ -4155,7 +4022,6 @@ If UCase$(Left$(rdata, 7)) = "/UNBAN " Then
     Exit Sub
 End If
 
-
 'Teleportar
 If UCase$(Left$(rdata, 7)) = "/TELEP " Then
     rdata = Right$(rdata, Len(rdata) - 7)
@@ -4199,9 +4065,7 @@ If UCase$(Left$(rdata, 5)) = "/IRA " Then
         Exit Sub
     End If
     
-
     Call WarpUserChar(UserIndex, UserList(tIndex).Pos.Map, UserList(tIndex).Pos.X, UserList(tIndex).Pos.Y + 1, True)
-    
     
     Call SendData(ToIndex, tIndex, 0, "||" & UserList(UserIndex).Name & " se ha trasportado hacia donde te encontras." & FONTTYPE_INFO)
     Call LogGM(UserList(UserIndex).Name, "/IRA " & UserList(tIndex).Name & " Mapa:" & UserList(tIndex).Pos.Map & " X:" & UserList(tIndex).Pos.X & " Y:" & UserList(tIndex).Pos.Y)
@@ -4281,10 +4145,6 @@ If UCase$(Left$(rdata, 6)) = "/RMSG " Then
     Exit Sub
 End If
 
-
-
-
-
 '<<<<<<<<<<<<<<<<<<<<< Dioses >>>>>>>>>>>>>>>>>>>>>>>>
 '<<<<<<<<<<<<<<<<<<<<< Dioses >>>>>>>>>>>>>>>>>>>>>>>>
 '<<<<<<<<<<<<<<<<<<<<< Dioses >>>>>>>>>>>>>>>>>>>>>>>>
@@ -4315,7 +4175,6 @@ If UCase$(Left$(rdata, 8)) = "/NICKIP " Then
     rdata = Right$(rdata, Len(rdata) - 8)
     tIndex = IP_Index(rdata)
     If tIndex > 0 Then
-'       Call SendData(ToIndex, UserIndex, 0, "||El nick del ip " & rdata & " es " & UserList(tIndex).Name & FONTTYPE_INFO)
     End If
     Exit Sub
 End If
@@ -4465,7 +4324,6 @@ If UCase$(Left$(rdata, 5)) = "/AC7 " Then '[Neptuno]
    Exit Sub
 End If
 
-
 'Comando para depurar la navegacion
 If UCase$(rdata) = "/NAVE" Then
     If UserList(UserIndex).Flags.Navegando = 1 Then
@@ -4550,7 +4408,6 @@ If UCase$(Left$(rdata, 5)) = "/MOD " Then
                 Exit Sub
             End If
    
-       
         Case "BODY"
             Call ChangeUserChar(ToMap, 0, UserList(tIndex).Pos.Map, tIndex, val(Arg2), UserList(tIndex).Char.Head, UserList(tIndex).Char.Heading, UserList(UserIndex).Char.WeaponAnim, UserList(UserIndex).Char.ShieldAnim, UserList(UserIndex).Char.CascoAnim)
             Exit Sub
@@ -4574,12 +4431,10 @@ If UCase$(Left$(rdata, 5)) = "/MOD " Then
     Exit Sub
 End If
 
-
 If UCase$(Left$(rdata, 9)) = "/DOBACKUP" Then
     Call DoBackUp
     Exit Sub
 End If
-
 
 If UCase$(Left$(rdata, 11)) = "/BORRAR SOS" Then
     Call Ayuda.Reset
@@ -4596,16 +4451,12 @@ If UCase$(rdata) = "/PASSDAY" Then
     Exit Sub
 End If
 
-
 Exit Sub
-
 
 ErrorHandler:
 Call LogError("HandleData. CadOri:" & CadenaOriginal & " Nom:" & UserList(UserIndex).Name & "UI:" & UserIndex & " N: " & Err.Number & " D: " & Err.Description)
 Call CloseSocket(UserIndex)
  
- 
-
 End Sub
 
 Sub ReloadSokcet()
@@ -4614,7 +4465,6 @@ On Error GoTo errhandler
 
     frmMain.Socket1.Cleanup
     Call ConfigListeningSocket(frmMain.Socket1, puerto)
-
 
 Exit Sub
 errhandler:

@@ -402,7 +402,6 @@ PoderAtaqueWresterling = (PoderAtaqueTemp + (2.5 * Maximo(UserList(UserIndex).St
 
 End Function
 
-
 Public Function UserImpactoNpc(ByVal UserIndex As Integer, ByVal NpcIndex As Integer) As Boolean
 Dim PoderAtaque As Long
 Dim Arma As Integer
@@ -422,7 +421,6 @@ Else 'Peleando con puï¿½os
     PoderAtaque = PoderAtaqueWresterling(UserIndex)
 End If
 
-
 ProbExito = Maximo(10, Minimo(90, 50 + ((PoderAtaque - Npclist(NpcIndex).PoderEvasion) * 0.4)))
 
 UserImpactoNpc = (RandomNumber(1, 100) <= ProbExito)
@@ -438,7 +436,6 @@ If UserImpactoNpc Then
         Call SubirSkill(UserIndex, Wresterling)
     End If
 End If
-
 
 End Function
 
@@ -482,7 +479,6 @@ End If
 
 End Function
 
-
 Public Function CalcularDaño(ByVal UserIndex As Integer, Optional ByVal NpcIndex As Integer = 0) As Long
 Dim DañoArma As Long, DañoUsuario As Long, Arma As ObjData, ModifClase As Single
 Dim proyectil As ObjData
@@ -490,7 +486,6 @@ Dim DañoMaxArma As Long
 
 If UserList(UserIndex).Invent.WeaponEqpObjIndex > 0 Then
     Arma = ObjData(UserList(UserIndex).Invent.WeaponEqpObjIndex)
-    
     
     ' Ataca a un npc?
     If NpcIndex > 0 Then
@@ -571,12 +566,9 @@ If Daño < 0 Then Daño = 0
 
 Npclist(NpcIndex).Stats.MinHP = Npclist(NpcIndex).Stats.MinHP - Daño
 
-
 If Npclist(NpcIndex).Stats.MinHP < 0 Then Npclist(NpcIndex).Stats.MinHP = 0
 Call AvisarVidaNPC(NpcIndex)
 Call SendData(ToIndex, UserIndex, 0, "||Has golpeado a la criatura por " & Daño & " (" & Npclist(NpcIndex).Stats.MinHP & "/" & Npclist(NpcIndex).Stats.MaxHP & ")" & FONTTYPE_FIGHT)
-
-'Call SendData(ToIndex, UserIndex, 0, "U2" & Daño)
 
 If Npclist(NpcIndex).Stats.MinHP > 0 Then
     'Trata de Apuñalar por la espalda al enemigo
@@ -586,7 +578,6 @@ If Npclist(NpcIndex).Stats.MinHP > 0 Then
     End If
 End If
 
- 
 If Npclist(NpcIndex).Stats.MinHP <= 0 Then
           
           ' Si era un Dragon perdemos la espada matadragones
@@ -608,14 +599,12 @@ End If
 
 End Sub
 
-
 Public Sub NpcDaño(ByVal NpcIndex As Integer, ByVal UserIndex As Integer)
 
 Dim Daño As Integer, Lugar As Integer, absorbido As Integer, npcfile As String
 Dim antDaño As Integer, defbarco As Integer
 Dim Obj As ObjData
 Dim defCaballo As Integer
-
 
 Daño = RandomNumber(Npclist(NpcIndex).Stats.MinHIT, Npclist(NpcIndex).Stats.MaxHIT)
 antDaño = Daño
@@ -729,12 +718,8 @@ End If
 
 Npclist(NpcIndex).CanAttack = 0
     
-    
-   
 If Npclist(NpcIndex).Flags.Snd1 > 0 Then Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & Npclist(NpcIndex).Flags.Snd1)
         
-     
-    
 If NpcImpacto(NpcIndex, UserIndex) Then
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_IMPACTO)
     
@@ -779,14 +764,15 @@ Call AvisarVidaNPC(Victima)
 
 If Npclist(Victima).Stats.MinHP < 1 Then
         
-        If Npclist(atacante).Flags.AttackedBy <> "" Then
-            Npclist(atacante).Movement = Npclist(atacante).Flags.OldMovement
-            Npclist(atacante).Hostile = Npclist(atacante).Flags.OldHostil
-        Else
-            Npclist(atacante).Movement = Npclist(atacante).Flags.OldMovement
-        End If
+        Npclist(atacante).Movement = Npclist(atacante).Flags.OldMovement
+        If Npclist(atacante).Flags.AttackedBy <> "" Then Npclist(atacante).Hostile = Npclist(atacante).Flags.OldHostil
         
-        Call FollowAmo(atacante)
+        ' solo las mascotas vuelven con su amo: una criatura que mata a una mascota sigue como estaba
+        If Npclist(atacante).MaestroUser > 0 Then
+            Call FollowAmo(atacante)
+        Else
+            Npclist(atacante).TargetNpc = 0
+        End If
         
         Call MuereNpc(Victima, Npclist(atacante).MaestroUser)
 End If
@@ -805,7 +791,6 @@ Else
 End If
 
 If Npclist(atacante).Flags.Snd1 > 0 Then Call SendData(ToNPCArea, atacante, Npclist(atacante).Pos.Map, "TW" & Npclist(atacante).Flags.Snd1)
-
 
 If NpcImpactoNpc(atacante, Victima) Then
     
@@ -853,9 +838,6 @@ If UserImpactoNpc(UserIndex, NpcIndex) Then
     ' el golpe del arma y, si lo tiene, el quejido de la criatura
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_IMPACTO2)
     If Npclist(NpcIndex).Flags.Snd2 > 0 Then Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & Npclist(NpcIndex).Flags.Snd2)
-    
-    
-    
     
     Call UserDañoNpc(UserIndex, NpcIndex)
    
@@ -923,11 +905,9 @@ If UserList(UserIndex).Flags.PuedeAtacar = 1 Then
         Exit Sub
     End If
     
-    
     Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SOUND_SWING)
     Call SendUserStatsBox(UserIndex)
 End If
-
 
 End Sub
 
@@ -948,8 +928,6 @@ SkillTacticas = UserList(VictimaIndex).Stats.UserSkills(Tacticas)
 SkillDefensa = UserList(VictimaIndex).Stats.UserSkills(Defensa)
 
 Arma = UserList(AtacanteIndex).Invent.WeaponEqpObjIndex
-
-'proyectil = ObjData(Arma).proyectil = 1
 
 'Calculamos el poder de evasion...
 UserPoderEvasion = PoderEvasion(VictimaIndex)
@@ -1020,7 +998,6 @@ If Distancia(UserList(AtacanteIndex).Pos, UserList(VictimaIndex).Pos) > MAXDISTA
    Exit Sub
 End If
 
-
 Call UsuarioAtacadoPorUsuario(AtacanteIndex, VictimaIndex)
 
 If UsuarioImpacto(AtacanteIndex, VictimaIndex) Then
@@ -1066,7 +1043,6 @@ If UserList(VictimaIndex).Flags.Cabalgando = 1 Then
      Obj = ObjData(UserList(VictimaIndex).Invent.CaballoObjIndex)
      defCaballo = RandomNumber(Obj.MinDef, Obj.MaxDef)
 End If
-
 
 Lugar = RandomNumber(1, 6)
 
@@ -1115,7 +1091,6 @@ If UserList(AtacanteIndex).Flags.Hambre = 0 And UserList(AtacanteIndex).Flags.Se
         End If
 End If
 
-
 If UserList(VictimaIndex).Stats.MinHP <= 0 Then
      
      Call ContarMuerte(VictimaIndex, AtacanteIndex)
@@ -1133,10 +1108,8 @@ If UserList(VictimaIndex).Stats.MinHP <= 0 Then
      Call ActStats(VictimaIndex, AtacanteIndex)
 End If
         
-
 'Controla el nivel del usuario
 Call CheckUserLevel(AtacanteIndex)
-
 
 End Sub
 
@@ -1154,14 +1127,10 @@ If UserList(AttackerIndex).GuildInfo.GuildName = "" Or UserList(VictimIndex).Gui
           Call AddtoVar(UserList(AttackerIndex).Reputacion.NobleRep, vlNoble, MAXREP)
     End If
     
-    
 Else 'Tiene clan
 
-    'If Not UserList(AttackerIndex).GuildRef.IsEnemy(UserList(VictimIndex).GuildInfo.GuildName) Then
-        
             If Not Criminal(AttackerIndex) And Not Criminal(VictimIndex) Then
                     Call VolverCriminal(AttackerIndex)
-            'End If
             
             If Not Criminal(VictimIndex) Then
                   Call AddtoVar(UserList(AttackerIndex).Reputacion.BandidoRep, vlASALTO, MAXREP)
@@ -1177,16 +1146,12 @@ Else 'Tiene clan
                   Call AddtoVar(UserList(AttackerIndex).Reputacion.NobleRep, vlNoble, MAXREP)
             End If
             
-            'Call GiveGuildPoints(1, AttackerIndex, False)
-    
     End If
     
-
 End If
 
 Call AllMascotasAtacanUser(AttackerIndex, VictimIndex)
 Call AllMascotasAtacanUser(VictimIndex, AttackerIndex)
-
 
 End Sub
 
@@ -1260,9 +1225,6 @@ If UserList(AttackerIndex).Flags.Seguro Then
         End If
 End If
    
-
 PuedeAtacar = True
 
 End Function
-
-
