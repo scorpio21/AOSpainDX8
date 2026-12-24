@@ -209,9 +209,10 @@ Private Sub ActualizarDibujoPJ(ByVal Index As Integer)
     If Muerto = 1 Then
         Body = 8
         Head = 500
-        XBody = 28
+        Casco = 0
+        Shield = 0
+        Weapon = 0
         YBody = 38
-        BBody = 35
     End If
     
     ' Cuerpo (heading 3 = Sur, orientacion por defecto)
@@ -235,7 +236,6 @@ End If
     If Muerto = 0 And Body > 0 And Body <= UBound(BodyData) Then
         YYY = BodyData(Body).HeadOffset.Y
     End If
-    If Muerto = 1 Then YYY = -9
 
     Dim BodyGrhIndex As Long
 Dim BodyFrameIndex As Long
@@ -258,6 +258,8 @@ End If
 
 Pos = YYY + BodyHeight
     YHead = Pos + 8
+    ' El fantasma se coloca como en el mapa: cabeza centrada sobre el cuerpo
+    If Muerto = 1 And Body <= UBound(BodyData) Then YHead = YBody + BodyHeight - 16 + BodyData(Body).HeadOffset.Y
     ' Cabeza
     If Head > 0 And Head <= UBound(HeadData) Then
         Grh = HeadData(Head).Head(3)
