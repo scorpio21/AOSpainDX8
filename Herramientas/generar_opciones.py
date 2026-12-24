@@ -14,9 +14,9 @@ SALIDA = GRAF / "Opciones"
 if __name__ == "__main__":
     SALIDA.mkdir(exist_ok=True)
     guardar = lambda im, n: im.save(SALIDA / f"{n}.jpg", quality=95, subsampling=0)
-    img = ventana(352, "Opciones", (), ())
+    img = ventana(392, "Opciones", (), ())
     d = ImageDraw.Draw(img)
-    for i, s in enumerate(("Música", "Efectos", "Ambiente", "Voces")):
+    for i, s in enumerate(("Música", "Efectos", "Ambiente", "Voces", "Pájaros")):
         y = 82 + i * 40
         rotulo(d, 40, y, s, 15)
         campo(d, 140, y - 5, 190, 11)

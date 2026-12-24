@@ -3,7 +3,7 @@ Begin VB.Form frmOpciones
    BackColor       =   &H001D0C10&
    BorderStyle     =   0  'None
    Caption         =   "Opciones"
-   ClientHeight    =   5280
+   ClientHeight    =   5880
    ClientLeft      =   0
    ClientTop       =   0
    ClientWidth     =   6300
@@ -11,7 +11,7 @@ Begin VB.Form frmOpciones
    Icon            =   "frmOpciones.frx":0000
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
-   ScaleHeight     =   352
+   ScaleHeight     =   392
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   420
    ShowInTaskbar   =   0   'False
@@ -180,25 +180,66 @@ Begin VB.Form frmOpciones
       Top             =   2925
       Width           =   660
    End
+   Begin VB.Shape mando 
+      BackColor       =   &H00F0D6E2&
+      BackStyle       =   1  'Opaque
+      BorderColor     =   &H0080D0F0&
+      Height          =   285
+      Index           =   4
+      Left            =   4800
+      Top             =   3495
+      Width           =   150
+   End
+   Begin VB.Shape nivel 
+      BackColor       =   &H00C0508C&
+      BackStyle       =   1  'Opaque
+      BorderStyle     =   0  'Transparent
+      Height          =   135
+      Index           =   4
+      Left            =   2115
+      Top             =   3570
+      Width           =   2820
+   End
+   Begin VB.Label valor 
+      Alignment       =   1  'Right Justify
+      BackStyle       =   0  'Transparent
+      Caption         =   "100%"
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   9
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00F0D6E2&
+      Height          =   240
+      Index           =   4
+      Left            =   5040
+      TabIndex        =   4
+      Top             =   3525
+      Width           =   660
+   End
    Begin VB.Image boton 
       Height          =   540
       Index           =   0
       Left            =   600
-      Top             =   3600
+      Top             =   4200
       Width           =   2400
    End
    Begin VB.Image boton 
       Height          =   540
       Index           =   1
       Left            =   3300
-      Top             =   3600
+      Top             =   4200
       Width           =   2400
    End
    Begin VB.Image boton 
       Height          =   540
       Index           =   2
       Left            =   600
-      Top             =   4380
+      Top             =   4980
       Width           =   5100
    End
 End
@@ -254,7 +295,7 @@ Private Sub Form_Load()
     Me.Picture = LoadPicture(App.Path & CARPETA & "Opciones.jpg")
     Encendido = -1
     Moviendo = -1
-    For i = 0 To 3
+    For i = 0 To 4
         Call PintarBarra(i)
     Next i
 End Sub
@@ -321,7 +362,7 @@ End Sub
 Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
     Dim i As Integer
     If Button <> vbLeftButton Then Exit Sub
-    For i = 0 To 3
+    For i = 0 To 4
         If Abs(Y - (82 + i * 40)) <= 12 And X >= BARRA_X - 8 And X <= BARRA_X + BARRA_ANCHO + 8 Then
             Moviendo = i
             Call MoverBarra(X)

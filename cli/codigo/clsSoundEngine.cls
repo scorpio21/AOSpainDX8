@@ -1242,7 +1242,8 @@ Private Sub Clima_Sonar()
     Clima_Bucle nieve_buffer, "viento_nieve.wav", ClimaAqui = ecNieve And Fx = 0, Limitar(Volumen - 700)
     Clima_Bucle arena_buffer, "viento_arena.wav", ClimaAqui = ecArena And Fx = 0, Limitar(Volumen - 300)
 
-    Clima_Bucle pajaros_buffer, "pajaros.wav", FuerzaPajaros > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaPajaros * 100) - 500)
+    ' los pajaros tienen su propio volumen en Opciones
+    Clima_Bucle pajaros_buffer, "pajaros.wav", FuerzaPajaros > 0 And Fx = 0, Limitar(Decibelios(VolSonido(vsPajaros)) + Decibelios(FuerzaPajaros * 100) - 1000)
     Clima_Bucle grillos_buffer, "grillos.wav", FuerzaGrillos > 0 And Fx = 0, Limitar(Opciones.AmbientVol + Decibelios(FuerzaGrillos * 100) - 700)
 End Sub
 

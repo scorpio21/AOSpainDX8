@@ -32,14 +32,15 @@ Public Enum eVolSonido
     vsEfectos = 1
     vsAmbiente = 2
     vsVoces = 3
+    vsPajaros = 4
 End Enum
-Public VolSonido(0 To 3) As Integer
+Public VolSonido(0 To 4) As Integer
 
 Public Sub CargarVolumenes()
     Dim i As Integer, Texto As String
-    For i = 0 To 3
+    For i = 0 To 4
         Texto = GetVar(App.Path & "\Init\sonido.ini", "VOLUMEN", "Vol" & i)
-        VolSonido(i) = IIf(Len(Trim$(Texto)) = 0, 100, Val(Texto))
+        VolSonido(i) = IIf(Len(Trim$(Texto)) = 0, IIf(i = vsPajaros, 35, 100), Val(Texto))
         If VolSonido(i) < 0 Then VolSonido(i) = 0
         If VolSonido(i) > 100 Then VolSonido(i) = 100
     Next i
@@ -48,7 +49,7 @@ End Sub
 
 Public Sub GuardarVolumenes()
     Dim i As Integer
-    For i = 0 To 3
+    For i = 0 To 4
         WriteVar App.Path & "\Init\sonido.ini", "VOLUMEN", "Vol" & i, CStr(VolSonido(i))
     Next i
 End Sub
