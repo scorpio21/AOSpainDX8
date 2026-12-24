@@ -1,0 +1,12 @@
+Sonidos de golpes y criaturas
+
+Licencia CC0 (dominio publico), de https://opengameart.org/content/ :
+- rpg-sound-pack, de artisticdude
+- 80-cc0-rpg-sfx, 80-cc0-creature-sfx y 80-cc0-creture-sfx-2, de rubberduck
+- 20-sword-sound-effects-attacks-and-clashes, de StarNinjas
+
+Versiones nuevas de golpes: 2_2, 2_3, 10_2, 10_3, 12_2, 12_3, 37_2 y 37_3.
+Criaturas (ataque, dano y muerte): 220 lobo, 223 no muerto, 226 espectro, 229 insecto,
+232 reptil, 235 ogro, 238 duende, 241 gigante, 244 bestia, 247 demonio, 250 fango,
+253 hombre, 256 mujer, 259 alimana y 262 ave.
+Se preparan con Herramientas/adaptar_combate.py, que dice de que fichero sale cada uno.

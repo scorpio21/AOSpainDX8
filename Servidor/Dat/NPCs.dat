@@ -54,6 +54,9 @@ AfectaParalisis=1
 
 [NPC2]
 Name=Gallo
+Snd1=262
+Snd2=263
+Snd3=264
 Head=0
 Body=5
 Heading=3
@@ -170,6 +173,9 @@ AfectaParalisis=1
 
 [NPC8]
 Name=Guardia Imperial
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=2
 Desc=Mataré a todos los criminales.
 Head=0
@@ -197,6 +203,9 @@ PosOrig=1
 
 [NPC9]
 Name=Guardia Imperial
+Snd1=253
+Snd2=254
+Snd3=255
 Info=Movimiento random
 NpcType=2
 Desc=Mataré a todos los infieles.
@@ -227,6 +236,9 @@ PosOrig=1
 
 [NPC10]
 Name=Guardia Del Caos
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=17
 Desc=Mataré a todos los infieles.
 Head=11
@@ -1773,6 +1785,9 @@ BackUp=1
 
 [NPC74]
 Name=Águila
+Snd1=262
+Snd2=263
+Snd3=264
 Head=0
 Body=59
 Heading=3
@@ -1793,6 +1808,9 @@ AguaValida=1
 
 [NPC75]
 Name=Cuervo
+Snd1=262
+Snd2=263
+Snd3=264
 Head=0
 Body=68
 Heading=3
@@ -1813,6 +1831,9 @@ AguaValida=1
 
 [NPC76]
 Name=Hormiga
+Snd1=229
+Snd2=230
+Snd3=231
 Head=0
 Body=70
 Heading=3
@@ -1848,11 +1869,15 @@ MinHIT=2
 PoderAtaque=10
 PoderEvasion=20
 Domable=15
-Snd1=47
-Snd2=47
+Snd1=259
+Snd2=260
+Snd3=261
 
 [NPC78]
 Name=Oso pardo
+Snd1=244
+Snd2=245
+Snd3=246
 Head=0
 Body=73
 Heading=3
@@ -2190,6 +2215,9 @@ AguaValida=1
 
 [NPC91]
 Name=Gran Águila
+Snd1=262
+Snd2=263
+Snd3=264
 Head=0
 Body=59
 Heading=3
@@ -2251,6 +2279,9 @@ Sp1=24
 
 [NPC95]
 Name=Jabalí
+Snd1=244
+Snd2=245
+Snd3=246
 Head=0
 Body=150
 Heading=3
@@ -2270,6 +2301,9 @@ Domable=250
 
 [NPC96]
 Name=Tigre
+Snd1=244
+Snd2=245
+Snd3=246
 Head=0
 Body=147
 Heading=3
@@ -2291,6 +2325,9 @@ Domable=350
 
 [NPC97]
 Name=Pato
+Snd1=262
+Snd2=263
+Snd3=264
 Head=0
 Body=88
 Heading=3
@@ -3025,6 +3062,9 @@ AfectaParalisis=1
 
 [NPC144]
 Name=Rey del Castillo
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=5
 Desc=Si?
 Head=7
@@ -3051,6 +3091,9 @@ Domable=0
 
 [NPC145]
 Name=Guardia del Castillo
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=2
 Desc=Si?
 Head=0
@@ -4308,6 +4351,9 @@ Domable=0
 
 [NPC249]
 Name=Guardia Imperial
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=2
 Desc=Daré cárcel a todos los criminales.
 Head=0
@@ -4335,6 +4381,9 @@ AfectaParalisis=1
 
 [NPC250]
 Name=Guardia Del Caos
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=17
 Desc=Daré caza y asesinaré cruelmente a todos los débiles Ciudadanos.
 Head=0
@@ -4391,6 +4440,9 @@ AfectaParalisis=1
 
 [NPC253]
 Name=Rey de los Demonios
+Snd1=247
+Snd2=248
+Snd3=249
 NpcType=34
 Head=16
 Body=63
@@ -4417,6 +4469,9 @@ magiainvisible=1
 
 [NPC254]
 Name=Rey de los Angeles
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=35
 Head=16
 Body=63
@@ -4443,6 +4498,9 @@ magiainvisible=1
 
 [NPC255]
 Name=Medusa Corsaria
+Snd1=256
+Snd2=257
+Snd3=258
 NpcType=36
 Body=151
 Heading=3
@@ -4468,6 +4526,9 @@ magiainvisible=1
 
 [NPC256]
 Name=Medusa Pirata
+Snd1=256
+Snd2=257
+Snd3=258
 NpcType=37
 Body=151
 Heading=3
@@ -4687,6 +4748,9 @@ AfectaParalisis=1
 
 [NPC271]
 Name=Guardia Templario
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=2
 Desc=Mataré a todos los criminales.
 Head=0
@@ -4717,6 +4781,9 @@ PosOrig=1
 
 [NPC272]
 Name=Guardia Del Caos
+Snd1=253
+Snd2=254
+Snd3=255
 NpcType=17
 Desc=Daré caza y asesinaré cruelmente a todos los débiles Ciudadanos.
 Head=0

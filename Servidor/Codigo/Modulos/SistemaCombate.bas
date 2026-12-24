@@ -850,11 +850,9 @@ Call NpcAtacado(NpcIndex, UserIndex)
 
 If UserImpactoNpc(UserIndex, NpcIndex) Then
     
-    If Npclist(NpcIndex).Flags.Snd2 > 0 Then
-        Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & Npclist(NpcIndex).Flags.Snd2)
-    Else
-        Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_IMPACTO2)
-    End If
+    ' el golpe del arma y, si lo tiene, el quejido de la criatura
+    Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_IMPACTO2)
+    If Npclist(NpcIndex).Flags.Snd2 > 0 Then Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & Npclist(NpcIndex).Flags.Snd2)
     
     
     

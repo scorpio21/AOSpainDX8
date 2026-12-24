@@ -500,7 +500,7 @@ Sub HandleData(ByVal Rdata As String)
             If Fx = 0 Then
                 Rdata = Right$(Rdata, Len(Rdata) - 2)
                 ' TW sonido[,x,y]
-                Call PlayWaveDS(Val(ReadField(1, Rdata, 44)) & ".wav", Val(ReadField(2, Rdata, 44)), Val(ReadField(3, Rdata, 44)))
+                Call PlayWaveDS(VersionWav(Val(ReadField(1, Rdata, 44))), Val(ReadField(2, Rdata, 44)), Val(ReadField(3, Rdata, 44)))
             End If
             Exit Sub
         Case "GL" 'Lista de guilds

@@ -60,6 +60,28 @@ Public Function Decibelios(ByVal Porcentaje As Integer) As Long
 End Function
 
 ' Reproduce un efecto mezclado con los demas. Con X e Y, segun la distancia al jugador.
+' Un sonido puede tener varias versiones: N.wav, N_2.wav, N_3.wav... Elige una al azar,
+' sin repetir la ultima.
+Public Function VersionWav(ByVal N As Long) As String
+    Static Versiones(1 To 400) As Integer, Ultima(1 To 400) As Integer
+    Dim v As Integer
+
+    VersionWav = N & ".wav"
+    If N < 1 Or N > 400 Then Exit Function
+    If Versiones(N) = 0 Then
+        v = 1
+        Do While Len(Dir$(DirSound & N & "_" & (v + 1) & ".wav")) > 0
+            v = v + 1
+        Loop
+        Versiones(N) = v
+    End If
+    If Versiones(N) = 1 Then Exit Function
+    v = Int(Rnd * Versiones(N)) + 1
+    If v = Ultima(N) Then v = (v Mod Versiones(N)) + 1
+    Ultima(N) = v
+    If v > 1 Then VersionWav = N & "_" & v & ".wav"
+End Function
+
 Public Sub PlayWaveDS(File As String, Optional ByVal X As Integer = 0, Optional ByVal Y As Integer = 0)
     Dim Volumen As Long, Lado As Long
 
