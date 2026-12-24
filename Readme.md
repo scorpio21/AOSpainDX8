@@ -28,9 +28,10 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 
 **Sonido**
 - Los efectos se mezclan sin cortarse, y se oyen más flojos y hacia un lado según dónde ocurren.
+- Al arrancar suena la música de introducción y al entrar, la de cada mapa.
 - Cada tipo de magia tiene su sonido.
 - Las criaturas suenan según su familia al atacar, al recibir daño y al morir, y los golpes alternan varias versiones.
-- Los pasos cambian con el suelo: hierba, arena, nieve, piedra, madera y tierra.
+- Los pasos cambian con el suelo: hierba, arena, nieve, piedra, madera y tierra. Si existen sonidos propios en `cli/Wav/PasosLocal/`, el cliente usa esos.
 - Comerciantes y banqueros hablan en español de España.
 - La ventana de opciones tiene un volumen para la música, los efectos, el ambiente, las voces y los pájaros.
 
@@ -38,9 +39,17 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - Panel movible, flechas que guían hasta el NPC y marcas **!** y **?** sobre los que tienen misiones.
 - Algunas forman cadenas y piden terminar otra antes. Están todas en la [wiki de misiones](docs/wiki/Misiones.md).
 
+**Vales de viaje**
+- El Mercader vende un vale de un solo uso para cada mazmorra.
+- Al usarlo, una flecha sigue los caminos hasta la entrada y avisa si hace falta navegar. El vale se gasta al llegar.
+
 **Cuentas y ventanas**
-- Panel de cuenta con sus personajes; `/salir` devuelve a él.
-- Ventanas con diseño propio para crear, recuperar y eliminar la cuenta, crear personaje, comercio, bóveda, intercambio, habilidades y avisos.
+- Panel de cuenta con sus personajes; `/salir` devuelve a él tras una cuenta atrás de 10 segundos, que se cancela al moverse.
+- Ventanas ilustradas para la cuenta, el personaje, el comercio, la bóveda, los oficios, los clanes, el foro, las estadísticas y la ayuda, entre otras.
+
+**Nombres y muerte**
+- El nombre y las palabras mágicas indican quién es cada uno: azul el ciudadano, rojo el criminal, blanco el newbie y amarillo el GM.
+- El sacerdote resucita y cura al muerto que se le acerca, sin tener que hacer clic.
 
 **Inventario**
 - Arrastra un objeto a otra casilla para moverlo, o a la pantalla del juego para tirarlo.
@@ -49,6 +58,9 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 **Mapa del mundo** (tecla **F2**)
 - Muestra dónde estás y, al hacer clic en un mapa, sus criaturas, sus datos y lo que sueltan.
 - Casillas **Dungeons** (mazmorras) y **Referencias** (nombres), y buscador por número de mapa, nombre o criatura.
+
+**Invocaciones**
+- Los elementales atacan cuando atacas o te atacan, rodean los obstáculos y también pueden morir.
 
 **Comportamiento de las criaturas**
 - Las hostiles llevan una barra de vida.
@@ -60,14 +72,17 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 ```
 ├── cli/                 Cliente
 │   ├── Client.vbp       Proyecto VB6
-│   ├── codigo/          Código fuente: formularios, Modulos y modulos_de_clases
+│   ├── codigo/          Código fuente
+│   │   ├── formularios/
+│   │   ├── Modulos/
+│   │   └── modulos_de_clases/
 │   ├── Init/            Configuración e índices gráficos
 │   ├── Graficos/        Imágenes
 │   ├── Wav/             Sonidos, voces y pasos
 │   └── Mapas/           Mapas del cliente
 ├── Servidor/            Servidor
 │   ├── SERVER.VBP       Proyecto VB6
-│   ├── Codigo/          Código fuente: formularios, Modulos y modulos_de_clases
+│   ├── Codigo/          Código fuente, con las mismas tres carpetas
 │   ├── Dat/             Datos del juego (objetos, criaturas, ciudades)
 │   ├── Maps/            Mapas del servidor
 │   └── Server.ini       Configuración
@@ -118,6 +133,24 @@ python Herramientas/generar_vecinos.py
 
 Actualiza `cli/Init/vecinos.ini` y `Servidor/Dat/vecinos.ini`. Las uniones que no encajan en la rejilla se listan al terminar y conservan el cambio de mapa tradicional.
 
+### Vales de viaje
+
+Las rutas de las flechas se calculan de antemano. Ejecútalo después de cambiar salidas, bloqueos o agua de algún mapa, y reinicia el servidor:
+
+```powershell
+python Herramientas/generar_vales.py
+```
+
+Actualiza `Servidor/Dat/Vales.dat`. Si el mapa tiene copia en `Servidor/WorldBackUp/`, el servidor carga esa y hay que cambiarla también.
+
+### Panel de herramientas
+
+Una ventana para ejecutar los generadores sin escribir órdenes:
+
+```powershell
+pythonw Herramientas/panel.pyw
+```
+
 ### Mapa del mundo del juego
 
 Los datos de la tecla F2 se generan a partir de los mapas y las criaturas. Requiere Python con Pillow:
@@ -140,6 +173,9 @@ Cada script explica su uso en las primeras líneas.
 
 | Script de `Herramientas/` | Qué genera |
 |---|---|
+| `generar_ventanas_juego.py` | Ventanas ilustradas del juego y posición de sus controles |
+| `generar_presentacion.py` | Pantallas de presentación |
+| `generar_mapa_mundo.py` | Imagen de todos los mapas unidos (`docs/mapa-mundo.png`) |
 | `generar_mazmorras.py` | Lista de mapas sin día ni noche |
 | `generar_wiki.py` | Wiki de misiones |
 | `generar_crear_personaje.py`, `generar_ventanas_cuenta.py`, `generar_opciones.py` | Imágenes de las ventanas |
