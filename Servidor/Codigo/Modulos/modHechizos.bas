@@ -950,3 +950,25 @@ Else
 End If
 
 End Sub
+
+' Arrastrar un hechizo a otra casilla: se cambian entre si (o se mueve a un hueco)
+Public Sub IntercambiarHechizos(ByVal UserIndex As Integer, ByVal Origen As Integer, ByVal Destino As Integer)
+    Dim Primero As Integer, Segundo As Integer
+
+    If Origen < 1 Or Origen > MAXUSERHECHIZOS Then Exit Sub
+    If Destino < 1 Or Destino > MAXUSERHECHIZOS Or Destino = Origen Then Exit Sub
+
+    With UserList(UserIndex)
+        Primero = .Stats.UserHechizos(Origen)
+        Segundo = .Stats.UserHechizos(Destino)
+        ChangeUserHechizo UserIndex, Origen, Segundo
+        ChangeUserHechizo UserIndex, Destino, Primero
+
+        ' Si hay un hechizo esperando objetivo, tiene que seguir siendo el mismo
+        If .Flags.Hechizo = Origen Then
+            .Flags.Hechizo = Destino
+        ElseIf .Flags.Hechizo = Destino Then
+            .Flags.Hechizo = Origen
+        End If
+    End With
+End Sub

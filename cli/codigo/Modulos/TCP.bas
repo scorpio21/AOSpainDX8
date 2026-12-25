@@ -758,6 +758,7 @@ Sub HandleData(ByVal Rdata As String)
             Else
                 frmMain.hlst.List(Slot - 1) = ReadField(3, Rdata, 44)
             End If
+            RejillaPintarCasilla frmMain.picHech, Slot, UserHechizos(Slot), frmMain.hlst.ListIndex + 1
             Exit Sub
         Case "ATR"               ' >>>>> Recibir Atributos del Personaje :: ATR
             Rdata = Right$(Rdata, Len(Rdata) - 3)

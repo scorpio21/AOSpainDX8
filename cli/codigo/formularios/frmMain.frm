@@ -232,6 +232,23 @@ Begin VB.Form frmMain
          Visible         =   0   'False
          Width           =   2745
       End
+      Begin VB.PictureBox picHech 
+         Appearance      =   0  'Flat
+         AutoRedraw      =   -1  'True
+         BackColor       =   &H00000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H00FFFFFF&
+         Height          =   2700
+         Left            =   375
+         ScaleHeight     =   180
+         ScaleMode       =   3  'Pixel
+         ScaleWidth      =   180
+         TabIndex        =   905
+         TabStop         =   0   'False
+         Top             =   2085
+         Visible         =   0   'False
+         Width           =   2700
+      End
       Begin VB.Image Image1 
          Height          =   300
          Index           =   4
@@ -974,6 +991,48 @@ Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single,
     ConvertCPtoTP X, Y, tX, tY
 End Sub
 
+' Rejilla de hechizos: clic para elegir y nombre al pasar el raton
+Private Sub picHech_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    RejillaPulsar Button, X, Y, hlst
+End Sub
+
+Private Sub picHech_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Dim Origen As Integer, Destino As Integer
+    Dim FueArrastre As Boolean
+
+    Call PlayWaveDS(SND_WAV_CLICK)
+    If RejillaSoltar(X, Y, picHech, hlst, Origen, Destino, FueArrastre) Then
+        SendData "IH" & Origen & "," & Destino
+    End If
+    If FueArrastre Then Exit Sub
+
+    RejillaClick picHech, hlst, X, Y
+    SaveSetting "AOSpain", "Hechizos", "Candado", IIf(RejillaCandado, "1", "0")
+End Sub
+
+Private Sub picHech_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+    Dim Casilla As Integer
+    Dim Texto As String
+    Dim Origen As tEsquina
+
+    If RejillaMover(Button, X, Y) Then Exit Sub
+    If Button <> 0 Then Exit Sub
+    Casilla = CasillaHechizo(X, Y)
+    If Casilla = 0 Then Exit Sub
+    If Casilla = 36 Then
+        Texto = IIf(RejillaCandado, "Candado cerrado: no se pueden mover", "Candado abierto: arrastra para ordenar")
+    Else
+        If Casilla > hlst.ListCount Then Exit Sub
+        Texto = hlst.List(Casilla - 1)
+        If Texto = "(None)" Then Exit Sub
+    End If
+
+    ClientToScreen picHech.hWnd, Origen
+    Origen.X = Origen.X + ((Casilla - 1) Mod 6) * HECHIZO_LADO
+    Origen.Y = Origen.Y + ((Casilla - 1) \ 6) * HECHIZO_LADO
+    frmAviso.Mostrar Me.hWnd, Texto, Origen.X, Origen.Y, Origen.X + HECHIZO_LADO, Origen.Y + HECHIZO_LADO
+End Sub
+
 Private Sub hlst_KeyDown(KeyCode As Integer, Shift As Integer)
        KeyCode = 0
 End Sub
@@ -1047,7 +1106,7 @@ Private Sub Label4_Click()
     DespInv(1).Visible = True
     picInv.Visible = True
 
-    hlst.Visible = False
+    picHech.Visible = False
     cmdInfo.Visible = False
     CmdLanzar.Visible = False
 End Sub
@@ -1060,7 +1119,9 @@ Private Sub Label7_Click()
     DespInv(0).Visible = False
     DespInv(1).Visible = False
     picInv.Visible = False
-    hlst.Visible = True
+    RejillaCandado = (GetSetting("AOSpain", "Hechizos", "Candado", "0") = "1")
+    RejillaPintar picHech, hlst
+    picHech.Visible = True
     cmdInfo.Visible = True
     CmdLanzar.Visible = True
 End Sub
@@ -1195,7 +1256,7 @@ Private Sub RecTxt_KeyDown(KeyCode As Integer, Shift As Integer)
     If picInv.Visible Then
         picInv.SetFocus
     Else
-        hlst.SetFocus
+        picHech.SetFocus
     End If
 End Sub
 

@@ -2853,6 +2853,10 @@ Select Case UCase$(Left$(rdata, 2))
         rdata = Right$(rdata, Len(rdata) - 2)
         Call IntercambiarSlots(UserIndex, val(ReadField(1, rdata, 44)), val(ReadField(2, rdata, 44)))
         Exit Sub
+    Case "IH" 'Arrastrar un hechizo a otra casilla: IH<origen>,<destino>
+        rdata = Right$(rdata, Len(rdata) - 2)
+        Call IntercambiarHechizos(UserIndex, val(ReadField(1, rdata, 44)), val(ReadField(2, rdata, 44)))
+        Exit Sub
     Case "TI" 'Tirar item
         On Error GoTo errTirarOro
             If UserList(UserIndex).Flags.Navegando = 1 Or UserList(UserIndex).Flags.Cabalgando = 1 Or _
