@@ -39,6 +39,14 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - Panel movible, flechas que guían hasta el NPC y marcas **!** y **?** sobre los que tienen misiones.
 - Algunas forman cadenas y piden terminar otra antes. Están todas en la [wiki de misiones](docs/wiki/Misiones.md).
 
+**Oficios**
+- Ventanas propias para el yunque, la fragua, la carpintería, la sastrería y la alquimia, con lo que se puede fabricar y lo que pide cada pieza.
+- Los materiales salen de la mochila y de la bóveda del banco. Si lo fabricado no cabe en la mochila, va a la bóveda.
+- Fabricar lleva tiempo, de unos segundos a varios minutos por pieza, con hasta 100 por encargo. El personaje no se mueve mientras trabaja, el encargo sigue aunque se desconecte y, al cancelarlo, se devuelven los materiales sin usar.
+- **Sastrería**, habilidad nueva: las ovejas del corral de Nix se esquilan con tijeras, en 10 cortes. Se quedan peladas hasta que les vuelve a crecer la lana. Con las agujas se cose.
+- **Alquimia**, habilidad nueva: las hierbas y las flores del huerto de Nix se cortan con la hoz de mano y vuelven a crecer. Con el mortero y botellas vacías se preparan 10 pociones.
+- El Sastre de Ullathorpe vende las agujas y las tijeras; la Hechicera, el mortero, la hoz y las botellas.
+
 **Vales de viaje**
 - El Mercader vende un vale de un solo uso para cada mazmorra.
 - Al usarlo, una flecha sigue los caminos hasta la entrada y avisa si hace falta navegar. El vale se gasta al llegar.
@@ -133,6 +141,13 @@ python Herramientas/generar_vecinos.py
 
 Actualiza `cli/Init/vecinos.ini` y `Servidor/Dat/vecinos.ini`. Las uniones que no encajan en la rejilla se listan al terminar y conservan el cambio de mapa tradicional.
 
+### Recetas de alquimia y animales del campo
+
+Se cambian sin recompilar y se aplican al reiniciar el servidor:
+
+- `Servidor/Dat/Alquimia.dat`: ingredientes, habilidad y tiempo de cada poción.
+- `Servidor/Dat/Campo.dat`: dónde salen las ovejas, las matas de hierba y las flores.
+
 ### Vales de viaje
 
 Las rutas de las flechas se calculan de antemano. Ejecútalo después de cambiar salidas, bloqueos o agua de algún mapa, y reinicia el servidor:
@@ -174,6 +189,7 @@ Cada script explica su uso en las primeras líneas.
 | Script de `Herramientas/` | Qué genera |
 |---|---|
 | `generar_ventanas_juego.py` | Ventanas ilustradas del juego y posición de sus controles |
+| `generar_herreria.py` | Fondos de las ventanas de los oficios |
 | `generar_presentacion.py` | Pantallas de presentación |
 | `generar_mapa_mundo.py` | Imagen de todos los mapas unidos (`docs/mapa-mundo.png`) |
 | `generar_mazmorras.py` | Lista de mapas sin día ni noche |
