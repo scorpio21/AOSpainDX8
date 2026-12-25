@@ -821,7 +821,10 @@ Private Sub EliminarCuenta(ByVal UserIndex As Integer, ByVal Cuenta As String)
     If Dir$(Copia, vbDirectory) = "" Then MkDir Copia
     For i = 1 To Total
         Pj = GetVar(Ficha, "PJS", "PJ" & i)
-        If Pj <> "" Then Call MoverACopia(CharPath & UCase$(Pj) & ".chr", Copia & UCase$(Pj) & ".bak")
+        If Pj <> "" Then
+            Call MoverACopia(CharPath & UCase$(Pj) & ".chr", Copia & UCase$(Pj) & ".bak")
+            Call MercadoBorrarPersonaje(Pj)
+        End If
     Next i
     Call MoverACopia(Ficha, Copia & UCase$(Cuenta) & ".act.bak")
     Call SendData(ToIndex, UserIndex, 0, "BRCUOK")
@@ -1296,6 +1299,7 @@ Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "CFX" & UserList
 Call SendData(ToIndex, UserIndex, 0, "LOGGED")
 UserList(UserIndex).Flags.UserLogged = True
 Call EnviarEncargo(UserIndex)
+Call MercadoEntregar(UserIndex)
 Call QuestsEnviarTodo(UserIndex)
 
 Call SendGuildNews(UserIndex)
@@ -2028,6 +2032,7 @@ Select Case Left$(rdata, 4)
                     Err.Clear
                 End If
                 On Error GoTo 0
+                Call MercadoBorrarPersonaje(CharName)
             End If
             countRestantes = 0
             ' los que quedan suben un hueco; el borrado no se vuelve a escribir
@@ -2079,6 +2084,7 @@ Select Case Left$(rdata, 4)
             rt$ = App.Path & "\ChrBackUp\" & UCase$(Arg1) & ".bak"
             If FileExist(rt$, vbNormal) Then Kill rt$
             Name CharPath & UCase$(Arg1) & ".chr" As rt$
+            Call MercadoBorrarPersonaje(Arg1)
             Call SendData(ToIndex, UserIndex, 0, "BORROK")
             Exit Sub
 ExitErr1:
@@ -2889,6 +2895,7 @@ errTirarOro:
         X = CInt(Arg1)
         Y = CInt(Arg2)
         Call LookatTile(UserIndex, UserList(UserIndex).Pos.Map, X, Y)
+        Call PuertaClic(UserIndex, X, Y)
         Exit Sub
     Case "RC" 'Click derecho
         rdata = Right$(rdata, Len(rdata) - 2)
@@ -2934,6 +2941,11 @@ errTirarOro:
         End Select
         Exit Sub
 End Select
+
+If UCase$(Left$(rdata, 2)) = "ZM" Then      ' mercado
+    Call MercadoOrden(UserIndex, rdata)
+    Exit Sub
+End If
 
 Select Case UCase$(Left$(rdata, 3))
     Case "ZQA"  ' Aceptar mision
@@ -3019,7 +3031,10 @@ Select Case UCase$(Left$(rdata, 3))
         Select Case tLong
         
         Case Sastreria, Alquimia      ' tijeras con las ovejas, hoz con las plantas
-            If UserList(UserIndex).Flags.PuedeTrabajar = 0 Then Exit Sub
+            If UserList(UserIndex).Flags.PuedeTrabajar = 0 Then     ' clic demasiado seguido: se repite
+                If UserList(UserIndex).Invent.HerramientaEqpObjIndex = TIJERAS_ESQUILAR Then Call SendData(ToIndex, UserIndex, 0, "T01" & Sastreria & ",1")
+                Exit Sub
+            End If
             Call Recolectar(UserIndex, X, Y)
 
         Case Proyectiles

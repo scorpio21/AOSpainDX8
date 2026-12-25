@@ -43,9 +43,18 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - Ventanas propias para el yunque, la fragua, la carpintería, la sastrería y la alquimia, con lo que se puede fabricar y lo que pide cada pieza.
 - Los materiales salen de la mochila y de la bóveda del banco. Si lo fabricado no cabe en la mochila, va a la bóveda.
 - Fabricar lleva tiempo, de unos segundos a varios minutos por pieza, con hasta 100 por encargo. El personaje no se mueve mientras trabaja, el encargo sigue aunque se desconecte y, al cancelarlo, se devuelven los materiales sin usar.
-- **Sastrería**, habilidad nueva: las ovejas del corral de Nix se esquilan con tijeras, en 10 cortes. Se quedan peladas hasta que les vuelve a crecer la lana. Con las agujas se cose.
+- **Sastrería**, habilidad nueva: las ovejas del corral de Nix se esquilan con tijeras, un tijeretazo por clic y 10 para dejarlas peladas. La lana vuelve a crecer. Con las agujas se cose.
 - **Alquimia**, habilidad nueva: las hierbas y las flores del huerto de Nix se cortan con la hoz de mano y vuelven a crecer. Con el mortero y botellas vacías se preparan 10 pociones.
 - El Sastre de Ullathorpe vende las agujas y las tijeras; la Hechicera, el mortero, la hoz y las botellas.
+
+**Mercado**
+- En Nix, el **Subastador** está entre los dos banqueros. Con doble clic se abre el mercado, con últimas publicaciones, objetos, venta y «Lo mío».
+- Se vende a un precio fijo durante 24 o 48 horas, y el comprador no necesita que el vendedor esté conectado. El dinero y los objetos llegan al banco, al momento o al volver a entrar.
+- Publicar cuesta un 1 % del precio, que no se devuelve, y al vender se descuenta un 5 %. Máximo 10 anuncios por personaje.
+- Las pujas todavía no están.
+
+**Puertas**
+- Un clic las abre o las cierra. Se abren solas al acercarse y se cierran cuando no queda nadie al lado. Las que tienen llave siguen necesitándola.
 
 **Vales de viaje**
 - El Mercader vende un vale de un solo uso para cada mazmorra.
@@ -190,6 +199,7 @@ Cada script explica su uso en las primeras líneas.
 |---|---|
 | `generar_ventanas_juego.py` | Ventanas ilustradas del juego y posición de sus controles |
 | `generar_herreria.py` | Fondos de las ventanas de los oficios |
+| `generar_mercado.py` | Fondo de la ventana del mercado |
 | `generar_presentacion.py` | Pantallas de presentación |
 | `generar_mapa_mundo.py` | Imagen de todos los mapas unidos (`docs/mapa-mundo.png`) |
 | `generar_mazmorras.py` | Lista de mapas sin día ni noche |
@@ -214,6 +224,7 @@ Cada script explica su uso en las primeras líneas.
 
 - [Wiki de misiones](docs/wiki/Misiones.md) (se regenera con `python Herramientas/generar_wiki.py`)
 - [Diseño: misiones y panel](docs/superpowers/specs/2026-12-23-misiones-panel-design.md)
+- [Diseño: mercado y pujas](docs/superpowers/specs/2026-12-25-mercado-subastas-design.md) y su [plan](docs/superpowers/plans/2026-12-25-mercado-subastas.md)
 - [Estudio del mundo continuo](docs/estudio-mundo-continuo.md)
 - [Diseño: terreno de los mapas vecinos](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-a-design.md)
 - [Diseño: visibilidad entre mapas](docs/superpowers/specs/2026-12-23-mundo-continuo-fase-b-design.md)

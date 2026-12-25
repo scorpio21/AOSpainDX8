@@ -178,6 +178,7 @@ Public Const NPCTYPE_REVIVIR = 1
 Public Const NPCTYPE_GUARDIAS = 2
 Public Const NPCTYPE_ENTRENADOR = 3
 Public Const NPCTYPE_BANQUERO = 4
+Public Const NPCTYPE_SUBASTADOR = 30
 Public Const NPCTYPE_GUARDIASMALVADOS = 8
 Public Const NPCTYPE_GUARDIACAOS = 17   ' NPCs.dat: "Guardia Del Caos"
 
@@ -918,8 +919,6 @@ Type User
     
     Counters As UserCounters
     Encargo As tEncargo
-    Esquilando As Integer          ' oveja (NPC) a la que se le estan dando tijeretazos
-    EsquilaPos As WorldPos         ' si te mueves de aqui, lo dejas
     
     MascotasIndex(1 To MAXMASCOTAS) As Integer
     MascotasType(1 To MAXMASCOTAS) As Integer

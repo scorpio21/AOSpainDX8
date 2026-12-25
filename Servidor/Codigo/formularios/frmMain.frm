@@ -357,9 +357,10 @@ For k = 1 To LastUser
     Call RevisarNombre(k)
     Call ContarSalida(k)
     Call PasarEncargo(k)
-    Call SeguirEsquilando(k)
 Next k
 Call CrecerPlantas
+Call MercadoPasar
+Call PuertasPasar
 
 End Sub
 

@@ -659,6 +659,7 @@ If LegalPos(UserList(UserIndex).Pos.Map, nPos.X, nPos.Y, PuedeAtravesarAgua(User
     MapData(UserList(UserIndex).Pos.Map, UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y).UserIndex = UserIndex
     If UserList(UserIndex).Flags.Muerto = 1 Then Call ResucitarJuntoAlSacerdote(UserIndex)
     Call ValeActualizar(UserIndex)
+    Call PuertasAlMoverse(UserIndex)
     
 Else
     'else correct user's pos

@@ -53,7 +53,7 @@ Private Type tBrote          ' una planta cortada que volvera a salir
 End Type
 Private Brote(1 To MAX_BROTES) As tBrote
 Private Vacio(1 To MAXNPCS) As Double   ' ovejas peladas: cuando vuelve la lana
-Private Const CORTES_LANA As Integer = 10      ' tijeretazos (uno por segundo) para pelar una oveja
+Private Const CORTES_LANA As Integer = 10      ' tijeretazos (uno por clic) para pelar una oveja
 Private Cortes(1 To MAXNPCS) As Integer        ' los que lleva; se conservan si lo dejas a medias
 Private UltimoCorte(1 To MAXNPCS) As Double
 Private Const SEGUNDOS_LANA As Integer = 120    ' lo que tarda una oveja en tener lana otra vez
@@ -1670,8 +1670,11 @@ Public Sub Recolectar(ByVal UserIndex As Integer, ByVal X As Integer, ByVal Y As
     With UserList(UserIndex)
         Herramienta = .Invent.HerramientaEqpObjIndex
         If Herramienta <> TIJERAS_ESQUILAR And Herramienta <> HOZ_MANO Then Exit Sub
-        Call LookatTile(UserIndex, .Pos.Map, X, Y)
-        n = .Flags.TargetNpc
+        n = 0                                   ' el bicho pinchado, por los pies o por la cabeza
+        If InMapBounds(.Pos.Map, X, Y) Then
+            If Y < YMaxMapSize Then n = MapData(.Pos.Map, X, Y + 1).NpcIndex
+            If n = 0 Then n = MapData(.Pos.Map, X, Y).NpcIndex
+        End If
         If n = 0 Then
             Call SendData(ToIndex, UserIndex, 0, "||Ahi no hay nada que cortar." & FONTTYPE_INFO)
             Exit Sub
@@ -1704,7 +1707,7 @@ Public Sub Recolectar(ByVal UserIndex As Integer, ByVal X As Integer, ByVal Y As
 
         AlBanco = 0
         If Material = OBJ_LANA Then                  ' la lana no sale de golpe
-            Call EmpezarEsquila(UserIndex, n)
+            Call Tijeretazo(UserIndex, n)
             Exit Sub
         End If
         Cuanta = RandomNumber(2, 4) + .Stats.UserSkills(Oficio) \ 25
@@ -1719,20 +1722,35 @@ Public Sub Recolectar(ByVal UserIndex As Integer, ByVal X As Integer, ByVal Y As
     Call Cortar(n)          ' la mata desaparece y vuelve a crecer
 End Sub
 
-Private Sub EmpezarEsquila(ByVal UserIndex As Integer, ByVal n As Integer)
+' Cada clic, un corte. La oveja se queda quieta mientras le sigan dando y el cursor sigue en modo
+' esquilar, para no tener que usar las tijeras otra vez
+Private Sub Tijeretazo(ByVal UserIndex As Integer, ByVal n As Integer)
+    Dim Cuanta As Long
+
     With UserList(UserIndex)
-        If .Esquilando = n Then Exit Sub
-        If Npclist(n).Movement = 1 Then
-            Call SendData(ToIndex, UserIndex, 0, "||Ya la esta esquilando alguien." & FONTTYPE_INFO)
+        Cuanta = RandomNumber(2, 4) + .Stats.UserSkills(Sastreria) \ 20
+        If Not Entregar(UserIndex, OBJ_LANA, Cuanta) Then
+            Call SendData(ToIndex, UserIndex, 0, "||No te cabe ni en la mochila ni en el banco." & FONTTYPE_INFO)
             Exit Sub
         End If
-        Call DejarEsquila(UserIndex)
-        .Esquilando = n
-        .EsquilaPos = .Pos
-        Npclist(n).Movement = 1                  ' que se este quieta
+        Cortes(n) = Cortes(n) + 1
         UltimoCorte(n) = Ahora()
-        Call SendData(ToMap, 0, Npclist(n).Pos.Map, "ESQ" & Npclist(n).Char.CharIndex & ",1")
-        Call SendData(ToIndex, UserIndex, 0, "||Empiezas a esquilar. No te muevas..." & FONTTYPE_INFO)
+        If Npclist(n).Movement <> 1 Then
+            Npclist(n).Movement = 1
+            Call SendData(ToMap, 0, Npclist(n).Pos.Map, "ESQ" & Npclist(n).Char.CharIndex & ",1")
+        End If
+        Call SendData(ToIndex, UserIndex, 0, "||Tijeretazo " & Cortes(n) & "/" & CORTES_LANA & ": +" & Cuanta & " de lana." & IIf(AlBanco > 0, " Mochila llena: al banco.", "") & FONTTYPE_INFO)
+        Call UpdateUserInv(True, UserIndex, 0)
+
+        If Cortes(n) >= CORTES_LANA Then
+            Cortes(n) = 0
+            Vacio(n) = Ahora() + SEGUNDOS_LANA
+            Call SoltarOveja(n)
+            Call ChangeNPCChar(ToMap, 0, Npclist(n).Pos.Map, n, BODY_OVEJA_PELADA, 0, Npclist(n).Char.Heading)
+            Call SubirSkill(UserIndex, Sastreria)
+        Else
+            Call SendData(ToIndex, UserIndex, 0, "T01" & Sastreria & ",1")
+        End If
     End With
 End Sub
 
@@ -1741,48 +1759,6 @@ Private Sub SoltarOveja(ByVal n As Integer)
     If Not Npclist(n).Flags.NPCActive Or Npclist(n).Numero <> NPC_OVEJA Then Exit Sub
     Npclist(n).Movement = 2
     Call SendData(ToMap, 0, Npclist(n).Pos.Map, "ESQ" & Npclist(n).Char.CharIndex & ",0")
-End Sub
-
-Private Sub DejarEsquila(ByVal UserIndex As Integer)
-    Call SoltarOveja(UserList(UserIndex).Esquilando)
-    UserList(UserIndex).Esquilando = 0
-End Sub
-
-' Un tijeretazo cada segundo, mientras sigas quieto y con las tijeras
-Public Sub SeguirEsquilando(ByVal UserIndex As Integer)
-    Dim n As Integer, Cuanta As Long
-
-    With UserList(UserIndex)
-        n = .Esquilando
-        If n = 0 Then Exit Sub
-        If .Flags.Muerto = 1 Or .Invent.HerramientaEqpObjIndex <> TIJERAS_ESQUILAR Or _
-           .Pos.Map <> .EsquilaPos.Map Or .Pos.X <> .EsquilaPos.X Or .Pos.Y <> .EsquilaPos.Y Or _
-           Not Npclist(n).Flags.NPCActive Or Npclist(n).Numero <> NPC_OVEJA Then
-            Call DejarEsquila(UserIndex)
-            Call SendData(ToIndex, UserIndex, 0, "||Dejas de esquilar." & FONTTYPE_INFO)
-            Exit Sub
-        End If
-
-        AlBanco = 0
-        Cuanta = RandomNumber(2, 4) + .Stats.UserSkills(Sastreria) \ 20
-        If Not Entregar(UserIndex, OBJ_LANA, Cuanta) Then
-            Call DejarEsquila(UserIndex)
-            Call SendData(ToIndex, UserIndex, 0, "||No te cabe ni en la mochila ni en el banco." & FONTTYPE_INFO)
-            Exit Sub
-        End If
-        Cortes(n) = Cortes(n) + 1
-        UltimoCorte(n) = Ahora()
-        Call SendData(ToIndex, UserIndex, 0, "||Tijeretazo " & Cortes(n) & "/" & CORTES_LANA & ": +" & Cuanta & " de lana." & IIf(AlBanco > 0, " Mochila llena: al banco.", "") & FONTTYPE_INFO)
-        Call UpdateUserInv(True, UserIndex, 0)
-
-        If Cortes(n) >= CORTES_LANA Then
-            Cortes(n) = 0
-            Vacio(n) = Ahora() + SEGUNDOS_LANA
-            Call DejarEsquila(UserIndex)
-            Call ChangeNPCChar(ToMap, 0, Npclist(n).Pos.Map, n, BODY_OVEJA_PELADA, 0, Npclist(n).Char.Heading)
-            Call SubirSkill(UserIndex, Sastreria)
-        End If
-    End With
 End Sub
 
 Private Sub Cortar(ByVal NpcIndex As Integer)
@@ -1805,7 +1781,7 @@ Public Sub CrecerPlantas()
     For i = 1 To LastNPC
         With Npclist(i)
             If .Flags.NPCActive Then
-                If .Numero = NPC_OVEJA And .Movement = 1 And Ahora() > UltimoCorte(i) + 3 Then Call SoltarOveja(i)     ' se fue quien la esquilaba
+                If .Numero = NPC_OVEJA And .Movement = 1 And Ahora() > UltimoCorte(i) + 3 Then Call SoltarOveja(i)     ' han dejado de esquilarla
                 If .Numero = NPC_OVEJA And .Char.Body = BODY_OVEJA_PELADA And Ahora() >= Vacio(i) Then
                     Call ChangeNPCChar(ToMap, 0, .Pos.Map, i, BODY_OVEJA, 0, .Char.Heading)
                 End If

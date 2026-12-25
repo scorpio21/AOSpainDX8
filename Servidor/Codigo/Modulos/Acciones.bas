@@ -42,6 +42,8 @@ If InMapBounds(Map, X, Y) Then
     If AccionConVendedor(UserIndex, Map, X, Y) Then Exit Sub
     ' Doble clic sobre un banquero: abre la boveda
     If AccionConBanquero(UserIndex, Map, X, Y) Then Exit Sub
+    ' Doble clic sobre un subastador: abre el mercado
+    If AccionConSubastador(UserIndex, Map, X, Y) Then Exit Sub
    
     Dim FoundChar As Byte
     Dim FoundSomething As Byte
@@ -53,8 +55,6 @@ If InMapBounds(Map, X, Y) Then
         
         Select Case ObjData(MapData(Map, X, Y).OBJInfo.ObjIndex).ObjType
             
-            Case OBJTYPE_PUERTAS 'Es una puerta
-                Call AccionParaPuerta(Map, X, Y, UserIndex)
             Case OBJTYPE_CARTELES 'Es un cartel
                 Call AccionParaCartel(Map, X, Y, UserIndex)
             Case OBJTYPE_FRAGUA
@@ -71,30 +71,12 @@ If InMapBounds(Map, X, Y) Then
     ElseIf MapData(Map, X + 1, Y).OBJInfo.ObjIndex > 0 Then
         UserList(UserIndex).Flags.TargetObj = MapData(Map, X + 1, Y).OBJInfo.ObjIndex
         Call SendData(ToIndex, UserIndex, 0, "SELE" & ObjData(MapData(Map, X + 1, Y).OBJInfo.ObjIndex).ObjType & "," & ObjData(MapData(Map, X + 1, Y).OBJInfo.ObjIndex).Name & "," & "OBJ")
-        Select Case ObjData(MapData(Map, X + 1, Y).OBJInfo.ObjIndex).ObjType
-            
-            Case 6 'Es una puerta
-                Call AccionParaPuerta(Map, X + 1, Y, UserIndex)
-            
-        End Select
     ElseIf MapData(Map, X + 1, Y + 1).OBJInfo.ObjIndex > 0 Then
         UserList(UserIndex).Flags.TargetObj = MapData(Map, X + 1, Y + 1).OBJInfo.ObjIndex
         Call SendData(ToIndex, UserIndex, 0, "SELE" & ObjData(MapData(Map, X + 1, Y + 1).OBJInfo.ObjIndex).ObjType & "," & ObjData(MapData(Map, X + 1, Y + 1).OBJInfo.ObjIndex).Name & "," & "OBJ")
-        Select Case ObjData(MapData(Map, X + 1, Y + 1).OBJInfo.ObjIndex).ObjType
-            
-            Case 6 'Es una puerta
-                Call AccionParaPuerta(Map, X + 1, Y + 1, UserIndex)
-            
-        End Select
     ElseIf MapData(Map, X, Y + 1).OBJInfo.ObjIndex > 0 Then
         UserList(UserIndex).Flags.TargetObj = MapData(Map, X, Y + 1).OBJInfo.ObjIndex
         Call SendData(ToIndex, UserIndex, 0, "SELE" & ObjData(MapData(Map, X, Y + 1).OBJInfo.ObjIndex).ObjType & "," & ObjData(MapData(Map, X, Y + 1).OBJInfo.ObjIndex).Name & "," & "OBJ")
-        Select Case ObjData(MapData(Map, X, Y + 1).OBJInfo.ObjIndex).ObjType
-            
-            Case 6 'Es una puerta
-                Call AccionParaPuerta(Map, X, Y + 1, UserIndex)
-            
-        End Select
         
     Else
         UserList(UserIndex).Flags.TargetNpc = 0
@@ -177,61 +159,6 @@ End If
 Call SendData(ToIndex, UserIndex, 0, "MFOR")
 End Sub
 
-Sub AccionParaPuerta(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer, ByVal UserIndex As Integer)
-On Error Resume Next
-
-Dim MiObj As Obj
-Dim wp As WorldPos
-
-If Not (Distance(UserList(UserIndex).Pos.X, UserList(UserIndex).Pos.Y, X, Y) > 2) Then
-    If ObjData(MapData(Map, X, Y).OBJInfo.ObjIndex).Llave = 0 Then
-        If ObjData(MapData(Map, X, Y).OBJInfo.ObjIndex).Cerrada = 1 Then
-                'Abre la puerta
-                If ObjData(MapData(Map, X, Y).OBJInfo.ObjIndex).Llave = 0 Then
-                          
-                     MapData(Map, X, Y).OBJInfo.ObjIndex = ObjData(MapData(Map, X, Y).OBJInfo.ObjIndex).IndexAbierta
-                                  
-                     Call MakeObj(ToMap, 0, Map, MapData(Map, X, Y).OBJInfo, Map, X, Y)
-                     
-                     'Desbloquea
-                     MapData(Map, X, Y).Blocked = 0
-                     MapData(Map, X - 1, Y).Blocked = 0
-                     
-                     'Bloquea todos los mapas
-                     Call Bloquear(ToMap, 0, Map, Map, X, Y, 0)
-                     Call Bloquear(ToMap, 0, Map, Map, X - 1, Y, 0)
-                     
-                     'Sonido
-                     SendData ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_PUERTA
-                    
-                Else
-                     Call SendData(ToIndex, UserIndex, 0, "||La puerta esta cerrada con llave." & FONTTYPE_INFO)
-                End If
-        Else
-                'Cierra puerta
-                MapData(Map, X, Y).OBJInfo.ObjIndex = ObjData(MapData(Map, X, Y).OBJInfo.ObjIndex).IndexCerrada
-                
-                Call MakeObj(ToMap, 0, Map, MapData(Map, X, Y).OBJInfo, Map, X, Y)
-                
-                MapData(Map, X, Y).Blocked = 1
-                MapData(Map, X - 1, Y).Blocked = 1
-                
-                Call Bloquear(ToMap, 0, Map, Map, X - 1, Y, 1)
-                Call Bloquear(ToMap, 0, Map, Map, X, Y, 1)
-                
-                SendData ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & SND_PUERTA
-        End If
-        
-        UserList(UserIndex).Flags.TargetObj = MapData(Map, X, Y).OBJInfo.ObjIndex
-    Else
-        Call SendData(ToIndex, UserIndex, 0, "||La puerta esta cerrada con llave." & FONTTYPE_INFO)
-    End If
-Else
-    Call SendData(ToIndex, UserIndex, 0, "||Estas demasiado lejos." & FONTTYPE_INFO)
-End If
-
-End Sub
-
 Sub AccionParaCartel(ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer, ByVal UserIndex As Integer)
 On Error Resume Next
 
@@ -271,6 +198,27 @@ Private Function AccionConBanquero(ByVal UserIndex As Integer, ByVal Map As Inte
         Call SendData(ToIndex, UserIndex, 0, "||Estas demasiado lejos del banquero." & FONTTYPE_INFO)
     Else
         Call IniciarDeposito(UserIndex)
+    End If
+End Function
+
+Private Function AccionConSubastador(ByVal UserIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer) As Boolean
+    Dim Npc As Integer
+
+    Npc = MapData(Map, X, Y).NpcIndex
+    If Npc = 0 Then
+        If InMapBounds(Map, X, Y + 1) Then Npc = MapData(Map, X, Y + 1).NpcIndex
+    End If
+    If Npc = 0 Then Exit Function
+    If Npclist(Npc).NPCtype <> NPCTYPE_SUBASTADOR Then Exit Function
+
+    AccionConSubastador = True
+    UserList(UserIndex).Flags.TargetNpc = Npc
+    UserList(UserIndex).Flags.TargetNpcTipo = Npclist(Npc).NPCtype
+
+    If ConSubastador(UserIndex) Then
+        Call MercadoAbrir(UserIndex)
+    Else
+        Call SendData(ToIndex, UserIndex, 0, "||Acercate al subastador." & FONTTYPE_INFO)
     End If
 End Function
 

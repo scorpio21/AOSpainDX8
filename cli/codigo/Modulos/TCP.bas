@@ -497,6 +497,25 @@ Sub HandleData(ByVal Rdata As String)
         Exit Sub
     End If
 
+    ' Mercado: abrir, listas, ultimas ventas, pendientes y actualizar
+    If Left$(sData, 3) = "ZMI" Then
+        Call frmMercado.Abrir(Mid$(Rdata, 4))
+        If Not frmMercado.Visible Then frmMercado.Show vbModeless, frmMain
+        Exit Sub
+    End If
+    If Left$(sData, 2) = "ZM" Then
+        If Not frmMercado.Visible Then Exit Sub
+        Select Case Mid$(sData, 3, 1)
+            Case "L": Call frmMercado.CargarAnuncios(Mid$(Rdata, 4))
+            Case "O": Call frmMercado.CargarFichas(Mid$(Rdata, 4))
+            Case "Y": Call frmMercado.CargarMias(Mid$(Rdata, 4))
+            Case "V": Call frmMercado.CargarVentas(Mid$(Rdata, 4))
+            Case "E": Call frmMercado.CargarPendientes(Mid$(Rdata, 4))
+            Case "A": Call frmMercado.Actualizar(Mid$(Rdata, 4))
+        End Select
+        Exit Sub
+    End If
+
     ' Fragua: lista de minerales
     If Left$(sData, 3) = "FRG" Then
         Call frmHerrero.CargarFragua(Mid$(Rdata, 4))
@@ -651,6 +670,7 @@ Sub HandleData(ByVal Rdata As String)
             Rdata = Right$(Rdata, Len(Rdata) - 3)
             UsingSkill = Val(Rdata)
             frmMain.MousePointer = 2
+            If InStr(Rdata, ",") > 0 Then Exit Sub      ' sigue en lo mismo: no se repite el aviso
             Select Case UsingSkill
                 Case Magia
                     Call AddtoRichTextBox(frmMain.RecTxt, "Haz click sobre el objetivo...", 100, 100, 120, 0, 0)

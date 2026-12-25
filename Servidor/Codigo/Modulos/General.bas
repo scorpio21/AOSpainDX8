@@ -349,6 +349,8 @@ Call CrearCampo
 Call CargarVecinos(DatPath & "vecinos.ini", NumMaps)
 ' despues de los mapas: necesita NumMaps
 Call CargarVales(DatPath & "Vales.dat")
+If Dir$(App.Path & "\Mercado", vbDirectory) = "" Then MkDir App.Path & "\Mercado"
+Call MercadoCargar(App.Path & "\Mercado\mercado.dat")
 
 '�?�?�?�?�?�?�?�?�?�?�?�?�?�?��?�?�?�?�?�?�?�?�?�?�?�?�?�?�
 

@@ -736,6 +736,30 @@ If (l < 0) = True Then UserAccountEsCrimi = 1
 
 End Function
 
+' La herramienta equipada no tiene casilla propia en el archivo: se saca de la mochila. Si hay dos
+' marcadas (quedaban asi porque se olvidaba la primera), se desmarcan y que el jugador elija
+Private Sub RecuperarHerramienta(ByVal UserIndex As Integer)
+    Dim i As Integer, Hueco As Integer, Cuantas As Integer
+
+    With UserList(UserIndex).Invent
+        For i = 1 To MAX_INVENTORY_SLOTS
+            If .Object(i).Equipped = 1 And .Object(i).ObjIndex > 0 Then
+                If ObjData(.Object(i).ObjIndex).ObjType = OBJTYPE_HERRAMIENTAS Then Hueco = i: Cuantas = Cuantas + 1
+            End If
+        Next i
+        If Cuantas = 1 Then
+            .HerramientaEqpObjIndex = .Object(Hueco).ObjIndex
+            .HerramientaEqpSlot = Hueco
+        ElseIf Cuantas > 1 Then
+            For i = 1 To MAX_INVENTORY_SLOTS
+                If .Object(i).Equipped = 1 And .Object(i).ObjIndex > 0 Then
+                    If ObjData(.Object(i).ObjIndex).ObjType = OBJTYPE_HERRAMIENTAS Then .Object(i).Equipped = 0
+                End If
+            Next i
+        End If
+    End With
+End Sub
+
 Sub LoadUserInit(UserIndex As Integer, UserFile As String)
 
 Dim LoopC As Integer
@@ -832,6 +856,8 @@ For LoopC = 1 To MAX_INVENTORY_SLOTS
     UserList(UserIndex).Invent.Object(LoopC).Amount = val(ReadField(2, ln, 45))
     UserList(UserIndex).Invent.Object(LoopC).Equipped = val(ReadField(3, ln, 45))
 Next LoopC
+
+Call RecuperarHerramienta(UserIndex)
 
 'Obtiene el indice-objeto del arma
 UserList(UserIndex).Invent.WeaponEqpSlot = val(GetVar(UserFile, "Inventory", "WeaponEqpSlot"))

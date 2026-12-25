@@ -33,7 +33,7 @@
 ' 31====== Chismosa
 
 [INIT]
-NumNPCs=286
+NumNPCs=287
 
 [NPC1]
 Name=Aldeano
@@ -4986,7 +4986,7 @@ Movement=1
 
 [NPC284]
 Name=Oveja
-Desc=Una oveja. Con unas tijeras se le puede sacar lana.
+Desc=
 Head=0
 Body=664
 Heading=2
@@ -5019,3 +5019,18 @@ Comercia=0
 Attackable=0
 AguaValida=0
 TierraValida=1
+
+[NPC287]
+Name=Subastador
+Desc=Doble clic para ver el mercado.
+Head=0
+Body=37
+CascoAnim=6
+ArmaAnim=31
+EscudoAnim=20
+Heading=3
+Movement=1
+NpcType=30
+Attackable=0
+Domable=0
+AfectaParalisis=1
