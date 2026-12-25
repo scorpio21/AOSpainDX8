@@ -14,6 +14,11 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - El terreno de los mapas vecinos se ve antes de llegar al borde.
 - Los jugadores, las criaturas y los objetos del otro lado son visibles. No se puede atacar ni interactuar a través de la frontera.
 
+**Hechizos**
+- La ventana de hechizos muestra un icono por hechizo, con el nombre al pasar el ratón.
+- Se ordenan arrastrándolos y el servidor guarda el orden.
+- La última casilla es un candado: cerrado, no se pueden mover.
+
 **Partículas**
 - Al meditar salen partículas según el nivel. Los efectos se definen en `cli/Init/particulas.ini`.
 - Los hechizos viajan hasta el objetivo con un rastro propio: fuego, hielo, rayo, veneno, luz, oscuridad y otros. Se elige con `Estela=` en `Servidor/Dat/Hechizos.dat`.
@@ -200,6 +205,7 @@ Cada script explica su uso en las primeras líneas.
 | `generar_ventanas_juego.py` | Ventanas ilustradas del juego y posición de sus controles |
 | `generar_herreria.py` | Fondos de las ventanas de los oficios |
 | `generar_mercado.py` | Fondo de la ventana del mercado |
+| `generar_iconos_res.py` | `cli/hechizos.res`, con los iconos de `cli/Recursos/Hechizos/`; después hay que recompilar el cliente |
 | `generar_presentacion.py` | Pantallas de presentación |
 | `generar_mapa_mundo.py` | Imagen de todos los mapas unidos (`docs/mapa-mundo.png`) |
 | `generar_mazmorras.py` | Lista de mapas sin día ni noche |
@@ -236,6 +242,10 @@ Cada script explica su uso en las primeras líneas.
 - **Golpes y criaturas:** grabaciones CC0 de varios autores de OpenGameArt, con la lista en [LEEME-combate.txt](cli/Wav/LEEME-combate.txt).
 - **Grillos:** [Crickets ambient noise](https://opengameart.org/content/crickets-ambient-noise-loopable), de Wolfgang_, con licencia CC0.
 - **Truenos, viento, pájaros y los demás pasos:** creados por programa para este proyecto.
+
+## Créditos de imágenes
+
+- **Iconos de los hechizos:** creados para este proyecto con [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (licencia Apache 2.0).
 
 ## Licencia
 
