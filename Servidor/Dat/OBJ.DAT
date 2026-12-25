@@ -115,7 +115,7 @@
 
 
 [INIT]
-NumObjs=2066
+NumObjs=2068
 
 [OBJ1]
 Name=Manzana Roja
@@ -28093,3 +28093,23 @@ Name=Vale: Destino Dungeon de Hielo
 GrhIndex=609
 ObjType=57
 Valor=6000
+
+[OBJ2067]
+Name=Puerta del corral
+GrhIndex=31514
+ObjType=6
+abierta=1
+llave=0
+Agarrable=1
+IndexAbierta=2068
+IndexCerrada=2067
+
+[OBJ2068]
+Name=Puerta del corral
+GrhIndex=31515
+ObjType=6
+abierta=0
+llave=0
+Agarrable=1
+IndexAbierta=2068
+IndexCerrada=2067

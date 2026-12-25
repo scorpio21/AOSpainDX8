@@ -1007,8 +1007,15 @@ Select Case Obj.ObjType
                 Case MARTILLO_HERRERO
                     Call SendData(ToIndex, UserIndex, 0, "T01" & Herreria)
                 Case SERRUCHO_CARPINTERO
-                    Call EnivarObjConstruibles(UserIndex)
-                    Call SendData(ToIndex, UserIndex, 0, "SFC")
+                    Call EnviarCarpinteria(UserIndex)
+                Case HOZ_MANO
+                    Call SendData(ToIndex, UserIndex, 0, "T01" & Alquimia)
+                Case MORTERO_ALQUIMIA
+                    Call EnviarAlquimia(UserIndex)
+                Case AGUJAS_SASTRE
+                    Call EnviarSastreria(UserIndex)
+                Case TIJERAS_ESQUILAR
+                    Call SendData(ToIndex, UserIndex, 0, "T01" & Sastreria)
 
             End Select
         
@@ -1071,49 +1078,69 @@ Call UpdateUserInv(True, UserIndex, 0)
 
 End Sub
 
-Sub EnivarArmasConstruibles(ByVal UserIndex As Integer)
+' Ventana de la herreria. HRVskill,oro,hierro,plata,oro,grhH,grhP,grhO~pieza~pieza...
+' pieza: objeto,grupo,grh,hierro,plata,oro,skill necesario (999 = no puede su clase),min,max,nombre
+Sub EnviarHerreria(ByVal UserIndex As Integer)
+    Dim i As Integer, cad As String
 
-Dim i As Integer, cad$
-
-For i = 1 To UBound(ArmasHerrero)
-    If ObjData(ArmasHerrero(i)).SkHerreria <= UserList(UserIndex).Stats.UserSkills(Herreria) \ ModHerreriA(UserList(UserIndex).Clase) Then
-        If ObjData(ArmasHerrero(i)).ObjType = OBJTYPE_WEAPON Then
-            cad$ = cad$ & ObjData(ArmasHerrero(i)).Name & " (" & ObjData(ArmasHerrero(i)).MinHIT & "/" & ObjData(ArmasHerrero(i)).MaxHIT & ")" & "," & ArmasHerrero(i) & ","
-        Else
-            cad$ = cad$ & ObjData(ArmasHerrero(i)).Name & "," & ArmasHerrero(i) & ","
-        End If
+    If UserList(UserIndex).Encargo.Tipo > 0 Then      ' ya hay uno en marcha: se ensena
+        Call EnviarEncargo(UserIndex)
+        Exit Sub
     End If
-Next i
 
-Call SendData(ToIndex, UserIndex, 0, "LAH" & cad$)
+    With UserList(UserIndex).Stats
+        cad = "HRV" & .UserSkills(Herreria) & "," & .GLD & "," & _
+            ContarLingote(UserIndex, LingoteHierro) & "," & ContarLingote(UserIndex, LingotePlata) & "," & _
+            ContarLingote(UserIndex, LingoteOro) & "," & ObjData(LingoteHierro).GrhIndex & "," & _
+            ObjData(LingotePlata).GrhIndex & "," & ObjData(LingoteOro).GrhIndex
+    End With
+    For i = 1 To UBound(ArmasHerrero)
+        cad = cad & PiezaHerreria(UserIndex, ArmasHerrero(i))
+    Next i
+    For i = 1 To UBound(ArmadurasHerrero)
+        cad = cad & PiezaHerreria(UserIndex, ArmadurasHerrero(i))
+    Next i
 
+    ' La lista pasa de los 2048 bytes del socket, y un Write mayor falla entero (error 24055):
+    ' se manda a trozos, que el cliente junta hasta el ENDC.
+    Dim Trozo As String
+    cad = cad & ENDC
+    If UserList(UserIndex).ConnID = -1 Then Exit Sub
+    For i = 1 To Len(cad) Step 1024
+        Trozo = Mid$(cad, i, 1024)
+        frmMain.Socket2(UserIndex).Write Trozo, Len(Trozo)
+    Next i
 End Sub
- 
-Sub EnivarObjConstruibles(ByVal UserIndex As Integer)
 
-Dim i As Integer, cad$
+Private Function PiezaHerreria(ByVal UserIndex As Integer, ByVal Obj As Integer) As String
+    Dim Grupo As Integer, Minimo As Integer, Maximo As Integer, Skill As Integer
 
-For i = 1 To UBound(ObjCarpintero)
-    If ObjData(ObjCarpintero(i)).SkCarpinteria <= UserList(UserIndex).Stats.UserSkills(Carpinteria) / ModCarpinteria(UserList(UserIndex).Clase) Then _
-        cad$ = cad$ & ObjData(ObjCarpintero(i)).Name & " (" & ObjData(ObjCarpintero(i)).Madera & ")" & "," & ObjCarpintero(i) & ","
-Next i
+    With ObjData(Obj)
+        ' 0 armas, 1 torso, 2 escudos, 3 cascos, 4 botas, 5 utiles
+        Grupo = 5
+        If .ObjType = OBJTYPE_WEAPON Then
+            Grupo = 0
+            Minimo = .MinHIT: Maximo = .MaxHIT
+        ElseIf .ObjType = OBJTYPE_ARMOUR Then
+            Minimo = .MinDef: Maximo = .MaxDef
+            Select Case .SubTipo
+                Case OBJTYPE_ESCUDO: Grupo = 2
+                Case OBJTYPE_CASCO: Grupo = 3
+                Case 3: Grupo = 4
+                Case Else: Grupo = 1
+            End Select
+        End If
 
-Call SendData(ToIndex, UserIndex, 0, "OBR" & cad$)
+        For Skill = 0 To 100
+            If PermiteSkill(UserIndex, Obj, Skill) Then Exit For
+        Next Skill
+        If Skill > 100 Then Skill = 999
 
-End Sub
+        PiezaHerreria = "~" & Obj & "," & Grupo & "," & .GrhIndex & "," & .LingH & "," & .LingP & "," & _
+            .LingO & "," & Skill & "," & Minimo & "," & Maximo & "," & SegundosDe(Obj) & "," & .Name
+    End With
+End Function
 
-Sub EnivarArmadurasConstruibles(ByVal UserIndex As Integer)
-
-Dim i As Integer, cad$
-
-For i = 1 To UBound(ArmadurasHerrero)
-    If ObjData(ArmadurasHerrero(i)).SkHerreria <= UserList(UserIndex).Stats.UserSkills(Herreria) / ModHerreriA(UserList(UserIndex).Clase) Then _
-        cad$ = cad$ & ObjData(ArmadurasHerrero(i)).Name & " (" & ObjData(ArmadurasHerrero(i)).MinDef & "/" & ObjData(ArmadurasHerrero(i)).MaxDef & ")" & "," & ArmadurasHerrero(i) & ","
-Next i
-
-Call SendData(ToIndex, UserIndex, 0, "LAR" & cad$)
-
-End Sub
 
 Sub TirarTodo(ByVal UserIndex As Integer)
 On Error Resume Next

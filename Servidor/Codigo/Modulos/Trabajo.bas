@@ -33,6 +33,34 @@ Attribute VB_Name = "Trabajo"
 'Pablo Ignacio Márquez
 Option Explicit
 
+Private Const MINERAL_POR_LINGOTE As Integer = 5
+Private Const TIPO_MUNICION As Integer = 32
+Private Const MAX_RECETAS As Integer = 40
+Private Type tReceta
+    Obj As Integer
+    Hierbas As Integer
+    Flores As Integer
+    Skill As Integer
+    Segundos As Integer
+End Type
+Private Receta(1 To MAX_RECETAS) As tReceta
+Private NumRecetas As Integer
+Private Const MAX_BROTES As Integer = 100
+Private Type tBrote          ' una planta cortada que volvera a salir
+    Numero As Integer
+    Pos As WorldPos
+    Cuando As Double
+End Type
+Private Brote(1 To MAX_BROTES) As tBrote
+Private Vacio(1 To MAXNPCS) As Double   ' ovejas peladas: cuando vuelve la lana
+Private Const CORTES_LANA As Integer = 10      ' tijeretazos (uno por segundo) para pelar una oveja
+Private Cortes(1 To MAXNPCS) As Integer        ' los que lleva; se conservan si lo dejas a medias
+Private UltimoCorte(1 To MAXNPCS) As Double
+Private Const SEGUNDOS_LANA As Integer = 120    ' lo que tarda una oveja en tener lana otra vez
+Private Const MAX_MUNICION As Integer = 500
+Private AlBanco As Long      ' lo que Entregar no pudo dejar en la mochila, para avisar
+Private Const MAX_FORJA As Integer = 100
+
 Public Sub DoPermanecerOculto(ByVal UserIndex As Integer)
 On Error GoTo errhandler
 Dim Suerte As Integer
@@ -267,18 +295,6 @@ Call SendData(ToIndex, UserIndex, 0, "CABAL")
 
 End Sub
 
-Public Sub FundirMineral(ByVal UserIndex As Integer)
-
-If UserList(UserIndex).Flags.TargetObjInvIndex > 0 Then
-   If ObjData(UserList(UserIndex).Flags.TargetObjInvIndex).MinSkill <= UserList(UserIndex).Stats.UserSkills(Mineria) / ModFundicion(UserList(UserIndex).Clase) Then
-        Call DoLingotes(UserIndex)
-   Else
-        Call SendData(ToIndex, UserIndex, 0, "||No tienes conocimientos de mineria." & FONTTYPE_INFO)
-   End If
-
-End If
-
-End Sub
 Function TieneObjetos(ByVal ItemIndex As Integer, ByVal Cant As Long, ByVal UserIndex As Integer) As Boolean
 
 Dim i As Integer
@@ -328,149 +344,81 @@ For i = 1 To MAX_INVENTORY_SLOTS
 Next i
 End Function
 
-Sub HerreroQuitarMateriales(ByVal UserIndex As Integer, ByVal ItemIndex As Integer)
-    If ObjData(ItemIndex).LingH > 0 Then Call QuitarObjetos(LingoteHierro, ObjData(ItemIndex).LingH, UserIndex)
-    If ObjData(ItemIndex).LingP > 0 Then Call QuitarObjetos(LingotePlata, ObjData(ItemIndex).LingP, UserIndex)
-    If ObjData(ItemIndex).LingO > 0 Then Call QuitarObjetos(LingoteOro, ObjData(ItemIndex).LingO, UserIndex)
-End Sub
 
-Sub CarpinteroQuitarMateriales(ByVal UserIndex As Integer, ByVal ItemIndex As Integer, ByVal Cantidad As Integer)
-'[Efestos]
-    Dim c As Integer
-    c = ObjData(ItemIndex).Madera * Cantidad
-    If ObjData(ItemIndex).Madera > 0 Then Call QuitarObjetos(Leña, c, UserIndex)
-'[Efestos]
-End Sub
 
-Function CarpinteroTieneMateriales(ByVal UserIndex As Integer, ByVal ItemIndex As Integer, ByVal Cantidad As Integer) As Boolean
-'[Efestos]
-Dim c As Long
-    If ObjData(ItemIndex).Madera > 0 Then
-            c = val(ObjData(ItemIndex).Madera) * Cantidad
-            If Not TieneObjetos(Leña, c, UserIndex) Then
-                    Call SendData(ToIndex, UserIndex, 0, "||No tenes suficientes madera." & FONTTYPE_INFO)
-                    CarpinteroTieneMateriales = False
-                    Exit Function
-            End If
-    End If
-    
-    CarpinteroTieneMateriales = True
-'[Efestos]
-End Function
  
-Function HerreroTieneMateriales(ByVal UserIndex As Integer, ByVal ItemIndex As Integer) As Boolean
-    If ObjData(ItemIndex).LingH > 0 Then
-            If Not TieneObjetos(LingoteHierro, ObjData(ItemIndex).LingH, UserIndex) Then
-                    Call SendData(ToIndex, UserIndex, 0, "||No tenes suficientes lingotes de hierro." & FONTTYPE_INFO)
-                    HerreroTieneMateriales = False
-                    Exit Function
-            End If
-    End If
-    If ObjData(ItemIndex).LingP > 0 Then
-            If Not TieneObjetos(LingotePlata, ObjData(ItemIndex).LingP, UserIndex) Then
-                    Call SendData(ToIndex, UserIndex, 0, "||No tenes suficientes lingotes de plata." & FONTTYPE_INFO)
-                    HerreroTieneMateriales = False
-                    Exit Function
-            End If
-    End If
-    If ObjData(ItemIndex).LingO > 0 Then
-            If Not TieneObjetos(LingoteOro, ObjData(ItemIndex).LingO, UserIndex) Then
-                    Call SendData(ToIndex, UserIndex, 0, "||No tenes suficientes lingotes de oro." & FONTTYPE_INFO)
-                    HerreroTieneMateriales = False
-                    Exit Function
-            End If
-    End If
-    HerreroTieneMateriales = True
-End Function
 
-Public Function PuedeConstruir(ByVal UserIndex As Integer, ByVal ItemIndex As Integer) As Boolean
-PuedeConstruir = HerreroTieneMateriales(UserIndex, ItemIndex) And UserList(UserIndex).Stats.UserSkills(Herreria) >= _
- ObjData(ItemIndex).SkHerreria
-End Function
-
-Public Sub HerreroConstruirItem(ByVal UserIndex As Integer, ByVal ItemIndex As Integer)
-If PuedeConstruir(UserIndex, ItemIndex) Then
-    Call HerreroQuitarMateriales(UserIndex, ItemIndex)
-    ' AGREGAR FX
-    If ObjData(ItemIndex).ObjType = OBJTYPE_WEAPON Then
-        Call SendData(ToIndex, UserIndex, 0, "||Has construido el arma!." & FONTTYPE_INFO)
-    ElseIf ObjData(ItemIndex).ObjType = OBJTYPE_ESCUDO Then
-        Call SendData(ToIndex, UserIndex, 0, "||Has construido el escudo!." & FONTTYPE_INFO)
-    ElseIf ObjData(ItemIndex).ObjType = OBJTYPE_CASCO Then
-        Call SendData(ToIndex, UserIndex, 0, "||Has construido el casco!." & FONTTYPE_INFO)
-    ElseIf ObjData(ItemIndex).ObjType = OBJTYPE_ARMOUR Then
-        Call SendData(ToIndex, UserIndex, 0, "||Has construido la armadura!." & FONTTYPE_INFO)
-    End If
-    Dim MiObj As Obj
-    MiObj.Amount = 1
-    MiObj.ObjIndex = ItemIndex
-    If Not MeterItemEnInventario(UserIndex, MiObj) Then
-                    Call TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
-    End If
-    Call SubirSkill(UserIndex, Herreria)
-    Call UpdateUserInv(True, UserIndex, 0)
-    Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & MARTILLOHERRERO)
-    
-End If
-
-End Sub
-Public Sub CarpinteroConstruirItem(ByVal UserIndex As Integer, ByVal ItemIndex As Integer, ByVal Cantidad As Integer)
-
-If CarpinteroTieneMateriales(UserIndex, ItemIndex, Cantidad) And _
-   UserList(UserIndex).Stats.UserSkills(Carpinteria) >= _
-   ObjData(ItemIndex).SkCarpinteria Then
-
-    Call CarpinteroQuitarMateriales(UserIndex, ItemIndex, Cantidad)
-    Call SendData(ToIndex, UserIndex, 0, "||Has construido el objeto!" & FONTTYPE_INFO)
-    
-    Dim MiObj As Obj
-    MiObj.Amount = Cantidad            '[Efestos]
-    MiObj.ObjIndex = ItemIndex
-    If Not MeterItemEnInventario(UserIndex, MiObj) Then
-                    Call TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
-    End If
-    
-    Call SubirSkill(UserIndex, Carpinteria)
-    Call UpdateUserInv(True, UserIndex, 0)
-    Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "TW" & LABUROCARPINTERO)
-End If
-
-End Sub
-
-Public Sub DoLingotes(ByVal UserIndex As Integer)
-    If UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount < 5 Then
-              Call SendData(ToIndex, UserIndex, 0, "||No tienes suficientes minerales para hacer un lingote." & FONTTYPE_INFO)
-              Exit Sub
-    End If
-    
-    If RandomNumber(1, ObjData(UserList(UserIndex).Flags.TargetObjInvIndex).MinSkill) < 10 Then
-                UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount = UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount - 5
-                If UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount < 1 Then
-                    UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount = 0
-                    UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).ObjIndex = 0
-                End If
-                Call SendData(ToIndex, UserIndex, 0, "||Has obtenido un lingote!!!" & FONTTYPE_INFO)
-                Dim nPos As WorldPos
-                Dim MiObj As Obj
-                MiObj.Amount = 1
-                MiObj.ObjIndex = ObjData(UserList(UserIndex).Flags.TargetObjInvIndex).LingoteIndex
-                If Not MeterItemEnInventario(UserIndex, MiObj) Then
-                    Call TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
-                End If
-                Call UpdateUserInv(False, UserIndex, UserList(UserIndex).Flags.TargetObjInvSlot)
-                Call SendData(ToIndex, UserIndex, 0, "||¡¡Has obtenido un lingote!" & FONTTYPE_INFO)
-    Else
-        
-        UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount = UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount - 5
-        If UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount < 1 Then
-                UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).Amount = 0
-                UserList(UserIndex).Invent.Object(UserList(UserIndex).Flags.TargetObjInvSlot).ObjIndex = 0
+' La misma regla con la que la ventana ofrece cada pieza
+Public Function PermiteSkill(ByVal UserIndex As Integer, ByVal Obj As Integer, ByVal Skill As Integer) As Boolean
+    Dim i As Integer
+    For i = 1 To UBound(ArmadurasHerrero)      ' las armaduras dividen sin redondear
+        If ArmadurasHerrero(i) = Obj Then
+            PermiteSkill = ObjData(Obj).SkHerreria <= Skill / ModHerreriA(UserList(UserIndex).Clase)
+            Exit Function
         End If
-        Call UpdateUserInv(False, UserIndex, UserList(UserIndex).Flags.TargetObjInvSlot)
-        Call SendData(ToIndex, UserIndex, 0, "||Los minerales no eran de buena calidad, no has logrado hacer un lingote." & FONTTYPE_INFO)
-    End If
-    
+    Next i
+    PermiteSkill = ObjData(Obj).SkHerreria <= Skill \ ModHerreriA(UserList(UserIndex).Clase)
+End Function
+
+Public Function ContarObjeto(ByVal UserIndex As Integer, ByVal Obj As Integer) As Long
+    Dim i As Integer
+    For i = 1 To MAX_INVENTORY_SLOTS
+        If UserList(UserIndex).Invent.Object(i).ObjIndex = Obj Then
+            ContarObjeto = ContarObjeto + UserList(UserIndex).Invent.Object(i).Amount
+        End If
+    Next i
+End Function
+
+' Para la herreria cuentan los lingotes de la mochila y los del banco
+Public Function ContarLingote(ByVal UserIndex As Integer, ByVal Obj As Integer) As Long
+    Dim i As Integer
+    ContarLingote = ContarObjeto(UserIndex, Obj)
+    For i = 1 To MAX_BANCOINVENTORY_SLOTS
+        If UserList(UserIndex).BancoInvent.Object(i).ObjIndex = Obj Then
+            ContarLingote = ContarLingote + UserList(UserIndex).BancoInvent.Object(i).Amount
+        End If
+    Next i
+End Function
+
+' Gasta primero los de la mochila y, lo que falte, del banco
+Private Sub GastarLingotes(ByVal UserIndex As Integer, ByVal Obj As Integer, ByVal Cant As Long)
+    Dim i As Integer, DeMochila As Long, Quita As Long
+
+    DeMochila = ContarObjeto(UserIndex, Obj)
+    If DeMochila > Cant Then DeMochila = Cant
+    Cant = Cant - DeMochila
+    Do While DeMochila > 0
+        Quita = DeMochila
+        If Quita > MAX_INVENTORY_OBJS Then Quita = MAX_INVENTORY_OBJS
+        Call QuitarObjetos(Obj, Quita, UserIndex)
+        DeMochila = DeMochila - Quita
+    Loop
+
+    For i = 1 To MAX_BANCOINVENTORY_SLOTS
+        If Cant <= 0 Then Exit For
+        With UserList(UserIndex).BancoInvent.Object(i)
+            If .ObjIndex = Obj Then
+                Quita = .Amount
+                If Quita > Cant Then Quita = Cant
+                Call QuitarBancoInvItem(UserIndex, i, Quita)
+                Cant = Cant - Quita
+            End If
+        End With
+    Next i
 End Sub
+
+Private Function EsDeHerrero(ByVal Obj As Integer) As Boolean
+    Dim i As Integer
+    For i = 1 To UBound(ArmasHerrero)
+        If ArmasHerrero(i) = Obj Then EsDeHerrero = True
+    Next i
+    For i = 1 To UBound(ArmadurasHerrero)
+        If ArmadurasHerrero(i) = Obj Then EsDeHerrero = True
+    Next i
+End Function
+
+
+
 
 Function ModNavegacion(ByVal Clase As String) As Integer
 
@@ -1236,4 +1184,731 @@ If res = 1 Then
     Call SubirSkill(UserIndex, Meditar)
 End If
 Next
+End Sub
+
+' ---------------- encargos con tiempo ----------------
+
+Private Function Ahora() As Double
+    Ahora = CDbl(Now) * 86400#
+End Function
+
+' Lo que tarda cada lingote; cada pieza, lo que su metal mas caro
+Public Function SegundosDe(ByVal Obj As Integer) As Integer
+    Select Case Obj
+        Case LingoteHierro: SegundosDe = 30
+        Case LingotePlata: SegundosDe = 60
+        Case LingoteOro: SegundosDe = 120
+        Case Else
+            If NumeroReceta(Obj) > 0 Then                     ' pociones: lo dice su receta
+                SegundosDe = Receta(NumeroReceta(Obj)).Segundos
+                Exit Function
+            End If
+            With ObjData(Obj)
+                If .SkSastreria > 0 And .Lana > 0 And .LingH + .LingP + .LingO + .Madera = 0 Then   ' costura: segun la lana
+                    Select Case .Lana
+                        Case Is <= 50: SegundosDe = 30
+                        Case Is <= 500: SegundosDe = 60
+                        Case Is <= 1000: SegundosDe = 120
+                        Case Is <= 2500: SegundosDe = 300
+                        Case Else: SegundosDe = 600
+                    End Select
+                ElseIf .Madera > 0 And .LingH + .LingP + .LingO = 0 Then      ' carpinteria: segun la madera
+                    If .ObjType = TIPO_MUNICION Then
+                        SegundosDe = 5
+                    ElseIf .Madera <= 50 Then
+                        SegundosDe = 30
+                    ElseIf .Madera <= 500 Then
+                        SegundosDe = 60
+                    ElseIf .Madera <= 5000 Then
+                        SegundosDe = 120
+                    Else
+                        SegundosDe = 600      ' los barcos
+                    End If
+                ElseIf .ObjType = 29 Then      ' lingotes (mercurio)
+                    SegundosDe = 180
+                ElseIf .LingO > 0 Then
+                    SegundosDe = 120
+                ElseIf .LingP > 0 Then
+                    SegundosDe = 60
+                Else
+                    SegundosDe = 30
+                End If
+            End With
+    End Select
+End Function
+
+' Mete en la mochila y, si no cabe, en el banco
+Private Function Entregar(ByVal UserIndex As Integer, ByVal Obj As Integer, ByVal Cant As Integer) As Boolean
+    Dim MiObj As Obj, i As Integer
+
+    MiObj.ObjIndex = Obj
+    MiObj.Amount = Cant
+    If MeterItemEnInventario(UserIndex, MiObj) Then
+        Entregar = True
+        Exit Function
+    End If
+    With UserList(UserIndex).BancoInvent
+        For i = 1 To MAX_BANCOINVENTORY_SLOTS
+            If .Object(i).ObjIndex = Obj And .Object(i).Amount + Cant <= MAX_INVENTORY_OBJS Then
+                .Object(i).Amount = .Object(i).Amount + Cant
+                Entregar = True
+                AlBanco = AlBanco + Cant
+                Exit Function
+            End If
+        Next i
+        For i = 1 To MAX_BANCOINVENTORY_SLOTS
+            If .Object(i).ObjIndex = 0 Then
+                .Object(i).ObjIndex = Obj
+                .Object(i).Amount = Cant
+                .NroItems = .NroItems + 1
+                Entregar = True
+                AlBanco = AlBanco + Cant
+                Exit Function
+            End If
+        Next i
+    End With
+End Function
+
+' Unidades que dan los materiales que tiene (mochila y banco)
+Private Function Alcanza(ByVal UserIndex As Integer, ByVal Obj As Integer, ByVal Pide As Integer, ByVal Tope As Long) As Long
+    Alcanza = Tope
+    If Pide > 0 Then
+        If ContarLingote(UserIndex, Obj) \ Pide < Tope Then Alcanza = ContarLingote(UserIndex, Obj) \ Pide
+    End If
+End Function
+
+Public Sub EmpezarForja(ByVal UserIndex As Integer, ByVal ItemIndex As Integer, ByVal Cantidad As Integer)
+    Dim n As Long
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Or UserList(UserIndex).Flags.Muerto = 1 Then Exit Sub
+    If Not EsDeHerrero(ItemIndex) Then Exit Sub
+    If Not PermiteSkill(UserIndex, ItemIndex, UserList(UserIndex).Stats.UserSkills(Herreria)) Then Exit Sub
+    If Cantidad > MAX_FORJA Then Cantidad = MAX_FORJA
+    If Cantidad < 1 Then Exit Sub
+
+    With ObjData(ItemIndex)
+        n = Alcanza(UserIndex, LingoteHierro, .LingH, Cantidad)
+        n = Alcanza(UserIndex, LingotePlata, .LingP, n)
+        n = Alcanza(UserIndex, LingoteOro, .LingO, n)
+        If n < 1 Then
+            Call SendData(ToIndex, UserIndex, 0, "||No tenes suficientes lingotes." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        If .LingH > 0 Then Call GastarLingotes(UserIndex, LingoteHierro, .LingH * n)
+        If .LingP > 0 Then Call GastarLingotes(UserIndex, LingotePlata, .LingP * n)
+        If .LingO > 0 Then Call GastarLingotes(UserIndex, LingoteOro, .LingO * n)
+    End With
+    Call Empezar(UserIndex, 2, ItemIndex, 0, n)
+End Sub
+
+Public Sub EmpezarFundicion(ByVal UserIndex As Integer, ByVal Mineral As Integer, ByVal Cantidad As Integer)
+    Dim n As Long
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Or UserList(UserIndex).Flags.Muerto = 1 Then Exit Sub
+    If Mineral < 1 Or Mineral > UBound(ObjData) Then Exit Sub
+    If ObjData(Mineral).LingoteIndex = 0 Then Exit Sub
+    If Not PermiteFundir(UserIndex, Mineral, UserList(UserIndex).Stats.UserSkills(Mineria)) Then
+        Call SendData(ToIndex, UserIndex, 0, "||No tienes conocimientos de mineria." & FONTTYPE_INFO)
+        Exit Sub
+    End If
+    If Cantidad > MAX_FORJA Then Cantidad = MAX_FORJA
+    If Cantidad < 1 Then Exit Sub
+
+    n = Alcanza(UserIndex, Mineral, MINERAL_POR_LINGOTE, Cantidad)
+    If n < 1 Then
+        Call SendData(ToIndex, UserIndex, 0, "||No tienes suficientes minerales para hacer un lingote." & FONTTYPE_INFO)
+        Exit Sub
+    End If
+    Call GastarLingotes(UserIndex, Mineral, MINERAL_POR_LINGOTE * n)
+    Call Empezar(UserIndex, 1, ObjData(Mineral).LingoteIndex, Mineral, n)
+End Sub
+
+Private Sub Empezar(ByVal UserIndex As Integer, ByVal Tipo As Byte, ByVal Obj As Integer, ByVal Origen As Integer, ByVal Cuantas As Integer)
+    With UserList(UserIndex).Encargo
+        .Tipo = Tipo: .Obj = Obj: .Origen = Origen
+        .Total = Cuantas: .Restantes = Cuantas: .Logradas = 0
+        .Proximo = Ahora() + SegundosDe(Obj)
+    End With
+    Call UpdateUserInv(True, UserIndex, 0)
+    Call EnviarEncargo(UserIndex)
+End Sub
+
+Public Sub EnviarEncargo(ByVal UserIndex As Integer)
+    Dim Faltan As Long
+
+    With UserList(UserIndex).Encargo
+        If .Tipo = 0 Then Exit Sub
+        Faltan = .Proximo - Ahora()
+        If Faltan < 0 Then Faltan = 0
+        Call SendData(ToIndex, UserIndex, 0, "TRB" & .Tipo & "," & ObjData(.Obj).GrhIndex & "," & _
+            (.Total - .Restantes) & "," & .Total & "," & SegundosDe(.Obj) & "," & Faltan & "," & .Logradas & "," & ObjData(.Obj).Name)
+    End With
+End Sub
+
+' Una vez por segundo para cada conectado: termina las unidades cumplidas.
+' Si el jugador estuvo fuera, salen todas las que dio tiempo a hacer.
+Public Sub PasarEncargo(ByVal UserIndex As Integer)
+    Dim Hechas As Integer, Bien As Boolean
+
+    With UserList(UserIndex)
+        If Not .Flags.UserLogged Or .Encargo.Tipo = 0 Then Exit Sub
+        AlBanco = 0
+        Do While .Encargo.Restantes > 0 And Ahora() >= .Encargo.Proximo
+            Bien = True
+            If .Encargo.Tipo = 1 Then Bien = RandomNumber(1, ObjData(.Encargo.Origen).MinSkill) < 10
+            If Bien Then
+                If Not Entregar(UserIndex, .Encargo.Obj, 1) Then     ' sin sitio: se reintenta
+                    .Encargo.Proximo = Ahora() + SegundosDe(.Encargo.Obj)
+                    Exit Do
+                End If
+                .Encargo.Logradas = .Encargo.Logradas + 1
+            End If
+            If .Encargo.Tipo = 2 Then Call SubirSkill(UserIndex, Herreria)
+            If .Encargo.Tipo = 3 Then Call SubirSkill(UserIndex, Carpinteria)
+            If .Encargo.Tipo = 4 Then Call SubirSkill(UserIndex, Sastreria)
+            If .Encargo.Tipo = 5 Then Call SubirSkill(UserIndex, Alquimia)
+            .Encargo.Restantes = .Encargo.Restantes - 1
+            .Encargo.Proximo = .Encargo.Proximo + SegundosDe(.Encargo.Obj)
+            Hechas = Hechas + 1
+        Loop
+        If Hechas = 0 Then Exit Sub
+        If AlBanco > 0 Then Call SendData(ToIndex, UserIndex, 0, "||Mochila llena: " & AlBanco & " x " & ObjData(.Encargo.Obj).Name & " al banco." & FONTTYPE_INFO)
+
+        Call UpdateUserInv(True, UserIndex, 0)
+        If .Encargo.Tipo < 4 Then Call SendData(ToPCArea, UserIndex, .Pos.Map, "TW" & IIf(.Encargo.Tipo = 3, LABUROCARPINTERO, MARTILLOHERRERO))
+        If .Encargo.Restantes > 0 Then
+            Call EnviarEncargo(UserIndex)
+        Else
+            Call SendData(ToIndex, UserIndex, 0, "||Encargo terminado: " & .Encargo.Logradas & " x " & ObjData(.Encargo.Obj).Name & "." & FONTTYPE_INFO)
+            .Encargo.Tipo = 0
+            Call SendData(ToIndex, UserIndex, 0, "TRF")
+        End If
+    End With
+End Sub
+
+' Devuelve los materiales de lo que no se ha hecho. AlBanco: al morir, para no perderlos.
+Public Sub CancelarEncargo(ByVal UserIndex As Integer)
+    With UserList(UserIndex).Encargo
+        If .Tipo = 0 Then Exit Sub
+        AlBanco = 0
+        If .Tipo = 1 Then
+            Call Devolver(UserIndex, .Origen, MINERAL_POR_LINGOTE * .Restantes)
+        ElseIf .Tipo = 5 Then
+            Dim r As Integer
+            r = NumeroReceta(.Obj)
+            If r > 0 Then
+                Call Devolver(UserIndex, OBJ_HIERBA, CLng(Receta(r).Hierbas) * .Restantes)
+                Call Devolver(UserIndex, OBJ_FLORES, CLng(Receta(r).Flores) * .Restantes)
+                Call Devolver(UserIndex, OBJ_BOTELLA, .Restantes)
+            End If
+        ElseIf .Tipo = 4 Then
+            Call Devolver(UserIndex, OBJ_LANA, CLng(ObjData(.Obj).Lana) * .Restantes)
+        ElseIf .Tipo = 3 Then
+            Call Devolver(UserIndex, Leña, CLng(ObjData(.Obj).Madera) * .Restantes)
+        Else
+            Call Devolver(UserIndex, LingoteHierro, ObjData(.Obj).LingH * .Restantes)
+            Call Devolver(UserIndex, LingotePlata, ObjData(.Obj).LingP * .Restantes)
+            Call Devolver(UserIndex, LingoteOro, ObjData(.Obj).LingO * .Restantes)
+        End If
+        .Tipo = 0
+    End With
+    Call UpdateUserInv(True, UserIndex, 0)
+    Call SendData(ToIndex, UserIndex, 0, "||Encargo cancelado: recuperas los materiales que no se usaron." & FONTTYPE_INFO)
+    If AlBanco > 0 Then Call SendData(ToIndex, UserIndex, 0, "||Mochila llena: " & AlBanco & " materiales devueltos al banco." & FONTTYPE_INFO)
+    Call SendData(ToIndex, UserIndex, 0, "TRF")
+End Sub
+
+Private Sub Devolver(ByVal UserIndex As Integer, ByVal Obj As Integer, ByVal Cant As Long)
+    Dim MiObj As Obj, Tanda As Long
+
+    Do While Cant > 0
+        Tanda = Cant
+        If Tanda > MAX_INVENTORY_OBJS Then Tanda = MAX_INVENTORY_OBJS
+        If Not Entregar(UserIndex, Obj, Tanda) Then
+            MiObj.ObjIndex = Obj: MiObj.Amount = Tanda
+            Call TirarItemAlPiso(UserList(UserIndex).Pos, MiObj)
+        End If
+        Cant = Cant - Tanda
+    Loop
+End Sub
+
+' ---------------- fragua ----------------
+
+Private Function PermiteFundir(ByVal UserIndex As Integer, ByVal Mineral As Integer, ByVal Skill As Integer) As Boolean
+    PermiteFundir = ObjData(Mineral).MinSkill <= Skill / ModFundicion(UserList(UserIndex).Clase)
+End Function
+
+' Lista de minerales para la ventana de la fragua
+Public Sub EnviarFragua(ByVal UserIndex As Integer)
+    Dim i As Integer, Skill As Integer, cad As String
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Then
+        Call EnviarEncargo(UserIndex)
+        Exit Sub
+    End If
+
+    cad = "FRG" & UserList(UserIndex).Stats.UserSkills(Mineria) & "," & UserList(UserIndex).Stats.GLD
+    For i = 1 To UBound(ObjData)
+        If ObjData(i).LingoteIndex > 0 Then
+            For Skill = 0 To 100
+                If PermiteFundir(UserIndex, i, Skill) Then Exit For
+            Next Skill
+            If Skill > 100 Then Skill = 999
+            cad = cad & "~" & i & "," & ObjData(i).GrhIndex & "," & ObjData(ObjData(i).LingoteIndex).GrhIndex & "," & _
+                ContarLingote(UserIndex, i) & "," & MINERAL_POR_LINGOTE & "," & Skill & "," & _
+                IIf(ObjData(i).MinSkill < 9, 100, 900 \ ObjData(i).MinSkill) & "," & _
+                SegundosDe(ObjData(i).LingoteIndex) & "," & ObjData(ObjData(i).LingoteIndex).Name
+        End If
+    Next i
+    Call SendData(ToIndex, UserIndex, 0, cad)
+End Sub
+
+' ---------------- carpinteria ----------------
+
+Private Function EsDeCarpintero(ByVal Obj As Integer) As Boolean
+    Dim i As Integer
+    For i = 1 To UBound(ObjCarpintero)
+        If ObjCarpintero(i) = Obj Then EsDeCarpintero = True
+    Next i
+End Function
+
+Private Function PermiteCarpinteria(ByVal UserIndex As Integer, ByVal Obj As Integer, ByVal Skill As Integer) As Boolean
+    PermiteCarpinteria = ObjData(Obj).SkCarpinteria <= Skill / ModCarpinteria(UserList(UserIndex).Clase)
+End Function
+
+' Piezas por encargo: la municion va por cientos
+Private Function TopeCarpinteria(ByVal Obj As Integer) As Integer
+    TopeCarpinteria = IIf(ObjData(Obj).ObjType = TIPO_MUNICION, MAX_MUNICION, MAX_FORJA)
+End Function
+
+Public Sub EmpezarCarpinteria(ByVal UserIndex As Integer, ByVal ItemIndex As Integer, ByVal Cantidad As Integer)
+    Dim n As Long
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Or UserList(UserIndex).Flags.Muerto = 1 Then Exit Sub
+    If Not EsDeCarpintero(ItemIndex) Then Exit Sub
+    If Not PermiteCarpinteria(UserIndex, ItemIndex, UserList(UserIndex).Stats.UserSkills(Carpinteria)) Then Exit Sub
+    If Cantidad > TopeCarpinteria(ItemIndex) Then Cantidad = TopeCarpinteria(ItemIndex)
+    If Cantidad < 1 Then Exit Sub
+
+    n = Alcanza(UserIndex, Leña, ObjData(ItemIndex).Madera, Cantidad)
+    If n < 1 Then
+        Call SendData(ToIndex, UserIndex, 0, "||No tenes suficientes madera." & FONTTYPE_INFO)
+        Exit Sub
+    End If
+    Call GastarLingotes(UserIndex, Leña, ObjData(ItemIndex).Madera * n)
+    Call Empezar(UserIndex, 3, ItemIndex, 0, n)
+End Sub
+
+' Lista para la ventana de carpinteria. La pasa de 2048 bytes, asi que va a trozos.
+Public Sub EnviarCarpinteria(ByVal UserIndex As Integer)
+    Dim i As Integer, Obj As Integer, Skill As Integer, Grupo As Integer
+    Dim cad As String, Trozo As String
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Then
+        Call EnviarEncargo(UserIndex)
+        Exit Sub
+    End If
+
+    cad = "CRP" & UserList(UserIndex).Stats.UserSkills(Carpinteria) & "," & UserList(UserIndex).Stats.GLD & "," & _
+        ContarLingote(UserIndex, Leña) & "," & ObjData(Leña).GrhIndex
+    For i = 1 To UBound(ObjCarpintero)
+        Obj = ObjCarpintero(i)
+        With ObjData(Obj)
+            ' 0 armas, 1 municion, 2 barcos, 3 instrumentos, 4 muebles, 5 utiles
+            Select Case .ObjType
+                Case OBJTYPE_WEAPON: Grupo = 0
+                Case TIPO_MUNICION: Grupo = 1
+                Case 31: Grupo = 2
+                Case 26: Grupo = 3
+                Case 21: Grupo = 4
+                Case Else: Grupo = 5
+            End Select
+            For Skill = 0 To 100
+                If PermiteCarpinteria(UserIndex, Obj, Skill) Then Exit For
+            Next Skill
+            If Skill > 100 Then Skill = 999
+            cad = cad & "~" & Obj & "," & Grupo & "," & .GrhIndex & "," & .Madera & "," & Skill & "," & _
+                IIf(.ObjType = OBJTYPE_ARMOUR, .MinDef, .MinHIT) & "," & IIf(.ObjType = OBJTYPE_ARMOUR, .MaxDef, .MaxHIT) & "," & _
+                SegundosDe(Obj) & "," & TopeCarpinteria(Obj) & "," & .Name
+        End With
+    Next i
+
+    cad = cad & ENDC
+    If UserList(UserIndex).ConnID = -1 Then Exit Sub
+    For i = 1 To Len(cad) Step 1024
+        Trozo = Mid$(cad, i, 1024)
+        frmMain.Socket2(UserIndex).Write Trozo, Len(Trozo)
+    Next i
+End Sub
+
+' ---------------- sastreria ----------------
+
+' Prendas que se pueden coser: las que tienen skill y lana en OBJ.DAT (sin repetidas)
+Private Function EsDeSastre(ByVal Obj As Integer) As Boolean
+    Dim i As Integer
+    If Obj < 1 Or Obj > UBound(ObjData) Then Exit Function
+    If ObjData(Obj).SkSastreria < 1 Or ObjData(Obj).Lana < 1 Then Exit Function
+    For i = 1 To Obj - 1
+        If ObjData(i).SkSastreria = ObjData(Obj).SkSastreria And ObjData(i).Lana = ObjData(Obj).Lana Then
+            If ObjData(i).Name = ObjData(Obj).Name Then Exit Function
+        End If
+    Next i
+    EsDeSastre = True
+End Function
+
+Public Sub EmpezarSastreria(ByVal UserIndex As Integer, ByVal ItemIndex As Integer, ByVal Cantidad As Integer)
+    Dim n As Long
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Or UserList(UserIndex).Flags.Muerto = 1 Then Exit Sub
+    If Not EsDeSastre(ItemIndex) Then Exit Sub
+    If ObjData(ItemIndex).SkSastreria > UserList(UserIndex).Stats.UserSkills(Sastreria) Then Exit Sub
+    If Cantidad > MAX_FORJA Then Cantidad = MAX_FORJA
+    If Cantidad < 1 Then Exit Sub
+
+    n = Alcanza(UserIndex, OBJ_LANA, ObjData(ItemIndex).Lana, Cantidad)
+    If n < 1 Then
+        Call SendData(ToIndex, UserIndex, 0, "||No tenes suficiente lana." & FONTTYPE_INFO)
+        Exit Sub
+    End If
+    Call GastarLingotes(UserIndex, OBJ_LANA, ObjData(ItemIndex).Lana * n)
+    Call Empezar(UserIndex, 4, ItemIndex, 0, n)
+End Sub
+
+' Lista para la ventana de sastreria, a trozos como las otras
+Public Sub EnviarSastreria(ByVal UserIndex As Integer)
+    Dim i As Integer, Grupo As Integer
+    Dim cad As String, Trozo As String
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Then
+        Call EnviarEncargo(UserIndex)
+        Exit Sub
+    End If
+
+    cad = "SAS" & UserList(UserIndex).Stats.UserSkills(Sastreria) & "," & UserList(UserIndex).Stats.GLD & "," & _
+        ContarLingote(UserIndex, OBJ_LANA) & "," & ObjData(OBJ_LANA).GrhIndex
+    For i = 1 To UBound(ObjData)
+        If EsDeSastre(i) Then
+            With ObjData(i)
+                ' 0 ropa, 1 tunicas, 2 vestidos, 3 armaduras, 4 enanos y hobbits, 5 otros
+                If InStr(1, .Name, "(Enanos)", 1) > 0 Or InStr(1, .Name, "(Hobbits)", 1) > 0 Or InStr(1, .Name, "de enano", 1) > 0 Then
+                    Grupo = 4
+                ElseIf InStr(1, .Name, "Armadura", 1) > 0 Then
+                    Grupo = 3
+                ElseIf InStr(1, .Name, "nica", 1) > 0 Then
+                    Grupo = 1
+                ElseIf InStr(1, .Name, "Vestido", 1) > 0 Or InStr(1, .Name, "Lady", 1) > 0 Or InStr(1, .Name, "mujer", 1) > 0 Then
+                    Grupo = 2
+                ElseIf InStr(1, .Name, "Ropa", 1) > 0 Or InStr(1, .Name, "Vestimenta", 1) > 0 Then
+                    Grupo = 0
+                Else
+                    Grupo = 5
+                End If
+                cad = cad & "~" & i & "," & Grupo & "," & .GrhIndex & "," & .Lana & "," & .SkSastreria & "," & _
+                    .MinDef & "," & .MaxDef & "," & SegundosDe(i) & "," & MAX_FORJA & "," & .Name
+            End With
+        End If
+    Next i
+
+    cad = cad & ENDC
+    If UserList(UserIndex).ConnID = -1 Then Exit Sub
+    For i = 1 To Len(cad) Step 1024
+        Trozo = Mid$(cad, i, 1024)
+        frmMain.Socket2(UserIndex).Write Trozo, Len(Trozo)
+    Next i
+End Sub
+
+' ---------------- el campo: ovejas, matas de hierba y flores ----------------
+
+' Pone lo de Dat\Campo.dat que falte (la copia del mundo puede traerlo ya)
+Public Sub CrearCampo()
+    Dim i As Integer, n As Integer, Numero As Integer
+    Dim Hay(NPC_OVEJA To NPC_FLORES) As Integer
+    Dim p As WorldPos, Dato As String
+
+    For i = 1 To LastNPC
+        If Npclist(i).Flags.NPCActive Then
+            Numero = Npclist(i).Numero
+            If Numero >= NPC_OVEJA And Numero <= NPC_FLORES Then Hay(Numero) = Hay(Numero) + 1
+        End If
+    Next i
+
+    For i = 1 To MAX_BROTES
+        Brote(i).Numero = 0
+    Next i
+
+    n = val(GetVar(DatPath & "Campo.dat", "INIT", "Num"))
+    For i = 1 To n
+        Dato = GetVar(DatPath & "Campo.dat", "INIT", "Pos" & i)
+        p.Map = val(ReadField(1, Dato, 45))
+        p.X = val(ReadField(2, Dato, 45))
+        p.Y = val(ReadField(3, Dato, 45))
+        Numero = val(ReadField(4, Dato, 45))
+        If p.Map > 0 And Numero >= NPC_OVEJA And Numero <= NPC_FLORES Then
+            If Numero = NPC_OVEJA And Hay(Numero) > 0 Then
+                Hay(Numero) = Hay(Numero) - 1
+            ElseIf Numero = NPC_OVEJA Or MapData(p.Map, p.X, p.Y).NpcIndex = 0 Then      ' las plantas no se mueven
+                Call Sembrar(Numero, p)
+            End If
+        End If
+    Next i
+End Sub
+
+' Pone la criatura justo ahi, aunque la casilla este cerrada (dentro del huerto vallado de Nix)
+Private Sub Sembrar(ByVal Numero As Integer, p As WorldPos)
+    Dim Cerrada As Byte
+    Cerrada = MapData(p.Map, p.X, p.Y).Blocked
+    MapData(p.Map, p.X, p.Y).Blocked = 0
+    Call SpawnNpc(Numero, p, False, False)
+    MapData(p.Map, p.X, p.Y).Blocked = Cerrada
+End Sub
+
+' Tijeras sobre una oveja u hoz sobre una planta: da material, y tarda en volver a tenerlo
+Public Sub Recolectar(ByVal UserIndex As Integer, ByVal X As Integer, ByVal Y As Integer)
+    Dim n As Integer, Cuanta As Long, p As WorldPos
+    Dim Material As Integer, Oficio As Integer, Herramienta As Integer
+
+    With UserList(UserIndex)
+        Herramienta = .Invent.HerramientaEqpObjIndex
+        If Herramienta <> TIJERAS_ESQUILAR And Herramienta <> HOZ_MANO Then Exit Sub
+        Call LookatTile(UserIndex, .Pos.Map, X, Y)
+        n = .Flags.TargetNpc
+        If n = 0 Then
+            Call SendData(ToIndex, UserIndex, 0, "||Ahi no hay nada que cortar." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        Select Case Npclist(n).Numero
+            Case NPC_OVEJA: Material = OBJ_LANA: Oficio = Sastreria
+            Case NPC_HIERBA: Material = OBJ_HIERBA: Oficio = Alquimia
+            Case NPC_FLORES: Material = OBJ_FLORES: Oficio = Alquimia
+            Case Else
+                Call SendData(ToIndex, UserIndex, 0, "||Ahi no hay ni ovejas ni plantas." & FONTTYPE_INFO)
+                Exit Sub
+        End Select
+        If Material = OBJ_LANA And Herramienta <> TIJERAS_ESQUILAR Then
+            Call SendData(ToIndex, UserIndex, 0, "||Las ovejas se esquilan con tijeras." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        If Material <> OBJ_LANA And Herramienta <> HOZ_MANO Then
+            Call SendData(ToIndex, UserIndex, 0, "||Las plantas se cortan con la hoz." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        p = Npclist(n).Pos
+        If Distancia(p, .Pos) > IIf(Material = OBJ_LANA, 5, 3) Then
+            Call SendData(ToIndex, UserIndex, 0, "||Estas demasiado lejos." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        If Vacio(n) > Ahora() Then
+            Call SendData(ToIndex, UserIndex, 0, "||Aun no ha vuelto a crecer." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+
+        AlBanco = 0
+        If Material = OBJ_LANA Then                  ' la lana no sale de golpe
+            Call EmpezarEsquila(UserIndex, n)
+            Exit Sub
+        End If
+        Cuanta = RandomNumber(2, 4) + .Stats.UserSkills(Oficio) \ 25
+        If Not Entregar(UserIndex, Material, Cuanta) Then
+            Call SendData(ToIndex, UserIndex, 0, "||No te cabe ni en la mochila ni en el banco." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        Call SendData(ToIndex, UserIndex, 0, "||Has conseguido " & Cuanta & " x " & ObjData(Material).Name & "." & IIf(AlBanco > 0, " Mochila llena: ha ido al banco.", "") & FONTTYPE_INFO)
+        Call SubirSkill(UserIndex, Oficio)
+        Call UpdateUserInv(True, UserIndex, 0)
+    End With
+    Call Cortar(n)          ' la mata desaparece y vuelve a crecer
+End Sub
+
+Private Sub EmpezarEsquila(ByVal UserIndex As Integer, ByVal n As Integer)
+    With UserList(UserIndex)
+        If .Esquilando = n Then Exit Sub
+        If Npclist(n).Movement = 1 Then
+            Call SendData(ToIndex, UserIndex, 0, "||Ya la esta esquilando alguien." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        Call DejarEsquila(UserIndex)
+        .Esquilando = n
+        .EsquilaPos = .Pos
+        Npclist(n).Movement = 1                  ' que se este quieta
+        UltimoCorte(n) = Ahora()
+        Call SendData(ToMap, 0, Npclist(n).Pos.Map, "ESQ" & Npclist(n).Char.CharIndex & ",1")
+        Call SendData(ToIndex, UserIndex, 0, "||Empiezas a esquilar. No te muevas..." & FONTTYPE_INFO)
+    End With
+End Sub
+
+Private Sub SoltarOveja(ByVal n As Integer)
+    If n < 1 Then Exit Sub
+    If Not Npclist(n).Flags.NPCActive Or Npclist(n).Numero <> NPC_OVEJA Then Exit Sub
+    Npclist(n).Movement = 2
+    Call SendData(ToMap, 0, Npclist(n).Pos.Map, "ESQ" & Npclist(n).Char.CharIndex & ",0")
+End Sub
+
+Private Sub DejarEsquila(ByVal UserIndex As Integer)
+    Call SoltarOveja(UserList(UserIndex).Esquilando)
+    UserList(UserIndex).Esquilando = 0
+End Sub
+
+' Un tijeretazo cada segundo, mientras sigas quieto y con las tijeras
+Public Sub SeguirEsquilando(ByVal UserIndex As Integer)
+    Dim n As Integer, Cuanta As Long
+
+    With UserList(UserIndex)
+        n = .Esquilando
+        If n = 0 Then Exit Sub
+        If .Flags.Muerto = 1 Or .Invent.HerramientaEqpObjIndex <> TIJERAS_ESQUILAR Or _
+           .Pos.Map <> .EsquilaPos.Map Or .Pos.X <> .EsquilaPos.X Or .Pos.Y <> .EsquilaPos.Y Or _
+           Not Npclist(n).Flags.NPCActive Or Npclist(n).Numero <> NPC_OVEJA Then
+            Call DejarEsquila(UserIndex)
+            Call SendData(ToIndex, UserIndex, 0, "||Dejas de esquilar." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+
+        AlBanco = 0
+        Cuanta = RandomNumber(2, 4) + .Stats.UserSkills(Sastreria) \ 20
+        If Not Entregar(UserIndex, OBJ_LANA, Cuanta) Then
+            Call DejarEsquila(UserIndex)
+            Call SendData(ToIndex, UserIndex, 0, "||No te cabe ni en la mochila ni en el banco." & FONTTYPE_INFO)
+            Exit Sub
+        End If
+        Cortes(n) = Cortes(n) + 1
+        UltimoCorte(n) = Ahora()
+        Call SendData(ToIndex, UserIndex, 0, "||Tijeretazo " & Cortes(n) & "/" & CORTES_LANA & ": +" & Cuanta & " de lana." & IIf(AlBanco > 0, " Mochila llena: al banco.", "") & FONTTYPE_INFO)
+        Call UpdateUserInv(True, UserIndex, 0)
+
+        If Cortes(n) >= CORTES_LANA Then
+            Cortes(n) = 0
+            Vacio(n) = Ahora() + SEGUNDOS_LANA
+            Call DejarEsquila(UserIndex)
+            Call ChangeNPCChar(ToMap, 0, Npclist(n).Pos.Map, n, BODY_OVEJA_PELADA, 0, Npclist(n).Char.Heading)
+            Call SubirSkill(UserIndex, Sastreria)
+        End If
+    End With
+End Sub
+
+Private Sub Cortar(ByVal NpcIndex As Integer)
+    Dim i As Integer
+    For i = 1 To MAX_BROTES
+        If Brote(i).Numero = 0 Then
+            Brote(i).Numero = Npclist(NpcIndex).Numero
+            Brote(i).Pos = Npclist(NpcIndex).Pos
+            Brote(i).Cuando = Ahora() + SEGUNDOS_LANA
+            Call QuitarNPC(NpcIndex)
+            Exit Sub
+        End If
+    Next i
+End Sub
+
+' Se llama cada segundo: saca las plantas que ya toca (si alguien esta encima, espera)
+' y devuelve la lana a las ovejas peladas
+Public Sub CrecerPlantas()
+    Dim i As Integer
+    For i = 1 To LastNPC
+        With Npclist(i)
+            If .Flags.NPCActive Then
+                If .Numero = NPC_OVEJA And .Movement = 1 And Ahora() > UltimoCorte(i) + 3 Then Call SoltarOveja(i)     ' se fue quien la esquilaba
+                If .Numero = NPC_OVEJA And .Char.Body = BODY_OVEJA_PELADA And Ahora() >= Vacio(i) Then
+                    Call ChangeNPCChar(ToMap, 0, .Pos.Map, i, BODY_OVEJA, 0, .Char.Heading)
+                End If
+            End If
+        End With
+    Next i
+    For i = 1 To MAX_BROTES
+        With Brote(i)
+            If .Numero > 0 Then
+                If Ahora() >= .Cuando Then
+                    If MapData(.Pos.Map, .Pos.X, .Pos.Y).UserIndex = 0 And MapData(.Pos.Map, .Pos.X, .Pos.Y).NpcIndex = 0 Then
+                        Call Sembrar(.Numero, .Pos)
+                        .Numero = 0
+                    End If
+                End If
+            End If
+        End With
+    Next i
+End Sub
+
+' ---------------- alquimia ----------------
+
+Private Sub CargarRecetas()
+    Dim i As Integer, Dato As String
+    If NumRecetas > 0 Then Exit Sub
+    NumRecetas = val(GetVar(DatPath & "Alquimia.dat", "INIT", "Num"))
+    If NumRecetas > MAX_RECETAS Then NumRecetas = MAX_RECETAS
+    For i = 1 To NumRecetas
+        Dato = GetVar(DatPath & "Alquimia.dat", "INIT", "R" & i)
+        Receta(i).Obj = val(ReadField(1, Dato, 44))
+        Receta(i).Hierbas = val(ReadField(2, Dato, 44))
+        Receta(i).Flores = val(ReadField(3, Dato, 44))
+        Receta(i).Skill = val(ReadField(4, Dato, 44))
+        Receta(i).Segundos = val(ReadField(5, Dato, 44))
+    Next i
+End Sub
+
+Private Function NumeroReceta(ByVal Obj As Integer) As Integer
+    Dim i As Integer
+    Call CargarRecetas
+    For i = 1 To NumRecetas
+        If Receta(i).Obj = Obj Then NumeroReceta = i
+    Next i
+End Function
+
+Public Sub EmpezarAlquimia(ByVal UserIndex As Integer, ByVal ItemIndex As Integer, ByVal Cantidad As Integer)
+    Dim r As Integer, n As Long
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Or UserList(UserIndex).Flags.Muerto = 1 Then Exit Sub
+    r = NumeroReceta(ItemIndex)
+    If r = 0 Then Exit Sub
+    If Receta(r).Skill > UserList(UserIndex).Stats.UserSkills(Alquimia) Then Exit Sub
+    If Cantidad > MAX_FORJA Then Cantidad = MAX_FORJA
+    If Cantidad < 1 Then Exit Sub
+
+    n = Alcanza(UserIndex, OBJ_BOTELLA, 1, Cantidad)
+    If Receta(r).Hierbas > 0 Then n = Alcanza(UserIndex, OBJ_HIERBA, Receta(r).Hierbas, n)
+    If Receta(r).Flores > 0 Then n = Alcanza(UserIndex, OBJ_FLORES, Receta(r).Flores, n)
+    If n < 1 Then
+        Call SendData(ToIndex, UserIndex, 0, "||Te faltan ingredientes." & FONTTYPE_INFO)
+        Exit Sub
+    End If
+    Call GastarLingotes(UserIndex, OBJ_BOTELLA, n)
+    If Receta(r).Hierbas > 0 Then Call GastarLingotes(UserIndex, OBJ_HIERBA, Receta(r).Hierbas * n)
+    If Receta(r).Flores > 0 Then Call GastarLingotes(UserIndex, OBJ_FLORES, Receta(r).Flores * n)
+    Call Empezar(UserIndex, 5, ItemIndex, 0, n)
+End Sub
+
+' Mismo formato que la lista del yunque: tres materiales (hierba, flores, botella)
+Public Sub EnviarAlquimia(ByVal UserIndex As Integer)
+    Dim i As Integer, Grupo As Integer, Obj As Integer
+    Dim cad As String, Trozo As String
+
+    If UserList(UserIndex).Encargo.Tipo > 0 Then
+        Call EnviarEncargo(UserIndex)
+        Exit Sub
+    End If
+    Call CargarRecetas
+
+    cad = "ALQ" & UserList(UserIndex).Stats.UserSkills(Alquimia) & "," & UserList(UserIndex).Stats.GLD & "," & _
+        ContarLingote(UserIndex, OBJ_HIERBA) & "," & ContarLingote(UserIndex, OBJ_FLORES) & "," & ContarLingote(UserIndex, OBJ_BOTELLA) & "," & _
+        ObjData(OBJ_HIERBA).GrhIndex & "," & ObjData(OBJ_FLORES).GrhIndex & "," & ObjData(OBJ_BOTELLA).GrhIndex
+    For i = 1 To NumRecetas
+        Obj = Receta(i).Obj
+        With ObjData(Obj)
+            ' 0 vida, 1 mana, 2 fuerza, 3 agilidad, 4 veneno, 5 energia
+            Select Case .TipoPocion
+                Case 3: Grupo = 0
+                Case 4, 15: Grupo = 1
+                Case 2: Grupo = 2
+                Case 1: Grupo = 3
+                Case 5: Grupo = 4
+                Case Else: Grupo = 5
+            End Select
+            cad = cad & "~" & Obj & "," & Grupo & "," & .GrhIndex & "," & Receta(i).Hierbas & "," & Receta(i).Flores & ",1," & _
+                Receta(i).Skill & "," & .MinModificador & "," & .MaxModificador & "," & Receta(i).Segundos & "," & .Name
+        End With
+    Next i
+
+    cad = cad & ENDC
+    If UserList(UserIndex).ConnID = -1 Then Exit Sub
+    For i = 1 To Len(cad) Step 1024
+        Trozo = Mid$(cad, i, 1024)
+        frmMain.Socket2(UserIndex).Write Trozo, Len(Trozo)
+    Next i
 End Sub

@@ -110,13 +110,6 @@ V("frmEntrenador", 480, 584, "Entrenador", "Command2", "Command1") \
 V("frmSpawnList", 440, 580, "Crear criatura", "Command2", "Command1") \
     .rot(220, 264, "Selecciona la criatura", True, True).lista("lstCriaturas", 70, 280, 300, 14) \
     .fila(("Command2", "Salir"), ("Command1", "Crear"), w=130)
-V("frmHerrero", 480, 584, "Herrería", "Command4", "Command3") \
-    .bot("Command1", "Armas", 92, 296, 143).bot("Command2", "Armaduras", 245, 296, 143) \
-    .lista("lstArmas", 92, 338, 296, 12).lista("lstArmaduras", 92, 338, 296, 12, caja=False, Visible=0) \
-    .bot("Command4", "Salir", 92, 530, 143).bot("Command3", "Construir", 245, 530, 143)
-V("frmCarp", 480, 584, "Carpintería", "Command4", "Command3") \
-    .lista("lstArmas", 92, 296, 296, 12).rot(210, 502, "Cantidad").txt("Text1", 288, 488, 100, Text="1", MaxLength=4) \
-    .bot("Command4", "Salir", 92, 530, 143).bot("Command3", "Construir", 245, 530, 143)
 V("frmayuda", 640, 600, "Ayuda", "Command1", "Command1") \
     .txt("Text1", 40, 316, 560, 222, MultiLine=1, Locked=1).fila(("Command1", "Cerrar"))
 

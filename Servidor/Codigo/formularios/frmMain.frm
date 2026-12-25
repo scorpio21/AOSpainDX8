@@ -30,10 +30,9 @@ Begin VB.Form frmMain
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
    WindowState     =   1  'Minimized
-   Begin SocketWrenchCtrl.Socket Socket2 
-      Index           =   0
-      Left            =   15
-      Top             =   495
+   Begin SocketWrenchCtrl.Socket Socket1 
+      Left            =   30
+      Top             =   -75
       _Version        =   65536
       _ExtentX        =   741
       _ExtentY        =   741
@@ -43,7 +42,7 @@ Begin VB.Form frmMain
       Binary          =   0   'False
       Blocking        =   0   'False
       Broadcast       =   0   'False
-      BufferSize      =   0
+      BufferSize      =   2048
       HostAddress     =   ""
       HostFile        =   ""
       HostName        =   ""
@@ -63,9 +62,10 @@ Begin VB.Form frmMain
       Type            =   1
       Urgent          =   0   'False
    End
-   Begin SocketWrenchCtrl.Socket Socket1 
-      Left            =   30
-      Top             =   -75
+   Begin SocketWrenchCtrl.Socket Socket2 
+      Index           =   0
+      Left            =   15
+      Top             =   495
       _Version        =   65536
       _ExtentX        =   741
       _ExtentY        =   741
@@ -75,7 +75,7 @@ Begin VB.Form frmMain
       Binary          =   0   'False
       Blocking        =   0   'False
       Broadcast       =   0   'False
-      BufferSize      =   2048
+      BufferSize      =   0
       HostAddress     =   ""
       HostFile        =   ""
       HostName        =   ""
@@ -316,12 +316,12 @@ Private Declare Function GetWindowThreadProcessId Lib "user32" (ByVal hwnd As Lo
 Private Declare Function SetCapture Lib "user32" (ByVal hwnd As Long) As Long
 Private Declare Function Shell_NotifyIconA Lib "SHELL32" (ByVal dwMessage As Long, lpData As NOTIFYICONDATA) As Integer
 
-Private Function setNOTIFYICONDATA(hwnd As Long, ID As Long, Flags As Long, CallbackMessage As Long, Icon As Long, Tip As String) As NOTIFYICONDATA
+Private Function setNOTIFYICONDATA(hwnd As Long, Id As Long, Flags As Long, CallbackMessage As Long, Icon As Long, Tip As String) As NOTIFYICONDATA
     Dim nidTemp As NOTIFYICONDATA
 
     nidTemp.cbSize = Len(nidTemp)
     nidTemp.hwnd = hwnd
-    nidTemp.uID = ID
+    nidTemp.uID = Id
     nidTemp.uFlags = Flags
     nidTemp.uCallbackMessage = CallbackMessage
     nidTemp.hIcon = Icon
@@ -356,7 +356,10 @@ For k = 1 To LastUser
     End If
     Call RevisarNombre(k)
     Call ContarSalida(k)
+    Call PasarEncargo(k)
+    Call SeguirEsquilando(k)
 Next k
+Call CrecerPlantas
 
 End Sub
 
@@ -446,9 +449,9 @@ Private Sub Command1_Click()
 Call SendData(ToAll, 0, 0, "!!" & BroadMsg.Text & ENDC)
 End Sub
 
-Public Sub InitMain(ByVal f As Byte)
+Public Sub InitMain(ByVal F As Byte)
 
-If f = 1 Then
+If F = 1 Then
     Call mnuSystray_Click
 Else
     frmMain.Show
@@ -479,9 +482,6 @@ End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
 'Me.Hide
-End Sub
-
-Private Sub Form_Resize()
 End Sub
 
 Private Sub QuitarIconoSystray()
@@ -722,9 +722,9 @@ Private Sub mnuCerrar_Click()
 Call SaveGuildsDB
 
 If MsgBox("¡¡Atencion!! Si cierra el servidor puede provocar la perdida de datos. ¿Desea hacerlo de todas maneras?", vbYesNo) = vbYes Then
-    Dim f
-    For Each f In Forms
-        Unload f
+    Dim F
+    For Each F In Forms
+        Unload F
     Next
 End If
 
@@ -757,11 +757,11 @@ End Sub
 Private Sub mnuSystray_Click()
 
 Dim i As Integer
-Dim s As String
+Dim S As String
 Dim nid As NOTIFYICONDATA
 
-s = "ARGENTUM-ONLINE"
-nid = setNOTIFYICONDATA(frmMain.hwnd, vbNull, NIF_MESSAGE Or NIF_ICON Or NIF_TIP, WM_MOUSEMOVE, frmMain.Icon, s)
+S = "ARGENTUM-ONLINE"
+nid = setNOTIFYICONDATA(frmMain.hwnd, vbNull, NIF_MESSAGE Or NIF_ICON Or NIF_TIP, WM_MOUSEMOVE, frmMain.Icon, S)
 i = Shell_NotifyIconA(NIM_ADD, nid)
     
 If WindowState <> vbMinimized Then WindowState = vbMinimized
@@ -771,11 +771,11 @@ End Sub
 
 Private Sub npcataca_Timer()
 
-Dim Npc As Integer
+Dim npc As Integer
 
-For Npc = 1 To LastNPC
-    Npclist(Npc).CanAttack = 1
-Next Npc
+For npc = 1 To LastNPC
+    Npclist(npc).CanAttack = 1
+Next npc
 
 End Sub
 
@@ -844,9 +844,6 @@ Private Sub Socket1_LastError(ErrorCode As Integer, ErrorString As String, Respo
 If DebugSocket Then frmDebugSocket.Text2.Text = frmDebugSocket.Text2.Text & Time & " " & ErrorString & vbCrLf
 
 frmDebugSocket.Label3.Caption = Socket1.State
-End Sub
-
-Private Sub Socket2_Blocking(Index As Integer, Status As Integer, Cancel As Integer)
 End Sub
 
 Private Sub Socket2_Connect(Index As Integer)
@@ -984,7 +981,7 @@ Dim NpcIndex As Integer
 Dim X As Integer
 Dim Y As Integer
 Dim UseAI As Integer
-Dim mapa As Integer
+Dim Mapa As Integer
 
 If Not haciendoBK Then
     'Update NPCs
@@ -995,9 +992,9 @@ If Not haciendoBK Then
                  Call EfectoParalisisNpc(NpcIndex)
            Else
                 'Usamos AI si hay algun user en el mapa
-                mapa = Npclist(NpcIndex).Pos.Map
-                If mapa > 0 Then
-                     If MapInfo(mapa).NumUsers > 0 Or VecinosConUsuarios(mapa) Then
+                Mapa = Npclist(NpcIndex).Pos.Map
+                If Mapa > 0 Then
+                     If MapInfo(Mapa).NumUsers > 0 Or VecinosConUsuarios(Mapa) Then
                              If Not GuardiaCaza(NpcIndex) Then
                                    If Npclist(NpcIndex).Movement <> ESTATICO Then Call NPCAI(NpcIndex)
                              End If
@@ -1108,7 +1105,7 @@ Dim i As Integer
 For i = 1 To LastUser
     If UserList(i).Flags.UserLogged Then
             
-            If MapData(UserList(i).Pos.Map, UserList(i).Pos.X, UserList(i).Pos.Y).Trigger = 5 Then
+            If MapData(UserList(i).Pos.Map, UserList(i).Pos.X, UserList(i).Pos.Y).trigger = 5 Then
                     UserList(i).Counters.PiqueteC = UserList(i).Counters.PiqueteC + 1
                     Call SendData(ToIndex, i, 0, "||Estas obstruyendo la via publica, muevete o seras encarcelado!!!" & FONTTYPE_INFO)
                     If UserList(i).Counters.PiqueteC > 23 Then

@@ -40,6 +40,8 @@ If InMapBounds(Map, X, Y) Then
     If AccionConMision(UserIndex, Map, X, Y) Then Exit Sub
     ' Doble clic sobre un vendedor: abre el comercio
     If AccionConVendedor(UserIndex, Map, X, Y) Then Exit Sub
+    ' Doble clic sobre un banquero: abre la boveda
+    If AccionConBanquero(UserIndex, Map, X, Y) Then Exit Sub
    
     Dim FoundChar As Byte
     Dim FoundSomething As Byte
@@ -55,6 +57,8 @@ If InMapBounds(Map, X, Y) Then
                 Call AccionParaPuerta(Map, X, Y, UserIndex)
             Case OBJTYPE_CARTELES 'Es un cartel
                 Call AccionParaCartel(Map, X, Y, UserIndex)
+            Case OBJTYPE_FRAGUA
+                If Abs(UserList(UserIndex).Pos.X - X) <= 2 And Abs(UserList(UserIndex).Pos.Y - Y) <= 2 Then Call EnviarFragua(UserIndex)
             Case OBJTYPE_FOROS 'Foro
                 Call AccionParaForo(Map, X, Y, UserIndex)
             Case OBJTYPE_LEÑA 'Leña
@@ -247,6 +251,29 @@ End Sub
 
 ' True si en la casilla hay un vendedor. La cabeza del dibujo queda una casilla
 ' por encima de sus pies, por eso se mira tambien la de abajo.
+Private Function AccionConBanquero(ByVal UserIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer) As Boolean
+    Dim Npc As Integer
+
+    Npc = MapData(Map, X, Y).NpcIndex
+    If Npc = 0 Then
+        If InMapBounds(Map, X, Y + 1) Then Npc = MapData(Map, X, Y + 1).NpcIndex
+    End If
+    If Npc = 0 Then Exit Function
+    If Npclist(Npc).NPCtype <> NPCTYPE_BANQUERO Then Exit Function
+
+    AccionConBanquero = True
+    UserList(UserIndex).Flags.TargetNpc = Npc
+    UserList(UserIndex).Flags.TargetNpcTipo = Npclist(Npc).NPCtype
+
+    If UserList(UserIndex).Flags.Muerto = 1 Then
+        Call SendData(ToIndex, UserIndex, 0, "||¡¡Estas muerto!!" & FONTTYPE_INFO)
+    ElseIf Distancia(Npclist(Npc).Pos, UserList(UserIndex).Pos) > 3 Then
+        Call SendData(ToIndex, UserIndex, 0, "||Estas demasiado lejos del banquero." & FONTTYPE_INFO)
+    Else
+        Call IniciarDeposito(UserIndex)
+    End If
+End Function
+
 Private Function AccionConVendedor(ByVal UserIndex As Integer, ByVal Map As Integer, ByVal X As Integer, ByVal Y As Integer) As Boolean
     Dim Npc As Integer
 

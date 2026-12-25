@@ -94,9 +94,6 @@ Public SurfaceDB As clsSurfaceManager  ' Gestor de superficies/texturas DX8 - in
 Public Texto As New clsDX8Font  ' Motor de texto DX8 - inicializado en TileEngine.InitTileEngine
 Public NumEscudosAnims As Integer
 
-Public ArmasHerrero(0 To 100) As Integer
-Public ArmadurasHerrero(0 To 100) As Integer
-Public ObjCarpintero(0 To 100) As Integer
 
 '[KEVIN]
 Public Const MAX_BANCOINVENTORY_SLOTS = 40
@@ -120,7 +117,7 @@ Public Const MAX_INVENTORY_SLOTS = 20
 Public Const MAX_NPC_INVENTORY_SLOTS = 50
 Public Const MAXHECHI = 35
 
-Public Const NUMSKILLS = 22 '21+1 por la resistencia magica [Efestos]
+Public Const NUMSKILLS = 24 ' 23 Sastreria, 24 Alquimia
 Public Const NUMATRIBUTOS = 5
 Public Const NUMCLASES = 20 '16+4 gladiador,arquero,chaman y aldeano [Neptuno]
 Public Const NUMRAZAS = 7 '5+2 orcos y hobbits [Neptuno]
@@ -270,6 +267,7 @@ Public pausa As Boolean
 Public IScombate As Boolean
 Public ISseguro As Boolean
 Public UserParalizado As Boolean
+Public Trabajando As Boolean      ' la fragua o el yunque estan en marcha: no se anda
 Public UserNavegando As Boolean
 Public UserHogar As String
 
@@ -734,6 +732,8 @@ Public Enum eSkill
     Wresterling = 20
     Navegacion = 21
     Resistencia = 22  '[Efestos]
+    Sastreria = 23
+    Alquimia = 24
     FundirMetal = 88
 End Enum
 

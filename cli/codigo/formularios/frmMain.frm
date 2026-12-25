@@ -1066,7 +1066,7 @@ Private Sub Label7_Click()
 End Sub
 
 Private Sub picInv_DblClick()
-    If frmCarp.Visible Or frmHerrero.Visible Then Exit Sub
+    If frmHerrero.Visible Then Exit Sub
     
     If ItemElegido < 1 Or ItemElegido > MAX_INVENTORY_SLOTS Then Exit Sub
 
@@ -1084,7 +1084,7 @@ End Sub
 
 Private Sub picInv_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
     ' Con un comercio o un taller abierto no se arrastra
-    If Comerciando Or frmCarp.Visible Or frmHerrero.Visible Then Exit Sub
+    If Comerciando Or frmHerrero.Visible Then Exit Sub
     ArrastrePulsar Button, X, Y
 End Sub
 

@@ -479,6 +479,7 @@ On Error Resume Next
 '*****************************************************************
 'Checks keys and respond
 '*****************************************************************
+If Trabajando Then Exit Sub
 Static KeyTimer As Integer
 
 'Makes sure keys aren't being pressed to fast
@@ -1046,6 +1047,8 @@ SkillsNames(19) = "Armas de proyectiles"
 SkillsNames(20) = "Wresterling"
 SkillsNames(21) = "Navegacion"
 SkillsNames(22) = "Resistencia Magica"     '[Efestos]
+SkillsNames(23) = "Sastreria"
+SkillsNames(24) = "Alquimia"
 
 ReDim UserSkills(1 To NUMSKILLS) As Integer
 ReDim UserAtributos(1 To NUMATRIBUTOS) As Integer

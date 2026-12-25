@@ -588,6 +588,8 @@ For Object = 1 To NumObjDatas
         ObjData(Object).DuracionEfecto = val(Leer.DarValor("OBJ" & Object, "DuracionEfecto"))
     End If
     
+    ObjData(Object).SkSastreria = val(Leer.DarValor("OBJ" & Object, "SkSastreria"))
+    ObjData(Object).Lana = val(Leer.DarValor("OBJ" & Object, "Lana"))
     ObjData(Object).SkCarpinteria = val(Leer.DarValor("OBJ" & Object, "SkCarpinteria"))
     
     If ObjData(Object).SkCarpinteria > 0 Then _
@@ -765,6 +767,13 @@ UserList(UserIndex).Flags.Navegando = val(GetVar(UserFile, "FLAGS", "Navegando")
 UserList(UserIndex).Flags.Cabalgando = val(GetVar(UserFile, "FLAGS", "Cabalgando"))
 
 UserList(UserIndex).Counters.Pena = val(GetVar(UserFile, "COUNTERS", "Pena"))
+UserList(UserIndex).Encargo.Tipo = val(GetVar(UserFile, "ENCARGO", "Tipo"))
+UserList(UserIndex).Encargo.Obj = val(GetVar(UserFile, "ENCARGO", "Obj"))
+UserList(UserIndex).Encargo.Origen = val(GetVar(UserFile, "ENCARGO", "Origen"))
+UserList(UserIndex).Encargo.Restantes = val(GetVar(UserFile, "ENCARGO", "Restantes"))
+UserList(UserIndex).Encargo.Total = val(GetVar(UserFile, "ENCARGO", "Total"))
+UserList(UserIndex).Encargo.Logradas = val(GetVar(UserFile, "ENCARGO", "Logradas"))
+UserList(UserIndex).Encargo.Proximo = val(GetVar(UserFile, "ENCARGO", "Proximo"))
 
 UserList(UserIndex).Email = GetVar(UserFile, "CONTACTO", "Email")
 
@@ -1559,6 +1568,13 @@ Call WriteVar(UserFile, "FLAGS", "Envenenado", val(UserList(UserIndex).Flags.Env
 Call WriteVar(UserFile, "FLAGS", "Paralizado", val(UserList(UserIndex).Flags.Paralizado))
 
 Call WriteVar(UserFile, "COUNTERS", "Pena", val(UserList(UserIndex).Counters.Pena))
+Call WriteVar(UserFile, "ENCARGO", "Tipo", Str$(UserList(UserIndex).Encargo.Tipo))
+Call WriteVar(UserFile, "ENCARGO", "Obj", Str$(UserList(UserIndex).Encargo.Obj))
+Call WriteVar(UserFile, "ENCARGO", "Origen", Str$(UserList(UserIndex).Encargo.Origen))
+Call WriteVar(UserFile, "ENCARGO", "Restantes", Str$(UserList(UserIndex).Encargo.Restantes))
+Call WriteVar(UserFile, "ENCARGO", "Total", Str$(UserList(UserIndex).Encargo.Total))
+Call WriteVar(UserFile, "ENCARGO", "Logradas", Str$(UserList(UserIndex).Encargo.Logradas))
+Call WriteVar(UserFile, "ENCARGO", "Proximo", Str$(Int(UserList(UserIndex).Encargo.Proximo)))
 
 Call WriteVar(UserFile, "FACCIONES", "EjercitoReal", val(UserList(UserIndex).Faccion.ArmadaReal))
 Call WriteVar(UserFile, "FACCIONES", "EjercitoCaos", val(UserList(UserIndex).Faccion.FuerzasCaos))

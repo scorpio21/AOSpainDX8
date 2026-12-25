@@ -1,0 +1,13 @@
+; Recetas: Rn=pocion,hierbas,flores,skill,segundos (cada una gasta ademas una botella vacia)
+[INIT]
+Num=10
+R1=38,3,0,10,30
+R2=37,0,3,10,30
+R3=166,3,3,20,30
+R4=39,6,3,30,60
+R5=36,3,6,40,60
+R6=629,6,6,50,60
+R7=613,10,4,60,120
+R8=612,4,10,70,120
+R9=614,8,16,85,300
+R10=615,16,8,100,300

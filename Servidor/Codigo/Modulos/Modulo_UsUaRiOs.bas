@@ -1013,6 +1013,7 @@ UserList(UserIndex).Flags.AtacadoPorNpc = 0
 UserList(UserIndex).Flags.AtacadoPorUser = 0
 UserList(UserIndex).Flags.Envenenado = 0
 UserList(UserIndex).Flags.Muerto = 1
+Call CancelarEncargo(UserIndex)
 
 Dim aN As Integer
 

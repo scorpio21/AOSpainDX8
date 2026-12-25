@@ -232,7 +232,7 @@ def intercambio():
 
 
 def habilidades():
-    """Fondo de frmSkills3 (397 x 584): una fila de 22 px por habilidad."""
+    """Fondo de frmSkills3 (397 x 584): una fila de 20 px por habilidad."""
     w, h = 397, 584
     img = escena(w, h, (0, 0, 800, 600), 0.42, 2.0)
     d = ImageDraw.Draw(img)
@@ -244,11 +244,11 @@ def habilidades():
     caja(img, 12, 52, w - 13, 542)
     hundido(img, 19, 56, w - 20, 538)
     d = ImageDraw.Draw(img)
-    for i in range(22):
-        y = 56 + i * 22
+    for i in range(24):
+        y = 56 + i * 20
         if i % 2:
-            d.rectangle((19, y, w - 20, y + 21), fill=(20, 20, 30))
-        d.rectangle((290, y + 2, 327, y + 19), fill=(4, 4, 8), outline=(92, 94, 110))
+            d.rectangle((19, y, w - 20, y + 19), fill=(20, 20, 30))
+        d.rectangle((290, y + 1, 327, y + 17), fill=(4, 4, 8), outline=(92, 94, 110))
     for x, y in ((8, 8), (w - 9, 8), (8, h - 9), (w - 9, h - 9)):
         gema(d, x, y, 4, (30, 80, 160))
     return img

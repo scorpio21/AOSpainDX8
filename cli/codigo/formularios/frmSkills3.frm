@@ -941,6 +941,14 @@ Private Sub Form_Load()
     'Flags para saber que skills se modificaron
     ReDim flags(1 To NUMSKILLS)
 
+    'El diseno trae 22 filas; las que falten se crean aqui
+    For i = 23 To NUMSKILLS
+        Load Label2(Label2.LBound + i - 1): Label2(Label2.LBound + i - 1).Visible = True
+        Load text1(i): text1(i).Visible = True
+        Load command1(2 * i - 2): command1(2 * i - 2).Visible = True
+        Load command1(2 * i - 1): command1(2 * i - 1).Visible = True
+    Next i
+
     'Una fila por skill: nombre, menos, puntos y mas
     For i = 1 To NUMSKILLS
         With Label2(Label2.LBound + i - 1)
@@ -949,7 +957,7 @@ Private Sub Form_Load()
             .ForeColor = RGB(226, 230, 240)
             .Font.Bold = True
             .AutoSize = True
-            .Move 30 * t, (59 + (i - 1) * 22) * t
+            .Move 30 * t, (59 + (i - 1) * 20) * t
         End With
         With text1(i)
             .AutoSize = False
@@ -957,12 +965,12 @@ Private Sub Form_Load()
             .Alignment = 2
             .Font.Bold = True
             .ForeColor = RGB(255, 225, 130)
-            .Move 290 * t, (59 + (i - 1) * 22) * t, 38 * t, 15 * t
+            .Move 290 * t, (59 + (i - 1) * 20) * t, 38 * t, 15 * t
         End With
         command1(2 * i - 2).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\mas.jpg")
-        command1(2 * i - 2).Move 336 * t, (57 + (i - 1) * 22) * t
+        command1(2 * i - 2).Move 336 * t, (57 + (i - 1) * 20) * t
         command1(2 * i - 1).Picture = LoadPicture(App.Path & "\Graficos\Interfaz\menos.jpg")
-        command1(2 * i - 1).Move 260 * t, (57 + (i - 1) * 22) * t
+        command1(2 * i - 1).Move 260 * t, (57 + (i - 1) * 20) * t
     Next i
 End Sub
 

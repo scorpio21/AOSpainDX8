@@ -158,6 +158,19 @@ Public Const PLATA_MINA = 193
 Public Const HIERRO_MINA = 192
 Public Const MARTILLO_HERRERO = 389
 Public Const SERRUCHO_CARPINTERO = 198
+Public Const TIJERAS_ESQUILAR = 881
+Public Const HOZ_MANO = 878
+Public Const AGUJAS_SASTRE = 882
+Public Const OBJ_LANA = 880
+Public Const NPC_OVEJA = 284
+Public Const BODY_OVEJA = 664
+Public Const BODY_OVEJA_PELADA = 667
+Public Const NPC_HIERBA = 285
+Public Const NPC_FLORES = 286
+Public Const MORTERO_ALQUIMIA = 879
+Public Const OBJ_HIERBA = 884
+Public Const OBJ_FLORES = 1101
+Public Const OBJ_BOTELLA = 534
 Public Const ObjArboles = 4
 
 Public Const NPCTYPE_COMUN = 0
@@ -173,7 +186,7 @@ Public Const FX_TELEPORT_INDEX = 1
 Public Const MIN_APUÑALAR = 10
 
 '********** CONSTANTANTES ***********
-Public Const NUMSKILLS = 22 '[Efestos]
+Public Const NUMSKILLS = 24 ' 23 Sastreria, 24 Alquimia
 Public Const NUMATRIBUTOS = 5
 Public Const NUMCLASES = 22 'Neptuno
 Public Const NUMRAZAS = 7
@@ -253,6 +266,8 @@ Public Enum eSkill
     Wresterling = 20
     Navegacion = 21
     Resistencia = 22  '[Efestos]
+    Sastreria = 23
+    Alquimia = 24
     FundirMetal = 88
 End Enum
 
@@ -638,6 +653,8 @@ Public Type ObjData
     
     SkHerreria As Integer
     SkCarpinteria As Integer
+    SkSastreria As Integer
+    Lana As Integer
     
     texto As String
     
@@ -856,6 +873,17 @@ Type tGuild
 End Type
 
 'Tipo de los Usuarios
+' Encargo de la fragua o el yunque: se hace solo con el tiempo, aunque se cierre el juego
+Public Type tEncargo
+    Tipo As Byte            ' 0 ninguno, 1 fundir, 2 forjar
+    Obj As Integer          ' lo que sale
+    Origen As Integer       ' el mineral, al fundir
+    Restantes As Integer
+    Total As Integer
+    Logradas As Integer
+    Proximo As Double       ' cuando acaba la unidad en curso (segundos, sobre Now)
+End Type
+
 Type User
     Misiones As tQuestsUsuario      ' ver modQuests
     
@@ -889,6 +917,9 @@ Type User
     '[/KEVIN]
     
     Counters As UserCounters
+    Encargo As tEncargo
+    Esquilando As Integer          ' oveja (NPC) a la que se le estan dando tijeretazos
+    EsquilaPos As WorldPos         ' si te mueves de aqui, lo dejas
     
     MascotasIndex(1 To MAXMASCOTAS) As Integer
     MascotasType(1 To MAXMASCOTAS) As Integer

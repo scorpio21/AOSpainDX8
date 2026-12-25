@@ -240,12 +240,6 @@ Sub HandleData(ByVal Rdata As String)
             Unload frmEliminarCuenta
             Call MsgBox("La cuenta y sus personajes han sido eliminados.", vbInformation, "Eliminar cuenta")
             Exit Sub
-        Case "SFH"
-            frmHerrero.Show
-            Exit Sub
-        Case "SFC"
-            frmCarp.Show
-            Exit Sub
         Case "N1" ' <--- Npc ataco y fallo
             Call AddtoRichTextBox(frmMain.RecTxt, "La criatura fallo el golpe!!!", 255, 0, 0, True, False, False)
             Exit Sub
@@ -503,6 +497,64 @@ Sub HandleData(ByVal Rdata As String)
         Exit Sub
     End If
 
+    ' Fragua: lista de minerales
+    If Left$(sData, 3) = "FRG" Then
+        Call frmHerrero.CargarFragua(Mid$(Rdata, 4))
+        If Not frmHerrero.Visible Then frmHerrero.Show
+        Exit Sub
+    End If
+
+    ' Carpinteria: lo que se puede construir
+    If Left$(sData, 3) = "CRP" Then
+        Call frmHerrero.CargarCarpinteria(Mid$(Rdata, 4))
+        If Not frmHerrero.Visible Then frmHerrero.Show
+        Exit Sub
+    End If
+
+    ' Esquilando una oveja: mechones de lana volando (ESQ personaje,1) o fin (ESQ personaje,0)
+    If Left$(sData, 3) = "ESQ" Then
+        CharIndex = Val(ReadField(1, Mid$(Rdata, 4), 44))
+        If CharIndex > 0 Then
+            Call Char_Particle_Group_Remove_All(CharIndex)
+            If Val(ReadField(2, Mid$(Rdata, 4), 44)) = 1 Then Call PonerParticulasEnPersonaje(CharIndex, 46)
+        End If
+        Exit Sub
+    End If
+
+    ' Alquimia: las recetas
+    If Left$(sData, 3) = "ALQ" Then
+        Call frmHerrero.CargarAlquimia(Mid$(Rdata, 4))
+        If Not frmHerrero.Visible Then frmHerrero.Show
+        Exit Sub
+    End If
+
+    ' Sastreria: lo que se puede coser
+    If Left$(sData, 3) = "SAS" Then
+        Call frmHerrero.CargarSastreria(Mid$(Rdata, 4))
+        If Not frmHerrero.Visible Then frmHerrero.Show
+        Exit Sub
+    End If
+
+    ' Encargo en marcha en la fragua, el yunque, la carpinteria o el taller de costura, y su final
+    If Left$(sData, 3) = "TRB" Then
+        Trabajando = True
+        Unload frmHerrero
+        Call frmTrabajo.Cargar(Mid$(Rdata, 4))
+        If Not frmTrabajo.Visible Then frmTrabajo.Show vbModeless, frmMain
+        Exit Sub
+    End If
+    If sData = "TRF" Then
+        If Trabajando Then Unload frmTrabajo
+        Exit Sub
+    End If
+
+    ' Datos de la ventana de la herreria (al usar el yunque y despues de forjar)
+    If Left$(sData, 3) = "HRV" Then
+        Call frmHerrero.Cargar(Mid$(Rdata, 4))
+        If Not frmHerrero.Visible Then frmHerrero.Show
+        Exit Sub
+    End If
+
     ' Cambio de color de un nombre: ciudadano, criminal o newbie
     If Left$(sData, 4) = "NICK" Then
         CharIndex = Val(ReadField(1, Mid$(Rdata, 5), 44))
@@ -614,6 +666,10 @@ Sub HandleData(ByVal Rdata As String)
                     Call AddtoRichTextBox(frmMain.RecTxt, "Haz click sobre la fragua...", 100, 100, 120, 0, 0)
                 Case Proyectiles
                     Call AddtoRichTextBox(frmMain.RecTxt, "Haz click sobre la victima...", 100, 100, 120, 0, 0)
+                Case Alquimia
+                    Call AddtoRichTextBox(frmMain.RecTxt, "Haz click sobre la planta...", 100, 100, 120, 0, 0)
+                Case Sastreria
+                    Call AddtoRichTextBox(frmMain.RecTxt, "Haz click sobre la oveja...", 100, 100, 120, 0, 0)
             End Select
             Exit Sub
         Case "CSI"                 ' >>>>> Actualiza Slot Inventario :: CSI
@@ -689,55 +745,6 @@ Sub HandleData(ByVal Rdata As String)
                 UserAtributos(i) = Val(ReadField(i, Rdata, 44))
             Next i
             LlegaronAtrib = True
-            Exit Sub
-        Case "LAH"
-            Rdata = Right$(Rdata, Len(Rdata) - 3)
-            
-            For m = 0 To UBound(ArmasHerrero)
-                ArmasHerrero(m) = 0
-            Next m
-            i = 1
-            m = 0
-            Do
-                cad$ = ReadField(i, Rdata, 44)
-                ArmasHerrero(m) = Val(ReadField(i + 1, Rdata, 44))
-                If cad$ <> "" Then frmHerrero.lstArmas.AddItem cad$
-                i = i + 2
-                m = m + 1
-            Loop While cad$ <> ""
-            Exit Sub
-         Case "LAR"
-            Rdata = Right$(Rdata, Len(Rdata) - 3)
-            
-            For m = 0 To UBound(ArmadurasHerrero)
-                ArmadurasHerrero(m) = 0
-            Next m
-            i = 1
-            m = 0
-            Do
-                cad$ = ReadField(i, Rdata, 44)
-                ArmadurasHerrero(m) = Val(ReadField(i + 1, Rdata, 44))
-                If cad$ <> "" Then frmHerrero.lstArmaduras.AddItem cad$
-                i = i + 2
-                m = m + 1
-            Loop While cad$ <> ""
-            Exit Sub
-            
-         Case "OBR"
-            Rdata = Right$(Rdata, Len(Rdata) - 3)
-            
-            For m = 0 To UBound(ObjCarpintero)
-                ObjCarpintero(m) = 0
-            Next m
-            i = 1
-            m = 0
-            Do
-                cad$ = ReadField(i, Rdata, 44)
-                ObjCarpintero(m) = Val(ReadField(i + 1, Rdata, 44))
-                If cad$ <> "" Then frmCarp.lstArmas.AddItem cad$
-                i = i + 2
-                m = m + 1
-            Loop While cad$ <> ""
             Exit Sub
             
         Case "DOK"               ' >>>>> Descansar OK :: DOK

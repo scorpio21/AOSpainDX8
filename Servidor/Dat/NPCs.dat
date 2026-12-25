@@ -33,7 +33,7 @@
 ' 31====== Chismosa
 
 [INIT]
-NumNPCs=283
+NumNPCs=286
 
 [NPC1]
 Name=Aldeano
@@ -403,7 +403,7 @@ Heading=3
 Movement=21
 Attackable=0
 Comercia=1
-NROITEMS=5
+NROITEMS=8
 TipoItems=11
 Inflacion=2
 Obj1=38-1000
@@ -411,6 +411,9 @@ Obj2=37-1000
 Obj3=39-1000
 Obj4=36-1000
 Obj5=166-1000
+Obj6=879-1000
+Obj7=534-1000
+Obj8=878-1000
 BackUp=0
 AfectaParalisis=1
 Domable=0
@@ -1705,7 +1708,7 @@ Movement=21
 Attackable=0
 Comercia=1
 TipoItems=3
-NROITEMS=16
+NROITEMS=18
 Inflacion=0
 Obj1=488-1000
 Obj2=501-1000
@@ -1723,6 +1726,8 @@ Obj13=513-1000
 Obj14=514-1000
 Obj15=31-1000
 Obj16=32-1000
+Obj17=881-1000
+Obj18=882-1000
 AfectaParalisis=1
 BackUp=1
 Domable=0
@@ -4978,3 +4983,39 @@ Heading=3
 Attackable=0
 Desc=Si estas interesado tenemos las mejores y mas exclusivas propiedades disponibles en estas tierras.
 Movement=1
+
+[NPC284]
+Name=Oveja
+Desc=Una oveja. Con unas tijeras se le puede sacar lana.
+Head=0
+Body=664
+Heading=2
+Movement=2
+Comercia=0
+Attackable=0
+AguaValida=0
+TierraValida=1
+
+[NPC285]
+Name=Mata de hierba
+Desc=Hierba para alquimia. Se corta con la hoz.
+Head=0
+Body=665
+Heading=3
+Movement=1
+Comercia=0
+Attackable=0
+AguaValida=0
+TierraValida=1
+
+[NPC286]
+Name=Flores silvestres
+Desc=Flores para alquimia. Se cortan con la hoz.
+Head=0
+Body=666
+Heading=3
+Movement=1
+Comercia=0
+Attackable=0
+AguaValida=0
+TierraValida=1

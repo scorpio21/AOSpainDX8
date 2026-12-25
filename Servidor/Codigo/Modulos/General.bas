@@ -282,6 +282,8 @@ SkillsNames(19) = "Armas de proyectiles"
 SkillsNames(20) = "Wresterling"
 SkillsNames(21) = "Navegacion"
 SkillsNames(22) = "Resistencia Magica" '[Efestos]
+SkillsNames(23) = "Sastreria"
+SkillsNames(24) = "Alquimia"
 
 ReDim UserSkills(1 To NUMSKILLS) As Integer
 
@@ -341,6 +343,7 @@ Else
     frmCargando.Label1(2).Caption = "Cargando Mapas"
     Call LoadMapData
 End If
+Call CrearCampo
 
 ' Mundo continuo: que mapa hay al otro lado de cada borde (sin el archivo, como siempre)
 Call CargarVecinos(DatPath & "vecinos.ini", NumMaps)

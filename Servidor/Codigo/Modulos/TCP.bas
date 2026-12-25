@@ -1295,6 +1295,7 @@ Call SendData(ToIndex, UserIndex, 0, "IP" & UserList(UserIndex).Char.CharIndex)
 Call SendData(ToPCArea, UserIndex, UserList(UserIndex).Pos.Map, "CFX" & UserList(UserIndex).Char.CharIndex & "," & FXWARP & "," & 0)
 Call SendData(ToIndex, UserIndex, 0, "LOGGED")
 UserList(UserIndex).Flags.UserLogged = True
+Call EnviarEncargo(UserIndex)
 Call QuestsEnviarTodo(UserIndex)
 
 Call SendGuildNews(UserIndex)
@@ -2188,6 +2189,11 @@ Select Case UCase$(Left$(rdata, 1))
         Exit Sub
     Case "M" 'Moverse
         
+        If UserList(UserIndex).Encargo.Tipo > 0 Then      ' trabajando en la fragua o el yunque
+            Call SendData(ToIndex, UserIndex, 0, "PU" & UserList(UserIndex).Pos.X & "," & UserList(UserIndex).Pos.Y)
+            Exit Sub
+        End If
+        
         rdata = Right$(rdata, Len(rdata) - 1)
         
         If Not UserList(UserIndex).Flags.Descansar And Not UserList(UserIndex).Flags.Meditando _
@@ -2689,7 +2695,7 @@ Exit Sub
         Exit Sub
     '[/Alejo]
     '[KEVIN]------------------------------------------
-    Case "/BOVEDA"
+    Case "/BOVEDA", "/BANCO"      ' el cartel del banquero dice /Banco
         '¿Esta el user muerto? Si es asi no puede comerciar
               
         If UserList(UserIndex).Flags.Muerto = 1 Then
@@ -2967,42 +2973,32 @@ Select Case UCase$(Left$(rdata, 3))
         End If
         Call UseInvItem(UserIndex, val(rdata))
         Exit Sub
-    Case "CNS" ' Construye herreria
-        rdata = Right$(rdata, Len(rdata) - 3)
-        X = CInt(rdata)
-        If X < 1 Then Exit Sub
-        If ObjData(X).SkHerreria = 0 Then Exit Sub
-        Call HerreroConstruirItem(UserIndex, X)
+    Case "CNT"      ' cancelar el encargo en marcha
+        Call CancelarEncargo(UserIndex)
         Exit Sub
-    Case "CNC" ' Construye carpinteria
-        '[Efestos]
-        Dim Numeros As Integer
-        Dim Cantidad As Integer
+    Case "CFD"      ' fundir: CFD mineral,cantidad
         rdata = Right$(rdata, Len(rdata) - 3)
-        Numeros = UCase$(Left$(rdata, 1))
-        Select Case Numeros
-            Case 1
-                Cantidad = UCase$(Right$(rdata, 1))
-                rdata = Left$(rdata, Len(rdata) - 1)
-                rdata = Right$(rdata, Len(rdata) - 1)
-            Case 2
-                Cantidad = UCase$(Right$(rdata, 2))
-                rdata = Left$(rdata, Len(rdata) - 2)
-                rdata = Right$(rdata, Len(rdata) - 1)
-            Case 3
-                Cantidad = UCase$(Right$(rdata, 3))
-                rdata = Left$(rdata, Len(rdata) - 3)
-                rdata = Right$(rdata, Len(rdata) - 1)
-            Case 4
-                Cantidad = UCase$(Right$(rdata, 4))
-                rdata = Left$(rdata, Len(rdata) - 4)
-                rdata = Right$(rdata, Len(rdata) - 1)
-        End Select
-        X = CInt(rdata)
-        If X < 1 Or ObjData(X).SkCarpinteria = 0 Then Exit Sub
-        Call CarpinteroConstruirItem(UserIndex, X, Cantidad)
+        Call EmpezarFundicion(UserIndex, val(ReadField(1, rdata, 44)), val(ReadField(2, rdata, 44)))
         Exit Sub
-        '[Efestos]
+    Case "CNH" ' Construye herreria: objeto,cantidad
+        rdata = Right$(rdata, Len(rdata) - 3)
+        X = val(ReadField(1, rdata, 44))
+        Y = val(ReadField(2, rdata, 44))
+        If X < 1 Or Y < 1 Then Exit Sub
+        Call EmpezarForja(UserIndex, X, Y)
+        Exit Sub
+    Case "CPO" ' alquimia: CPO pocion,cantidad
+        rdata = Right$(rdata, Len(rdata) - 3)
+        Call EmpezarAlquimia(UserIndex, val(ReadField(1, rdata, 44)), val(ReadField(2, rdata, 44)))
+        Exit Sub
+    Case "CSA" ' sastreria: CSA objeto,cantidad
+        rdata = Right$(rdata, Len(rdata) - 3)
+        Call EmpezarSastreria(UserIndex, val(ReadField(1, rdata, 44)), val(ReadField(2, rdata, 44)))
+        Exit Sub
+    Case "CNC" ' carpinteria: CNC objeto,cantidad
+        rdata = Right$(rdata, Len(rdata) - 3)
+        Call EmpezarCarpinteria(UserIndex, val(ReadField(1, rdata, 44)), val(ReadField(2, rdata, 44)))
+        Exit Sub
     Case "WLC" 'Click izquierdo en modo trabajo
         rdata = Right$(rdata, Len(rdata) - 3)
         Arg1 = ReadField(1, rdata, 44)
@@ -3022,6 +3018,10 @@ Select Case UCase$(Left$(rdata, 3))
                           
         Select Case tLong
         
+        Case Sastreria, Alquimia      ' tijeras con las ovejas, hoz con las plantas
+            If UserList(UserIndex).Flags.PuedeTrabajar = 0 Then Exit Sub
+            Call Recolectar(UserIndex, X, Y)
+
         Case Proyectiles
             Dim TU As Integer, tN As Integer
             'Nos aseguramos que este usando un arma de proyectiles
@@ -3239,7 +3239,7 @@ Select Case UCase$(Left$(rdata, 3))
             
             If UserList(UserIndex).Flags.TargetObj > 0 Then
                 If ObjData(UserList(UserIndex).Flags.TargetObj).ObjType = OBJTYPE_FRAGUA Then
-                    Call FundirMineral(UserIndex)
+                    Call EnviarFragua(UserIndex)
                 Else
                     Call SendData(ToIndex, UserIndex, 0, "||Ahi no hay ninguna fragua." & FONTTYPE_INFO)
                 End If
@@ -3252,9 +3252,7 @@ Select Case UCase$(Left$(rdata, 3))
             
             If UserList(UserIndex).Flags.TargetObj > 0 Then
                 If ObjData(UserList(UserIndex).Flags.TargetObj).ObjType = OBJTYPE_YUNQUE Then
-                    Call EnivarArmasConstruibles(UserIndex)
-                    Call EnivarArmadurasConstruibles(UserIndex)
-                    Call SendData(ToIndex, UserIndex, 0, "SFH")
+                    Call EnviarHerreria(UserIndex)
                 Else
                     Call SendData(ToIndex, UserIndex, 0, "||Ahi no hay ningun yunque." & FONTTYPE_INFO)
                 End If

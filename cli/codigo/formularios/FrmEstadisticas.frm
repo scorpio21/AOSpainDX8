@@ -796,7 +796,12 @@ Dim i As Integer
 For i = 1 To NUMATRIBUTOS
     Atri(i).Caption = AtributosNames(i) & ": " & UserAtributos(i)
 Next
+For i = 23 To NUMSKILLS
+    If Skills.UBound < i Then Load Skills(i): Skills(i).Visible = True
+Next
+' dos columnas de doce
 For i = 1 To NUMSKILLS
+    Skills(i).Move ScaleX(264 + 212 * ((i - 1) \ 12), vbPixels, ScaleMode), ScaleY(232 + ((i - 1) Mod 12) * 24, vbPixels, ScaleMode)
     Skills(i).Caption = SkillsNames(i) & ": " & UserSkills(i)
 Next
 
