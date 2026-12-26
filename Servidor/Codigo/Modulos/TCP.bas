@@ -3957,6 +3957,23 @@ If UCase$(Left$(rdata, 7)) = "/PERDON" Then
     Exit Sub
 End If
 
+If UCase$(rdata) = "/RAYOARBOL" Then
+    If Not LanzarRayoArbol(UserIndex, GetTickCount) Then Call SendData(ToIndex, UserIndex, 0, "||No hay arboles cerca." & FONTTYPE_INFO)
+    Exit Sub
+End If
+
+' Rayos de prueba: /RAYO [nombre] o /RAYOGORDO [nombre]; sin nombre, donde estas tu
+If UCase$(rdata) = "/RAYO" Or UCase$(Left$(rdata, 6)) = "/RAYO " Or UCase$(rdata) = "/RAYOGORDO" Or UCase$(Left$(rdata, 11)) = "/RAYOGORDO " Then
+    tIndex = UserIndex
+    If InStr(rdata, " ") > 0 Then tIndex = NameIndex(Trim$(Mid$(rdata, InStr(rdata, " ") + 1)))
+    If tIndex <= 0 Then
+        Call SendData(ToIndex, UserIndex, 0, "||El usuario no esta online." & FONTTYPE_INFO)
+    Else
+        Call LanzarRayo(tIndex, UCase$(Left$(rdata, 7)) = "/RAYOGO", GetTickCount)
+    End If
+    Exit Sub
+End If
+
 If UCase$(rdata) = "/LLUVIA" Then
     Lloviendo = Not Lloviendo
     Call SendData(ToAll, 0, 0, "LLU" & IIf(Lloviendo, 1, 0))

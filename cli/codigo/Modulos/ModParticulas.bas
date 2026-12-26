@@ -317,7 +317,7 @@ Private Sub DibujarPolvo(ByVal Ancho As Long, ByVal Alto As Long, ByVal Paso As 
     Next Y
 End Sub
 
-Private Function Cubierta(ByVal X As Long, ByVal Y As Long) As Boolean
+Public Function Cubierta(ByVal X As Long, ByVal Y As Long) As Boolean
     If X < LBound(MapData, 1) Or X > UBound(MapData, 1) Then Exit Function
     If Y < LBound(MapData, 2) Or Y > UBound(MapData, 2) Then Exit Function
     Select Case MapData(X, Y).trigger

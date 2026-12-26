@@ -22,6 +22,7 @@ Private Antes As Long
 Private Rayo As Long            ' cuando cae el ultimo o el proximo relampago
 Private Trueno As Long          ' cuando suena su trueno, 0 si no hay
 Private Retraso As Long         ' lo que tarda en oirse: cuanto mas, mas lejos
+Private Golpe As Long, FuerzaGolpe As Single    ' el de un rayo que cae a la vista
 
 ' Se llama en cada cuadro
 Public Sub ActualizarClima()
@@ -116,6 +117,8 @@ Public Sub CortarClima()
     FuerzaGrillos = 0
     Rayo = 0
     Trueno = 0
+    Golpe = 0
+    Call LimpiarRayos
 End Sub
 
 ' Lo que cae ahora mismo en este mapa
@@ -155,6 +158,14 @@ End Sub
 ' Brillo del relampago ahora mismo, de 0 a DESTELLO: un golpe y otro mas flojo
 Public Function BrilloRelampago() As Single
     Dim t As Long
+    If Golpe <> 0 Then
+        t = GetTickCount - Golpe
+        If t >= 0 And t < 350 Then
+            BrilloRelampago = FuerzaGolpe * (1 - t / 350)
+            Exit Function
+        End If
+        Golpe = 0
+    End If
     If Rayo = 0 Or Not LlueveAqui Then Exit Function
     t = GetTickCount - Rayo
     If t < 0 Or t > 600 Then Exit Function
@@ -166,6 +177,17 @@ Public Function BrilloRelampago() As Single
     BrilloRelampago = BrilloRelampago * DESTELLO * (1 - Retraso / 6000)
     If bTecho Then BrilloRelampago = BrilloRelampago * 0.4
 End Function
+
+' Un rayo que cae cerca: destello y trueno al momento
+Public Sub Relampagazo(ByVal Gordo As Boolean)
+    Golpe = GetTickCount
+    FuerzaGolpe = IIf(Gordo, 0.8, DESTELLO)
+    If Fx = 1 Or Sound Is Nothing Then Exit Sub
+    Dim Volumen As Long
+    Volumen = Decibelios(VolSonido(vsAmbiente))
+    Call Sound.Wav_Play("trueno1.wav", Volumen, 0)
+    If Gordo Then Call Sound.Wav_Play("trueno2.wav", Volumen, 0)
+End Sub
 
 Private Sub SonarTrueno()
     Dim Cual As Integer, Volumen As Long

@@ -1469,6 +1469,15 @@ On Error Resume Next
         ScreenY = ScreenY + 1
     Next Y
     
+    'Aviso y quemaduras de los rayos
+    Call DibujarRayosSuelo(GetTickCount, (minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _
+                           (minYOffset - TileBufferSize - minY) * TilePixelHeight + PixelOffsetY)
+
+    'Las gotas de lluvia al dar en el suelo, debajo de objetos y personajes
+    Call DibujarSalpicaduras(GetTickCount, frmMain.renderer.ScaleWidth, frmMain.renderer.ScaleHeight, _
+                             (minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _
+                             (minYOffset - TileBufferSize - minY) * TilePixelHeight + PixelOffsetY)
+
     ScreenY = minYOffset - TileBufferSize
     For Y = minY To maxY
         ScreenX = minXOffset - TileBufferSize
@@ -1565,6 +1574,10 @@ On Error Resume Next
     Next Y
     '*******************************************
         
+    'Los rayos que caen y los arboles que arden
+    Call DibujarRayosAire(GetTickCount, (minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _
+                          (minYOffset - TileBufferSize - minY) * TilePixelHeight + PixelOffsetY)
+
     'Lluvia, nieve o arena
     Call DibujarClima(frmMain.renderer.ScaleWidth, frmMain.renderer.ScaleHeight, _
                       (minXOffset - TileBufferSize - minX) * TilePixelWidth + PixelOffsetX, _

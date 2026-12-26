@@ -29,6 +29,8 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - La luz cambia poco a poco con la hora, salvo en las mazmorras. `/LUZ 22` prueba una hora y `/LUZ` vuelve a la del mundo.
 - La lluvia empieza y termina poco a poco, con el cielo más oscuro, relámpagos y truenos.
 - Debajo de CLANES, una tira del cielo muestra la hora del mundo y el tiempo: el sol o la luna sobre las montañas, estrellas, y lluvia con rayos, nieve o arena animadas. Al pasar el ratón sale la hora; en las mazmorras se oculta.
+- Las gotas de lluvia dejan marcas al dar en el suelo.
+- Cuando llueve caen rayos solos sobre quien esté a la intemperie, fuera de zonas seguras (ni novatos ni GM). Avisan 1,5 s antes en el suelo: el normal quita el 30 % de la vida y el gordo mata. Dejan el suelo quemado y algunos prenden árboles. Se ajusta en `Servidor/Server.ini`, sección `[RAYOS]`; los GM prueban con `/RAYO`, `/RAYOGORDO` y `/RAYOARBOL`.
 - En IceBill y sus bosques nieva, y en el desierto hay tormentas de arena.
 - De día se oyen pájaros y de noche, grillos. Callan bajo techo y cuando llueve.
 
@@ -212,7 +214,7 @@ Cada script explica su uso en las primeras líneas.
 | `generar_mazmorras.py` | Lista de mapas sin día ni noche |
 | `generar_wiki.py` | Wiki de misiones |
 | `generar_crear_personaje.py`, `generar_ventanas_cuenta.py`, `generar_opciones.py` | Imágenes de las ventanas |
-| `generar_clima.py`, `generar_truenos.py`, `generar_ambiente.py` | Nieve, arena, viento, truenos y pájaros |
+| `generar_clima.py`, `generar_truenos.py`, `generar_ambiente.py` | Nieve, arena, viento, truenos, pájaros, salpicaduras y dibujos de los rayos |
 | `generar_pasos.py` | Terreno de cada suelo y los pasos creados por programa |
 | `adaptar_pasos_fantozzi.py` | Pasos de hierba, arena y piedra, a partir de las grabaciones originales |
 | `adaptar_hechizos.py` | Sonidos de los hechizos, a partir de las grabaciones originales |
@@ -246,7 +248,7 @@ Cada script explica su uso en las primeras líneas.
 
 ## Créditos de imágenes
 
-- **Iconos de los hechizos y tira del tiempo:** creados para este proyecto con [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (licencia Apache 2.0).
+- **Iconos de los hechizos, tira del tiempo y rayos:** creados para este proyecto con [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (licencia Apache 2.0).
 
 ## Licencia
 

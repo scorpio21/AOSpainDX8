@@ -588,6 +588,8 @@ Static lPermiteAtacar As Long
 Static lPermiteCast As Long
 Static lPermiteTrabajar As Long
 
+Call RayosTick(GetTickCount)
+
 '[Alejo]
 If lPermiteAtacar < IntervaloUserPuedeAtacar Then
     lPermiteAtacar = lPermiteAtacar + 1

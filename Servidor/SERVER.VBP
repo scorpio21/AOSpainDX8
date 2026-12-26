@@ -1,5 +1,6 @@
 Type=Exe
 Object={33101C00-75C3-11CF-A8A0-444553540000}#1.0#0; CSWSK32.OCX
+Module=modRayos; Codigo\Modulos\modRayos.bas
 Module=Acciones; Codigo\Modulos\Acciones.bas
 Module=Admin; Codigo\Modulos\Admin.bas
 Module=modCorrea; Codigo\Modulos\modCorrea.bas

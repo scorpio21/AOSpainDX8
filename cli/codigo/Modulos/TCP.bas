@@ -497,6 +497,12 @@ Sub HandleData(ByVal Rdata As String)
         Exit Sub
     End If
 
+    ' Un rayo va a caer: ZRx,y,tipo,ms
+    If Left$(sData, 2) = "ZR" Then
+        Call RayoAnunciado(Mid$(Rdata, 3), GetTickCount)
+        Exit Sub
+    End If
+
     ' Mercado: abrir, listas, ultimas ventas, pendientes y actualizar
     If Left$(sData, 3) = "ZMI" Then
         Call frmMercado.Abrir(Mid$(Rdata, 4))
