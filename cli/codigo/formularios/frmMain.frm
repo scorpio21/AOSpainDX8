@@ -607,6 +607,22 @@ Begin VB.Form frmMain
       Visible         =   0   'False
       Width           =   1530
    End
+   Begin VB.PictureBox picTira 
+      Appearance      =   0  'Flat
+      AutoRedraw      =   -1  'True
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H80000008&
+      Height          =   495
+      Left            =   8340
+      ScaleHeight     =   33
+      ScaleMode       =   3  'Pixel
+      ScaleWidth      =   228
+      TabIndex        =   906
+      TabStop         =   0   'False
+      Top             =   8100
+      Width           =   3420
+   End
    Begin VB.PictureBox renderer 
       BackColor       =   &H00000000&
       BorderStyle     =   0  'None

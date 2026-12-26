@@ -1137,6 +1137,7 @@ Public Sub ClimaX()
 '*****************************************************
 
     Call ActualizarClima
+    Call TiraCuadro(frmMain.picTira, GetTickCount)
 
     'Si el usuario esta muerto mostramos otro color
     If UserEstado = 1 Then ' Or Zona = "DUNGEON" Then 'Esto del dungeon hay que buscar otra forma, no me gusta nada.

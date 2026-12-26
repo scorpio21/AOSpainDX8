@@ -28,6 +28,7 @@ Este proyecto continúa el AOSpain original (2003–2014), lleva su motor gráfi
 - El servidor lleva la hora del mundo, igual para todos. Un día dura 2 horas reales y se puede cambiar.
 - La luz cambia poco a poco con la hora, salvo en las mazmorras. `/LUZ 22` prueba una hora y `/LUZ` vuelve a la del mundo.
 - La lluvia empieza y termina poco a poco, con el cielo más oscuro, relámpagos y truenos.
+- Debajo de CLANES, una tira del cielo muestra la hora del mundo y el tiempo: el sol o la luna sobre las montañas, estrellas, y lluvia con rayos, nieve o arena animadas. Al pasar el ratón sale la hora; en las mazmorras se oculta.
 - En IceBill y sus bosques nieva, y en el desierto hay tormentas de arena.
 - De día se oyen pájaros y de noche, grillos. Callan bajo techo y cuando llueve.
 
@@ -205,7 +206,7 @@ Cada script explica su uso en las primeras líneas.
 | `generar_ventanas_juego.py` | Ventanas ilustradas del juego y posición de sus controles |
 | `generar_herreria.py` | Fondos de las ventanas de los oficios |
 | `generar_mercado.py` | Fondo de la ventana del mercado |
-| `generar_iconos_res.py` | `cli/hechizos.res`, con los iconos de `cli/Recursos/Hechizos/`; después hay que recompilar el cliente |
+| `generar_iconos_res.py` | `cli/hechizos.res`, con los iconos de `cli/Recursos/Hechizos/` y las imágenes de la tira del tiempo de `cli/Recursos/Clima/`; después hay que recompilar el cliente |
 | `generar_presentacion.py` | Pantallas de presentación |
 | `generar_mapa_mundo.py` | Imagen de todos los mapas unidos (`docs/mapa-mundo.png`) |
 | `generar_mazmorras.py` | Lista de mapas sin día ni noche |
@@ -245,7 +246,7 @@ Cada script explica su uso en las primeras líneas.
 
 ## Créditos de imágenes
 
-- **Iconos de los hechizos:** creados para este proyecto con [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (licencia Apache 2.0).
+- **Iconos de los hechizos y tira del tiempo:** creados para este proyecto con [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (licencia Apache 2.0).
 
 ## Licencia
 
